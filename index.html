@@ -6,1103 +6,752 @@
 <title>MANYZA | Live Premium. Less Pay.</title>
 <link rel="stylesheet" href="https://cloudflare.com">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',Arial,Helvetica,sans-serif;
+:root {
+    --accent: #2563EB;
+    --bg: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --card-bg: #f9fafb;
+    --border: #e5e7eb;
 }
-body{
-    background:#05070b;
-    color:#ffffff;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    overflow-x:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
-
-/* ==========================================================
-   HEADER & NAVBAR
-========================================================== */
-.header{
-    background:rgba(5,7,11,.92);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(59,130,246,.2);
-    position:sticky;
-    top:0;
-    z-index:1000;
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
 }
-.header-inner{
-    max-width:1240px;
-    margin:0 auto;
-    padding:12px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
+/* HEADER & NAVBAR */
+.top-banner {
+    background: #000;
+    text-align: center;
 }
-.logo{
-    width:155px;
-    height:54px;
-    object-fit:contain;
-    display:block;
+.top-banner img {
+    max-height: 75px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
 }
-.nav-menu{
-    display:flex;
-    align-items:center;
-    gap:22px;
+.navbar {
+    background: #0b0b0b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #222;
 }
-.nav-link{
-    color:#e5e7eb;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:600;
-    transition:.2s;
+.nav-brand {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    text-decoration: none;
 }
-.nav-link:hover{
-    color:#3b82f6;
+.nav-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
 }
-.orders-btn{
-    background:linear-gradient(135deg,#2563eb,#1d4ed8);
-    color:#fff;
-    border:none;
-    padding:9px 16px;
-    border-radius:8px;
-    font-size:13px;
-    font-weight:bold;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    box-shadow:0 0 15px rgba(37,99,235,.4);
-    transition:.2s;
+.nav-links a, .nav-links button {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
 }
-.orders-btn:hover{
-    transform:translateY(-1px);
-    box-shadow:0 0 22px rgba(59,130,246,.65);
+.nav-links a:hover, .nav-links button:hover {
+    color: var(--accent);
 }
-
-/* ==========================================================
-   HERO BANNER (LIVE PREMIUM. LESS PAY.)
-========================================================== */
-.hero-section{
-    position:relative;
-    background:radial-gradient(circle at 72% 45%, rgba(37,99,235,.32) 0%, rgba(10,15,28,.95) 55%, #05070b 100%);
-    padding:55px 20px 40px;
-    border-bottom:1px solid rgba(59,130,246,.15);
-    overflow:hidden;
-}
-.hero-glow{
-    position:absolute;
-    top:-80px;
-    right:10%;
-    width:420px;
-    height:420px;
-    background:rgba(37,99,235,.22);
-    filter:blur(110px);
-    border-radius:50%;
-    pointer-events:none;
-}
-.hero-inner{
-    max-width:1200px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:1.1fr .9fr;
-    align-items:center;
-    gap:30px;
-    position:relative;
-    z-index:2;
-}
-.hero-brand-watermark{
-    font-size:48px;
-    font-weight:900;
-    letter-spacing:6px;
-    color:transparent;
-    -webkit-text-stroke:1.5px rgba(59,130,246,.65);
-    text-shadow:0 0 25px rgba(37,99,235,.45);
-    margin-bottom:10px;
-    display:inline-block;
-}
-.hero-title{
-    font-size:50px;
-    font-weight:800;
-    line-height:1.12;
-    margin-bottom:16px;
-}
-.hero-title span{
-    color:#3b82f6;
-    text-shadow:0 0 25px rgba(59,130,246,.5);
-}
-.hero-sub{
-    font-size:16px;
-    color:#cbd5e1;
-    line-height:1.6;
-    max-width:460px;
-    margin-bottom:26px;
-}
-.hero-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    background:linear-gradient(90deg,#2563eb,#3b82f6);
-    color:#fff;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:15px;
-    padding:14px 30px;
-    border-radius:10px;
-    box-shadow:0 6px 25px rgba(37,99,235,.45);
-    transition:.25s;
-}
-.hero-btn:hover{
-    transform:translateY(-2px);
-    box-shadow:0 10px 30px rgba(59,130,246,.7);
-}
-.hero-visual{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-.hero-visual img{
-    width:100%;
-    max-width:440px;
-    border-radius:18px;
-    filter:drop-shadow(0 18px 35px rgba(37,99,235,.4));
-    animation:floatItem 4s ease-in-out infinite;
-}
-@keyframes floatItem{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(-10px); }
+.orders-pill {
+    background: var(--accent) !important;
+    color: #fff !important;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px !important;
 }
 
-/* TRUST BADGES BAR */
-.trust-strip{
-    max-width:1200px;
-    margin:42px auto 0;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    background:rgba(15,23,42,.7);
-    border:1px solid rgba(59,130,246,.22);
-    border-radius:14px;
-    padding:18px 20px;
-    backdrop-filter:blur(8px);
+/* DYNAMIC SECTIONS */
+.section-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
 }
-.trust-item{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.highlight-text {
+    color: var(--accent);
 }
-.trust-icon{
-    width:42px;
-    height:42px;
-    border-radius:10px;
-    background:rgba(37,99,235,.18);
-    border:1px solid rgba(59,130,246,.4);
-    color:#60a5fa;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:18px;
-    flex-shrink:0;
+.cta-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 30px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, opacity 0.2s;
 }
-.trust-text h4{
-    font-size:13px;
-    font-weight:bold;
-    color:#fff;
-    margin-bottom:2px;
-}
-.trust-text p{
-    font-size:11px;
-    color:#94a3b8;
+.cta-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
 }
 
-/* ==========================================================
-   SHOP BY CATEGORY SECTION
-========================================================== */
-.section-container{
-    max-width:1200px;
-    width:100%;
-    margin:50px auto 0;
-    padding:0 20px;
+/* HERO SECTION */
+.hero-sec {
+    background: linear-gradient(135deg, #050505 0%, #111827 100%);
+    color: #fff;
+    padding: 60px 20px;
 }
-.section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    margin-bottom:22px;
+.hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
 }
-.section-head h2{
-    font-size:26px;
-    font-weight:800;
+.hero-inner.center-mode {
+    grid-template-columns: 1fr;
+    text-align: center;
 }
-.section-head p{
-    font-size:13px;
-    color:#94a3b8;
-    margin-top:4px;
+.hero-inner.right-mode {
+    direction: rtl;
 }
-.view-all-link{
-    color:#60a5fa;
-    text-decoration:none;
-    font-size:13px;
-    font-weight:bold;
+.hero-inner.right-mode > * {
+    direction: ltr;
 }
-
-.category-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
-    gap:18px;
-}
-.cat-card{
-    background:linear-gradient(180deg,#111827 0%,#0b0f19 100%);
-    border:1px solid rgba(59,130,246,.2);
-    border-radius:14px;
-    padding:16px 12px;
-    text-align:center;
-    text-decoration:none;
-    color:#fff;
-    transition:.25s;
-}
-.cat-card:hover{
-    border-color:#3b82f6;
-    transform:translateY(-4px);
-    box-shadow:0 10px 25px rgba(37,99,235,.25);
-}
-.cat-card img{
-    width:100%;
-    height:125px;
-    object-fit:cover;
-    border-radius:10px;
-    margin-bottom:12px;
-    background:#1f2937;
-}
-.cat-card span{
-    font-size:14px;
-    font-weight:bold;
-    display:block;
+.hero-sub {
+    color: #d1d5db;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 14px;
 }
 
-/* ==========================================================
-   SECOND PROMO BANNER (UPGRADE YOUR EVERYDAY.)
-========================================================== */
-.upgrade-banner{
-    margin-top:55px;
-    background:linear-gradient(110deg,#080c16 0%,#102347 55%,#080c16 100%);
-    border:1px solid rgba(59,130,246,.3);
-    border-radius:18px;
-    padding:38px 34px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    align-items:center;
-    gap:25px;
-    position:relative;
-    overflow:hidden;
+/* SPLIT SECTION */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
 }
-.upgrade-content h2{
-    font-size:34px;
-    font-weight:800;
-    line-height:1.2;
-    margin-bottom:10px;
-}
-.upgrade-content h2 span{
-    color:#60a5fa;
-}
-.upgrade-content p{
-    color:#cbd5e1;
-    font-size:15px;
-    margin-bottom:20px;
-}
-.upgrade-img{
-    text-align:right;
-}
-.upgrade-img img{
-    width:100%;
-    max-width:420px;
-    border-radius:12px;
-    box-shadow:0 12px 30px rgba(0,0,0,.5);
+.split-grid.media-left .split-media {
+    order: -1;
 }
 
-/* ==========================================================
-   BEST SELLERS & SEARCH BAR
-========================================================== */
-.bestsellers-section{
-    margin-top:55px;
+/* MEDIA RENDERER */
+.media-box img, .media-box video {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    display: block;
+    object-fit: cover;
 }
-.bestsellers-header{
-    text-align:center;
-    margin-bottom:24px;
+.video-iframe-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
 }
-.bestsellers-header h2{
-    font-size:30px;
-    font-weight:800;
-    margin-bottom:8px;
-}
-.search-bar-wrap{
-    max-width:480px;
-    margin:0 auto 28px;
-    position:relative;
-}
-.search-bar-wrap input{
-    width:100%;
-    padding:12px 16px 12px 42px;
-    background:#111827;
-    border:1px solid rgba(59,130,246,.35);
-    border-radius:10px;
-    color:#fff;
-    font-size:14px;
-    outline:none;
-}
-.search-bar-wrap input:focus{
-    border-color:#3b82f6;
-    box-shadow:0 0 15px rgba(59,130,246,.3);
-}
-.search-bar-wrap i{
-    position:absolute;
-    left:15px;
-    top:50%;
-    transform:translateY(-50%);
-    color:#60a5fa;
+.video-iframe-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
 }
 
-.product-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-    gap:20px;
+/* CATALOGS GRID */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
 }
-.product-card{
-    background:#0f1420;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:14px;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    transition:.25s;
+.cat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+    transition: 0.25s;
 }
-.product-card:hover{
-    border-color:#3b82f6;
-    transform:translateY(-5px);
-    box-shadow:0 12px 28px rgba(37,99,235,.22);
+.cat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
 }
-.prod-img-link{
-    display:block;
-    position:relative;
-    width:100%;
-    height:235px;
-    background:#1a202c;
-    overflow:hidden;
+.cat-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
 }
-.prod-img-link img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:transform .35s;
-}
-.product-card:hover .prod-img-link img{
-    transform:scale(1.05);
-}
-.badge-off{
-    position:absolute;
-    top:10px;
-    left:10px;
-    background:#2563eb;
-    color:#fff;
-    font-size:11px;
-    font-weight:bold;
-    padding:4px 8px;
-    border-radius:6px;
-}
-.badge-cod{
-    position:absolute;
-    bottom:10px;
-    right:10px;
-    background:rgba(5,7,11,.85);
-    border:1px solid rgba(255,255,255,.15);
-    color:#e2e8f0;
-    font-size:10px;
-    font-weight:bold;
-    padding:3px 8px;
-    border-radius:5px;
-}
-.prod-body{
-    padding:15px;
-    display:flex;
-    flex-direction:column;
-    flex:1;
-}
-.prod-cat{
-    font-size:11px;
-    color:#60a5fa;
-    text-transform:uppercase;
-    letter-spacing:.5px;
-    margin-bottom:4px;
-}
-.prod-name{
-    font-size:15px;
-    font-weight:bold;
-    color:#fff;
-    text-decoration:none;
-    margin-bottom:8px;
-    line-height:1.4;
-}
-.prod-prices{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    margin-bottom:14px;
-}
-.price-now{
-    font-size:18px;
-    font-weight:bold;
-    color:#38bdf8;
-}
-.price-old{
-    font-size:13px;
-    color:#64748b;
-    text-decoration:line-through;
-}
-.prod-actions{
-    margin-top:auto;
-    display:flex;
-    gap:8px;
-}
-.btn-view{
-    flex:1;
-    padding:9px;
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:8px;
-    color:#e2e8f0;
-    text-decoration:none;
-    font-size:12px;
-    font-weight:bold;
-    text-align:center;
-    transition:.2s;
-}
-.btn-view:hover{
-    background:rgba(255,255,255,.08);
-}
-.btn-buy{
-    flex:1.4;
-    padding:9px;
-    background:#2563eb;
-    color:#fff;
-    border:none;
-    border-radius:8px;
-    font-size:12px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.2s;
-}
-.btn-buy:hover{
-    background:#1d4ed8;
+.cat-card h4 {
+    font-size: 15px;
+    font-weight: 700;
 }
 
-/* ==========================================================
-   WHY CHOOSE MANYZA & BRAND SHOWCASE
-========================================================== */
-.why-section{
-    margin-top:65px;
-    padding:45px 25px;
-    background:radial-gradient(circle at center, rgba(37,99,235,.15) 0%, #070a11 75%);
-    border-top:1px solid rgba(59,130,246,.15);
-    border-bottom:1px solid rgba(59,130,246,.15);
-    text-align:center;
+/* PRODUCTS GRID */
+.prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
 }
-.why-inner{
-    max-width:950px;
-    margin:0 auto;
+.prod-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s;
 }
-.why-subtitle{
-    font-size:12px;
-    letter-spacing:2px;
-    color:#94a3b8;
-    text-transform:uppercase;
-    margin-bottom:4px;
+.prod-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    border-color: var(--accent);
 }
-.why-title{
-    font-size:34px;
-    font-weight:900;
-    color:#3b82f6;
-    margin-bottom:16px;
+.prod-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #f3f4f6;
 }
-.why-desc{
-    font-size:14px;
-    color:#cbd5e1;
-    line-height:1.8;
-    max-width:680px;
-    margin:0 auto 32px;
+.prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
-.showcase-banner{
-    width:100%;
-    max-width:850px;
-    margin:0 auto;
-    border-radius:16px;
-    overflow:hidden;
-    border:1px solid rgba(255,255,255,.1);
-    box-shadow:0 20px 50px rgba(0,0,0,.75);
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 5px;
 }
-.showcase-banner img{
-    width:100%;
-    max-height:380px;
-    object-fit:cover;
-    display:block;
+.prod-info {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
-
-/* ==========================================================
-   WHITE FOOTER WITH VALUE ICONS & POLICIES
-========================================================== */
-.white-footer{
-    background:#ffffff;
-    color:#111827;
-    padding:40px 20px 25px;
-    margin-top:auto;
+.prod-cat {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
-.footer-values{
-    max-width:1100px;
-    margin:0 auto 30px;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-    padding-bottom:28px;
-    border-bottom:1px solid #e5e7eb;
+.prod-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 5px 0 10px;
+    line-height: 1.3;
 }
-.val-box{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
-.val-icon{
-    width:44px;
-    height:44px;
-    border-radius:10px;
-    background:#eff6ff;
-    color:#2563eb;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:20px;
-    flex-shrink:0;
+.offer-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
 }
-.val-box h4{
-    font-size:14px;
-    font-weight:bold;
-    color:#111827;
-}
-.val-box p{
-    font-size:12px;
-    color:#6b7280;
-    margin-top:2px;
-}
-.footer-policies{
-    max-width:1100px;
-    margin:0 auto 16px;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:22px;
-}
-.footer-policies a{
-    color:#374151;
-    text-decoration:none;
-    font-size:12px;
-    font-weight:bold;
-    letter-spacing:.5px;
-    text-transform:uppercase;
-}
-.footer-policies a:hover{
-    color:#2563eb;
-}
-.footer-copy{
-    text-align:center;
-    font-size:12px;
-    color:#6b7280;
+.mrp-price {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
 }
 
-/* ==========================================================
-   MY ORDERS MODAL & WHATSAPP BUTTON
-========================================================== */
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.75);
-    z-index:2000;
-    align-items:center;
-    justify-content:center;
-    padding:16px;
+/* TRUST FEATURES BAR */
+.trust-bar {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 35px 20px;
 }
-.modal.show{
-    display:flex;
+.trust-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
 }
-.modal-card{
-    background:#111827;
-    color:#fff;
-    border:1px solid rgba(59,130,246,.35);
-    width:100%;
-    max-width:450px;
-    border-radius:14px;
-    padding:20px;
-    max-height:85vh;
-    overflow-y:auto;
+.trust-item i {
+    font-size: 26px;
+    color: var(--accent);
+    margin-bottom: 10px;
 }
-.modal-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-bottom:1px solid #1f2937;
-    padding-bottom:12px;
-    margin-bottom:15px;
+.trust-item h4 { font-size: 14px; margin-bottom: 4px; }
+.trust-item p { font-size: 12px; color: var(--muted); }
+
+/* FOOTER */
+footer {
+    background: #050505;
+    color: #9ca3af;
+    padding: 40px 20px 25px;
+    text-align: center;
 }
-.close-modal{
-    background:none;
-    border:none;
-    font-size:24px;
-    cursor:pointer;
-    color:#9ca3af;
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 20px;
 }
-.order-item{
-    border:1px solid #1f2937;
-    border-radius:10px;
-    padding:12px;
-    margin-bottom:10px;
-    background:#0b0f19;
+.footer-links a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 13px;
 }
-.order-item-top{
-    display:flex;
-    justify-content:space-between;
-    font-size:12px;
-    font-weight:bold;
-    color:#60a5fa;
-    margin-bottom:6px;
+.footer-links a:hover { color: var(--accent); }
+
+/* MY ORDERS MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
 }
-.order-item-name{
-    font-size:15px;
-    font-weight:bold;
-    margin-bottom:4px;
+.modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 14px;
+    padding: 22px;
+    max-height: 85vh;
+    overflow-y: auto;
 }
-.order-item-meta{
-    font-size:12px;
-    color:#94a3b8;
-    line-height:1.5;
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 15px;
 }
-.status-badge{
-    padding:2px 8px;
-    border-radius:4px;
-    font-size:11px;
-    background:#065f46;
-    color:#a7f3d0;
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
 }
-.status-badge.pending{
-    background:#78350f;
-    color:#fde68a;
+.order-item-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f9fafb;
 }
-.whatsapp-float{
-    position:fixed;
-    bottom:22px;
-    right:22px;
-    width:54px;
-    height:54px;
-    background:#25D366;
-    color:#fff;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:28px;
-    box-shadow:0 6px 20px rgba(0,0,0,.4);
-    text-decoration:none;
-    z-index:1500;
+.status-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #dbeafe;
+    color: #1e40af;
 }
 
-@media(max-width:850px){
-    .hero-inner{ grid-template-columns:1fr; text-align:center; }
-    .hero-sub{ margin:0 auto 24px; }
-    .hero-title{ font-size:36px; }
-    .trust-strip{ grid-template-columns:repeat(2,1fr); }
-    .upgrade-banner{ grid-template-columns:1fr; text-align:center; padding:26px 20px; }
-    .upgrade-img{ text-align:center; }
-    .footer-values{ grid-template-columns:repeat(2,1fr); }
+/* FLOATING WHATSAPP */
+.wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    z-index: 1500;
+    text-decoration: none;
 }
-@media(max-width:520px){
-    .product-grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
-    .prod-img-link{ height:170px; }
-    .prod-actions{ flex-direction:column; gap:6px; }
-    .nav-link{ display:none; }
-    .hero-brand-watermark{ font-size:34px; }
-    .footer-values{ grid-template-columns:1fr; }
+
+/* LOADER */
+.loader-box {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+}
+
+@media (max-width: 768px) {
+    .hero-inner, .split-grid {
+        grid-template-columns: 1fr;
+    }
+    .trust-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .nav-links {
+        gap: 12px;
+    }
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-    <div class="header-inner">
-        <a href="index.html"><img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA" class="logo"></a>
-        <div class="nav-menu">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="catalog.html" class="nav-link">Shop</a>
-            <a href="#whyManyza" class="nav-link">About</a>
-            <button type="button" class="orders-btn" onclick="openMyOrders()">
-                <i class="fa-solid fa-box"></i> My Orders
-            </button>
-        </div>
-    </div>
-</header>
+<!-- TOP LOGO BANNER -->
+<div class="top-banner">
+    <img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA">
+</div>
 
-<!-- HERO SECTION (LIVE PREMIUM. LESS PAY.) -->
-<section class="hero-section">
-    <div class="hero-glow"></div>
-    <div class="hero-inner">
-        <div>
-            <div class="hero-brand-watermark">MANYZA</div>
-            <h1 class="hero-title">Live Premium.<br><span>Less Pay.</span></h1>
-            <p class="hero-sub">Discover stylish gadgets and accessories designed for your everyday lifestyle at unbeatable prices.</p>
-            <a href="catalog.html" class="hero-btn">SHOP NOW <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
-        <div class="hero-visual">
-            <img src="https://unsplash.com" alt="MANYZA Premium Gadgets">
-        </div>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">MANYZA</a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Shop</a>
+        <button type="button" class="orders-pill" onclick="openOrdersModal()">
+            <i class="fa-solid fa-box"></i> My Orders
+        </button>
     </div>
+</nav>
 
-    <!-- TRUST BADGES -->
-    <div class="trust-strip">
+<!-- DYNAMIC WIX-STYLE STOREFRONT CONTAINER -->
+<main id="dynamicStorefront">
+    <div class="loader-box">
+        <i class="fa-solid fa-spinner fa-spin fa-2x" style="color:var(--accent);"></i>
+        <p style="margin-top:12px;">Loading MANYZA Store...</p>
+    </div>
+</main>
+
+<!-- TRUST FEATURES -->
+<section class="trust-bar">
+    <div class="trust-grid">
         <div class="trust-item">
-            <div class="trust-icon"><i class="fa-solid fa-truck"></i></div>
-            <div class="trust-text">
-                <h4>FREE DELIVERY</h4>
-                <p>Delivered to Your Doorstep</p>
-            </div>
+            <i class="fa-solid fa-truck-fast"></i>
+            <h4>FREE DELIVERY</h4>
+            <p>Delivered to Your Doorstep</p>
         </div>
         <div class="trust-item">
-            <div class="trust-icon"><i class="fa-solid fa-lock"></i></div>
-            <div class="trust-text">
-                <h4>SECURE PAYMENT</h4>
-                <p>Safe &amp; Encrypted UPI/COD</p>
-            </div>
+            <i class="fa-solid fa-shield-halved"></i>
+            <h4>SECURE PAYMENT</h4>
+            <p>Safe &amp; Encrypted UPI / COD</p>
         </div>
         <div class="trust-item">
-            <div class="trust-icon"><i class="fa-solid fa-medal"></i></div>
-            <div class="trust-text">
-                <h4>PREMIUM QUALITY</h4>
-                <p>Quality You Can Trust</p>
-            </div>
+            <i class="fa-solid fa-award"></i>
+            <h4>PREMIUM QUALITY</h4>
+            <p>Quality You Can Trust</p>
         </div>
         <div class="trust-item">
-            <div class="trust-icon"><i class="fa-solid fa-bolt"></i></div>
-            <div class="trust-text">
-                <h4>EXPRESS DELIVERY</h4>
-                <p>Fast Dispatch Across India</p>
-            </div>
+            <i class="fa-solid fa-bolt"></i>
+            <h4>EXPRESS DISPATCH</h4>
+            <p>Fast Delivery Across India</p>
         </div>
     </div>
 </section>
 
-<!-- SHOP BY CATEGORY -->
-<section class="section-container">
-    <div class="section-head">
-        <div>
-            <h2>Shop by Category</h2>
-            <p>Find exactly what you need</p>
-        </div>
-        <a href="catalog.html" class="view-all-link">View All →</a>
+<!-- FOOTER -->
+<footer>
+    <div class="footer-links">
+        <a href="policies.html?tab=shipping">Shipping &amp; Delivery Policy</a>
+        <a href="policies.html?tab=privacy">Privacy Policy</a>
+        <a href="policies.html?tab=terms">Terms &amp; Conditions</a>
+        <a href="policies.html?tab=return">Return &amp; Refund Policy</a>
     </div>
-    <div class="category-grid" id="homeCatalogGrid">
-        <p style="color:#94a3b8;font-size:13px;">Loading categories...</p>
-    </div>
-
-    <!-- SECOND PROMO BANNER (UPGRADE YOUR EVERYDAY.) -->
-    <div class="upgrade-banner">
-        <div class="upgrade-content">
-            <h2>Upgrade<br><span>Your Everyday.</span></h2>
-            <p>Premium gadgets. Better prices. Engineered for modern living.</p>
-            <a href="catalog.html" class="hero-btn" style="padding:11px 22px;font-size:13px;">SHOP NOW <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
-        <div class="upgrade-img">
-            <img src="https://unsplash.com" alt="Upgrade Your Everyday">
-        </div>
-    </div>
-
-    <!-- BEST SELLERS -->
-    <div class="bestsellers-section">
-        <div class="bestsellers-header">
-            <h2>Best Sellers</h2>
-        </div>
-
-        <div class="search-bar-wrap">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="searchInput" placeholder="Search gadgets, watches, audio..." oninput="filterHomeProducts()">
-        </div>
-
-        <div class="product-grid" id="productGrid">
-            <p style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;">Loading MANYZA Best Sellers...</p>
-        </div>
-    </div>
-</section>
-
-<!-- WHY CHOOSE MANYZA -->
-<section class="why-section" id="whyManyza">
-    <div class="why-inner">
-        <div class="why-subtitle">WHY CHOOSE</div>
-        <h2 class="why-title">MANYZA?</h2>
-        <p class="why-desc">
-            At MANYZA, we believe shopping should be simple, reliable, and affordable. We carefully select useful and stylish products that bring value to your everyday life — with fair prices, secure payments, and fast delivery across India.
-        </p>
-        <div class="showcase-banner">
-            <img src="https://unsplash.com" alt="MANYZA Lifestyle">
-        </div>
-    </div>
-</section>
-
-<!-- WHITE FOOTER WITH VALUE PROPS & POLICIES -->
-<footer class="white-footer">
-    <div class="footer-values">
-        <div class="val-box">
-            <div class="val-icon"><i class="fa-regular fa-gem"></i></div>
-            <div>
-                <h4>Curated Collection</h4>
-                <p>Handpicked products you'll love</p>
-            </div>
-        </div>
-        <div class="val-box">
-            <div class="val-icon"><i class="fa-solid fa-sparkles"></i></div>
-            <div>
-                <h4>Latest Arrivals</h4>
-                <p>New products added every week</p>
-            </div>
-        </div>
-        <div class="val-box">
-            <div class="val-icon"><i class="fa-solid fa-tags"></i></div>
-            <div>
-                <h4>Best Value</h4>
-                <p>Premium quality at honest prices</p>
-            </div>
-        </div>
-        <div class="val-box">
-            <div class="val-icon"><i class="fa-regular fa-handshake"></i></div>
-            <div>
-                <h4>Customer First</h4>
-                <p>Your satisfaction is our priority</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-policies">
-        <a href="policies.html?type=shipping">Shipping &amp; Delivery Policy</a>
-        <a href="policies.html?type=privacy">Privacy Policy</a>
-        <a href="policies.html?type=terms">Terms &amp; Conditions</a>
-        <a href="policies.html?type=return">Return &amp; Refund Policy</a>
-    </div>
-    <div class="footer-copy">© 2026 MANYZA Official Store. Support: +91 98470 87160</div>
+    <p>© 2026 MANYZA Official Store. Support: +91 98470 87160</p>
 </footer>
 
 <!-- MY ORDERS MODAL -->
-<div class="modal" id="ordersModal">
-    <div class="modal-card">
-        <div class="modal-header">
+<div class="modal-overlay" id="ordersModal">
+    <div class="modal-box">
+        <div class="modal-head">
             <h3><i class="fa-solid fa-bag-shopping"></i> My Orders</h3>
-            <button class="close-modal" onclick="closeMyOrders()">&times;</button>
+            <button class="close-modal" onclick="closeOrdersModal()">&times;</button>
         </div>
-        <div id="ordersList">Loading your orders...</div>
+        <div id="ordersContainer">Loading your orders...</div>
     </div>
 </div>
 
-<!-- FLOATING WHATSAPP SUPPORT -->
-<a href="https://wa.me"
-   target="_blank"
-   class="whatsapp-float"
-   title="Chat with MANYZA Support">
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me!" target="_blank" class="wa-float" title="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
 </a>
 
 <script>
-const scriptURL =
-"https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
+const scriptURL = "https://google.com";
 
-let PRODUCTS = [];
+let storeCatalogs = [];
+let storeProducts = [];
 
-function getOrCreateMemberId() {
-    let mId = localStorage.getItem("MANYZA_MEMBER_ID");
-    if (!mId) {
-        mId = "MNZ" + Math.floor(100000 + Math.random() * 900000);
-        localStorage.setItem("MANYZA_MEMBER_ID", mId);
+// Helper to render Photo, MP4 Video, or YouTube Embed
+function renderMediaHTML(url) {
+    if (!url) return "";
+    const clean = url.trim();
+    // Check YouTube
+    const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch && ytMatch[1]) {
+        return `<div class="video-iframe-wrap"><iframe src="https://youtube.com{ytMatch[1]}?rel=0" allowfullscreen></iframe></div>`;
     }
-    return mId;
+    // Check MP4 / WebM
+    if (clean.toLowerCase().endsWith(".mp4") || clean.toLowerCase().endsWith(".webm")) {
+        return `<video src="${clean}" controls autoplay muted loop playsinline></video>`;
+    }
+    // Default Image
+    return `<img src="${clean}" alt="MANYZA Media" loading="lazy">`;
 }
 
-const currentMemberId = getOrCreateMemberId();
+// Default Layout if Admin hasn't published yet
+function getFallbackSections() {
+    return [
+        {
+            type: "hero",
+            title: "Live Premium.",
+            highlight: "Less Pay.",
+            subtitle: "Discover stylish gadgets and accessories designed for your everyday lifestyle at unbeatable prices.",
+            btnText: "SHOP NOW",
+            btnLink: "catalog.html",
+            mediaUrl: "",
+            fontFamily: "'Segoe UI', sans-serif",
+            fontSize: "46px",
+            align: "left"
+        },
+        {
+            type: "catalogs",
+            title: "Shop by Category",
+            subtitle: "Find exactly what you need",
+            fontFamily: "'Segoe UI', sans-serif",
+            fontSize: "28px",
+            align: "left"
+        },
+        {
+            type: "products",
+            title: "Best Sellers",
+            subtitle: "Top rated collections from MANYZA",
+            fontFamily: "'Segoe UI', sans-serif",
+            fontSize: "30px",
+            align: "center"
+        }
+    ];
+}
 
-async function initHomePage() {
-    // 0. Apply Live Site Design from Admin Dashboard
-try {
-    const setRes = await fetch(scriptURL + "?action=getSiteSettings");
-    const setData = await setRes.json();
-    if (setData && setData.success && setData.settings) {
-        const s = setData.settings;
-        if (s.heroTitle1 || s.heroTitle2) {
-            document.querySelector(".hero-title").innerHTML = `${s.heroTitle1 || "Live Premium."}<br><span>${s.heroTitle2 || "Less Pay."}</span>`;
-        }
-        if (s.heroSub) document.querySelector(".hero-sub").innerText = s.heroSub;
-        if (s.heroImage) document.querySelector(".hero-visual img").src = s.heroImage;
-        if (s.promoTitle1 || s.promoTitle2) {
-            document.querySelector(".upgrade-content h2").innerHTML = `${s.promoTitle1 || "Upgrade"}<br><span>${s.promoTitle2 || "Your Everyday."}</span>`;
-        }
-        if (s.promoSub) document.querySelector(".upgrade-content p").innerText = s.promoSub;
-        if (s.promoImage) document.querySelector(".upgrade-img img").src = s.promoImage;
-        if (s.whyDesc) document.querySelector(".why-desc").innerText = s.whyDesc;
-        if (s.whyImage) document.querySelector(".showcase-banner img").src = s.whyImage;
-        if (s.accentColor) {
-            document.querySelectorAll(".hero-btn, .orders-btn, .btn-buy, .badge-off").forEach(el => {
-                el.style.background = s.accentColor;
-            });
-        }
-    }
-} catch (e) { console.log("Settings load skipped"); }
-
-    // 1. Load Catalogs
-    const catGrid = document.getElementById("homeCatalogGrid");
+async function initStorefront() {
     try {
-        const catRes = await fetch(scriptURL + "?action=getCatalogs");
-        const catData = await catRes.json();
-        const cats = (catData.catalogs || []).filter(c => String(c.status).toLowerCase() === "active");
-        if (cats.length) {
-            catGrid.innerHTML = cats.map(c => `
-                <a href="catalog.html?category=${encodeURIComponent(c.name)}" class="cat-card">
-                    <img src="${c.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${c.name}" loading="lazy">
-                    <span>${c.name}</span>
-                </a>
-            `).join("");
-        } else {
-            catGrid.innerHTML = `<a href="catalog.html" class="cat-card"><img src="MANYZA Futuristic Logo Banner.png"><span>All Products</span></a>`;
-        }
-    } catch (e) {
-        catGrid.innerHTML = `<a href="catalog.html" class="cat-card"><img src="MANYZA Futuristic Logo Banner.png"><span>Browse Store</span></a>`;
-    }
+        // Fetch Settings, Catalogs, and Products in parallel
+        const [setRes, catRes, prodRes] = await Promise.all([
+            fetch(scriptURL + "?action=getSiteSettings").then(r => r.json()).catch(() => ({})),
+            fetch(scriptURL + "?action=getCatalogs").then(r => r.json()).catch(() => ({})),
+            fetch(scriptURL + "?action=getProducts").then(r => r.json()).catch(() => ({}))
+        ]);
 
-    // 2. Load Best Sellers
-    const grid = document.getElementById("productGrid");
-    try {
-        const res = await fetch(scriptURL + "?action=getProducts");
-        const data = await res.json();
-        if (data && data.success && Array.isArray(data.products)) {
-            PRODUCTS = data.products.filter(p => String(p.status).toLowerCase() === "active");
-            renderProducts(PRODUCTS);
-        } else {
-            grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;'>No products available yet.</p>";
+        storeCatalogs = (catRes && catRes.catalogs) ? catRes.catalogs : [];
+        storeProducts = (prodRes && prodRes.products) ? prodRes.products : [];
+
+        let sections = getFallbackSections();
+        if (setRes && setRes.success && setRes.settings) {
+            const s = setRes.settings;
+            if (s.accentColor) {
+                document.documentElement.style.setProperty("--accent", s.accentColor);
+            }
+            if (s.pageSectionsJson) {
+                try {
+                    const parsed = JSON.parse(s.pageSectionsJson);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        sections = parsed;
+                    }
+                } catch (e) {}
+            }
         }
+
+        renderDynamicPage(sections);
     } catch (err) {
-        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#f87171;'>Unable to load products. Please refresh.</p>";
+        renderDynamicPage(getFallbackSections());
     }
 }
 
-function renderProducts(list) {
-    const grid = document.getElementById("productGrid");
-    if (!list.length) {
-        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;'>No matching products found.</p>";
-        return;
-    }
+function renderDynamicPage(sections) {
+    const main = document.getElementById("dynamicStorefront");
+    main.innerHTML = sections.map(sec => {
+        const fontStyle = `font-family:${sec.fontFamily || "'Segoe UI', sans-serif"}; font-size:${sec.fontSize || "32px"};`;
+        const alignStyle = `text-align:${sec.align || "left"};`;
 
-    grid.innerHTML = list.map(function(item) {
-        const discount = item.originalPrice > item.price
-            ? Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)
-            : 0;
+        // 1. HERO BANNER
+        if (sec.type === "hero") {
+            const hasMedia = Boolean(sec.mediaUrl && sec.mediaUrl.trim());
+            const modeClass = !hasMedia || sec.align === "center" ? "center-mode" : (sec.align === "right" ? "right-mode" : "");
+            return `
+            <section class="hero-sec">
+                <div class="hero-inner ${modeClass}" style="${alignStyle}">
+                    <div>
+                        <h1 style="${fontStyle} font-weight:900; line-height:1.15;">
+                            ${sec.title || ""} <span class="highlight-text">${sec.highlight || ""}</span>
+                        </h1>
+                        <p class="hero-sub">${sec.subtitle || ""}</p>
+                        ${sec.btnText ? `<a href="${sec.btnLink || 'catalog.html'}" class="cta-btn">${sec.btnText}</a>` : ""}
+                    </div>
+                    ${hasMedia ? `<div class="media-box">${renderMediaHTML(sec.mediaUrl)}</div>` : ""}
+                </div>
+            </section>`;
+        }
 
-        return `
-        <div class="product-card">
-            <a href="product.html?id=${encodeURIComponent(item.id)}" class="prod-img-link">
-                ${discount > 0 ? `<span class="badge-off">${discount}% OFF</span>` : ""}
-                ${item.cod ? `<span class="badge-cod">COD Available</span>` : ""}
-                <img src="${item.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${item.name}" loading="lazy">
-            </a>
-            <div class="prod-body">
-                <div class="prod-cat">${item.category}</div>
-                <a href="product.html?id=${encodeURIComponent(item.id)}" class="prod-name">${item.name}</a>
-                <div class="prod-prices">
-                    <span class="price-now">₹${item.price.toLocaleString("en-IN")}</span>
-                    ${item.originalPrice > item.price ? `<span class="price-old">₹${item.originalPrice.toLocaleString("en-IN")}</span>` : ""}
+        // 2. PHOTO / VIDEO + TEXT SPLIT
+        if (sec.type === "split") {
+            const posClass = sec.mediaPosition === "left" ? "media-left" : "";
+            return `
+            <section class="section-wrapper">
+                <div class="split-grid ${posClass}" style="${alignStyle}">
+                    <div class="split-text">
+                        <h2 style="${fontStyle} font-weight:800; line-height:1.2;">
+                            ${sec.title || ""} <span class="highlight-text">${sec.highlight || ""}</span>
+                        </h2>
+                        <p style="color:var(--muted); margin-top:12px; font-size:16px; line-height:1.6;">${sec.subtitle || ""}</p>
+                        ${sec.btnText ? `<a href="${sec.btnLink || 'catalog.html'}" class="cta-btn">${sec.btnText}</a>` : ""}
+                    </div>
+                    <div class="split-media media-box">
+                        ${sec.mediaUrl ? renderMediaHTML(sec.mediaUrl) : ""}
+                    </div>
                 </div>
-                <div class="prod-actions">
-                    <a href="product.html?id=${encodeURIComponent(item.id)}" class="btn-view">Details</a>
-                    <button type="button" class="btn-buy" onclick="buyProduct('${item.id}')">Buy Now</button>
+            </section>`;
+        }
+
+        // 3. FULL-WIDTH VIDEO
+        if (sec.type === "video") {
+            return `
+            <section class="section-wrapper" style="${alignStyle}">
+                <h2 style="${fontStyle} font-weight:800; margin-bottom:8px;">${sec.title || ""}</h2>
+                ${sec.subtitle ? `<p style="color:var(--muted); margin-bottom:22px; font-size:15px;">${sec.subtitle}</p>` : ""}
+                <div class="media-box">
+                    ${sec.mediaUrl ? renderMediaHTML(sec.mediaUrl) : ""}
                 </div>
-            </div>
-        </div>
-        `;
+            </section>`;
+        }
+
+        // 4. CATALOGS GRID
+        if (sec.type === "catalogs") {
+            const catsHTML = storeCatalogs.length
+                ? storeCatalogs.map(c => `
+                    <a href="catalog.html?category=${encodeURIComponent(c.name)}" class="cat-card">
+                        <img src="${c.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${c.name}">
+                        <h4>${c.name}</h4>
+                    </a>`).join("")
+                : `<p style="color:var(--muted);">No categories available yet.</p>`;
+
+            return `
+            <section class="section-wrapper" style="${alignStyle}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <h2 style="${fontStyle} font-weight:800;">${sec.title || "Shop by Category"}</h2>
+                        <p style="color:var(--muted); font-size:14px; margin-top:4px;">${sec.subtitle || ""}</p>
+                    </div>
+                    <a href="catalog.html" style="color:var(--accent); font-weight:bold; text-decoration:none; font-size:14px;">View All →</a>
+                </div>
+                <div class="cat-grid">${catsHTML}</div>
+            </section>`;
+        }
+
+        // 5. PRODUCTS GRID
+        if (sec.type === "products") {
+            const prodsHTML = storeProducts.length
+                ? storeProducts.map(p => {
+                    const disc = p.originalPrice > p.price ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+                    return `
+                    <a href="product.html?id=${encodeURIComponent(p.id)}" class="prod-card" style="text-align:left;">
+                        <div class="prod-img-wrap">
+                            ${disc > 0 ? `<span class="discount-badge">${disc}% OFF</span>` : ""}
+                            <img src="${p.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${p.name}" loading="lazy">
+                        </div>
+                        <div class="prod-info">
+                            <div>
+                                <div class="prod-cat">${p.category}</div>
+                                <div class="prod-title">${p.name}</div>
+                            </div>
+                            <div class="price-row">
+                                <span class="offer-price">₹${p.price}</span>
+                                ${p.originalPrice > p.price ? `<span class="mrp-price">₹${p.originalPrice}</span>` : ""}
+                            </div>
+                        </div>
+                    </a>`;
+                }).join("")
+                : `<p style="color:var(--muted);">Products coming soon!</p>`;
+
+            return `
+            <section class="section-wrapper" style="${alignStyle}">
+                <h2 style="${fontStyle} font-weight:800;">${sec.title || "Best Sellers"}</h2>
+                <p style="color:var(--muted); font-size:14px; margin-top:4px;">${sec.subtitle || ""}</p>
+                <div class="prod-grid">${prodsHTML}</div>
+            </section>`;
+        }
+
+        return "";
     }).join("");
 }
 
-function filterHomeProducts() {
-    const q = document.getElementById("searchInput").value.toLowerCase().trim();
-    const filtered = PRODUCTS.filter(p =>
-        p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
-    );
-    renderProducts(filtered);
+/* ==========================================================
+   MY ORDERS MODAL LOGIC
+========================================================== */
+function openOrdersModal() {
+    document.getElementById("ordersModal").style.display = "flex";
+    fetchUserOrders();
 }
-
-function buyProduct(productId) {
-    const item = PRODUCTS.find(p => p.id === productId);
-    if (!item) return;
-
-    const defaultColor = (item.colors && item.colors.length) ? item.colors[0] : "";
-    const sessionId = "S" + Date.now();
-
-    let checkoutURL =
-        "checkout.html" +
-        "?product=" + encodeURIComponent(item.name) +
-        "&price=" + encodeURIComponent(item.price) +
-        "&originalPrice=" + encodeURIComponent(item.originalPrice) +
-        "&quantity=1" +
-        "&session=" + encodeURIComponent(sessionId) +
-        "&memberId=" + encodeURIComponent(currentMemberId) +
-        "&cod=" + (item.cod ? "1" : "0");
-
-    if (defaultColor) {
-        checkoutURL += "&color=" + encodeURIComponent(defaultColor);
+function closeOrdersModal() {
+    document.getElementById("ordersModal").style.display = "none";
+}
+async function fetchUserOrders() {
+    const box = document.getElementById("ordersContainer");
+    const memberId = localStorage.getItem("MANYZA_MEMBER_ID") || localStorage.getItem("memberId") || "";
+    if (!memberId) {
+        box.innerHTML = `<p style="color:#6b7280; font-size:14px; text-align:center; padding:20px 0;">You haven't placed any orders from this device yet.</p>`;
+        return;
     }
-
-    window.location.href = checkoutURL;
-}
-
-async function openMyOrders() {
-    const modal = document.getElementById("ordersModal");
-    const listEl = document.getElementById("ordersList");
-    modal.classList.add("show");
-    listEl.innerHTML = "<p style='text-align:center;padding:20px;color:#94a3b8;'>Loading orders...</p>";
-
+    box.innerHTML = `<p style="text-align:center; color:#6b7280;">Loading your orders...</p>`;
     try {
-        const res = await fetch(scriptURL + "?memberId=" + encodeURIComponent(currentMemberId));
+        const res = await fetch(scriptURL + "?memberId=" + encodeURIComponent(memberId));
         const data = await res.json();
-
-        if (!data.success || !data.orders || !data.orders.length) {
-            listEl.innerHTML = "<p style='text-align:center;padding:25px;color:#94a3b8;'>No orders found on this device yet.</p>";
-            return;
+        if (data.success && data.orders && data.orders.length > 0) {
+            box.innerHTML = data.orders.reverse().map(o => `
+                <div class="order-item-card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong>#${o.orderId}</strong>
+                        <span class="status-pill">${o.status}</span>
+                    </div>
+                    <div style="font-size:14px; font-weight:600;">${o.product} (x${o.quantity})</div>
+                    <div style="font-size:13px; color:#4b5563; margin-top:4px;">Total: ₹${o.totalPrice} • ${o.paymentMethod}</div>
+                    ${o.trackingId ? `<div style="font-size:12px; color:#059669; margin-top:5px; font-weight:bold;">Tracking ID: ${o.trackingId}</div>` : ""}
+                </div>
+            `).join("");
+        } else {
+            box.innerHTML = `<p style="color:#6b7280; font-size:14px; text-align:center; padding:20px 0;">No orders found for your account.</p>`;
         }
-
-        listEl.innerHTML = data.orders.slice().reverse().map(function(ord) {
-            const isPaid = String(ord.status).toLowerCase() === "paid";
-            return `
-            <div class="order-item">
-                <div class="order-item-top">
-                    <span>Order #${ord.orderId}</span>
-                    <span class="status-badge ${isPaid ? "" : "pending"}">${ord.status}</span>
-                </div>
-                <div class="order-item-name">${ord.product} (x${ord.quantity})</div>
-                <div class="order-item-meta">
-                    Total: <strong>₹${ord.totalPrice}</strong> | Method: ${ord.paymentMethod}<br>
-                    ${ord.trackingId ? `Tracking ID: <strong>${ord.trackingId}</strong>` : "Tracking ID will be updated once shipped."}
-                </div>
-            </div>
-            `;
-        }).join("");
-    } catch (err) {
-        listEl.innerHTML = "<p style='text-align:center;padding:20px;color:#f87171;'>Unable to load orders right now.</p>";
+    } catch (e) {
+        box.innerHTML = `<p style="color:#dc2626; font-size:14px; text-align:center;">Unable to load orders right now.</p>`;
     }
 }
 
-function closeMyOrders() {
-    document.getElementById("ordersModal").classList.remove("show");
-}
-
-initHomePage();
+// Start Storefront
+initStorefront();
 </script>
 </body>
 </html>
