@@ -44,12 +44,24 @@ body { background: #cbd5e1; color: #111827; height: 100vh; display: flex; flex-d
 .site-shell-preview {
     width: 100%;
     max-width: 1100px;
-    min-width: 720px;
     background: #ffffff;
     box-shadow: 0 20px 50px rgba(0,0,0,0.22);
     border-radius: 10px;
     overflow: hidden;
+    transition: max-width 0.3s ease;
 }
+.site-shell-preview.mobile-preview {
+    max-width: 390px;
+}
+@media (max-width: 850px) {
+    body { height: auto; overflow-y: auto; }
+    .studio-topbar { flex-wrap: wrap; height: auto; padding: 10px; gap: 8px; }
+    .workspace { flex-direction: column; overflow: visible; }
+    .left-dock, .right-inspector { width: 100%; height: auto; border: none; border-bottom: 1px solid #cbd5e1; }
+    .canvas-scroll { padding: 10px; }
+    .site-shell-preview { max-width: 100%; }
+}
+
 .preview-top-banner { background: #000000; padding: 8px 15px 4px; text-align: center; }
 .preview-top-banner img { max-height: 62px; }
 .preview-navbar { background: #0b0b0b; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; }
@@ -176,6 +188,11 @@ label { display: block; font-size: 11px; font-weight: 700; color: #374151; margi
         <button type="button" class="publish-btn" id="pubBtn" onclick="publishFreeCanvas()"><i class="fa-solid fa-rocket"></i> Publish Live</button>
         <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
     </div>
+            <div style="display:flex; background:#18181b; border-radius:6px; padding:3px;">
+            <button type="button" id="btnDeskMode" onclick="setStudioMode('desktop')" style="background:#3f3f46; color:#fff; border:none; padding:5px 9px; border-radius:4px; cursor:pointer;" title="Desktop View"><i class="fa-solid fa-desktop"></i></button>
+            <button type="button" id="btnMobMode" onclick="setStudioMode('mobile')" style="background:none; color:#a1a1aa; border:none; padding:5px 9px; border-radius:4px; cursor:pointer;" title="Mobile View"><i class="fa-solid fa-mobile-screen"></i></button>
+        </div>
+
 </header>
 
 <div class="workspace">
@@ -472,6 +489,21 @@ function switchWorkspace(tabId, btn) {
     btn.classList.add("active");
     if (tabId === "ordersTab" && !allOrders.length) loadOrders();
 }
+     function setStudioMode(mode) {
+    const shell = document.querySelector(".site-shell-preview");
+    const dBtn = document.getElementById("btnDeskMode");
+    const mBtn = document.getElementById("btnMobMode");
+    if (mode === "mobile") {
+        shell.classList.add("mobile-preview");
+        mBtn.style.background = "#3f3f46"; mBtn.style.color = "#fff";
+        dBtn.style.background = "none"; dBtn.style.color = "#a1a1aa";
+    } else {
+        shell.classList.remove("mobile-preview");
+        dBtn.style.background = "#3f3f46"; dBtn.style.color = "#fff";
+        mBtn.style.background = "none"; mBtn.style.color = "#a1a1aa";
+    }
+}
+
 
 function updateAccentPreview(color) {
     document.documentElement.style.setProperty("--accent", color);
