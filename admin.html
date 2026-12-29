@@ -3,198 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MANYZA Studio | Visual Page Builder &amp; Store Admin</title>
+<title>MANYZA Studio | Free-Form Wix Visual Editor</title>
 <link rel="stylesheet" href="https://cloudflare.com">
-<script src="https://cloudflare.com"></script>
 <style>
-:root {
-    --accent: #2563EB;
-    --dark: #0f172a;
-    --panel: #ffffff;
-    --border: #e2e8f0;
-}
+:root { --accent: #2563EB; --panel: #ffffff; --border: #e2e8f0; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-body { background: #e2e8f0; color: #111827; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+body { background: #cbd5e1; color: #111827; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-/* TOP STUDIO HEADER */
-.studio-topbar { height: 58px; background: #000; color: #fff; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #222; flex-shrink: 0; z-index: 1000; }
-.brand-area { display: flex; align-items: center; gap: 14px; }
-.brand-area h1 { font-size: 16px; letter-spacing: 1.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.main-nav { display: flex; gap: 6px; background: #18181b; padding: 4px; border-radius: 8px; overflow-x: auto; }
-.nav-pill { padding: 7px 14px; border: none; background: transparent; color: #a1a1aa; font-size: 13px; font-weight: 700; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* TOP STUDIO BAR */
+.studio-topbar { height: 56px; background: #000; color: #fff; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #222; flex-shrink: 0; z-index: 1000; }
+.brand-area { display: flex; align-items: center; gap: 12px; }
+.brand-area h1 { font-size: 15px; letter-spacing: 1.5px; font-weight: 800; }
+.main-nav { display: flex; gap: 5px; background: #18181b; padding: 4px; border-radius: 8px; }
+.nav-pill { padding: 6px 12px; border: none; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
 .nav-pill.active { background: #2563EB; color: #fff; }
-.top-actions { display: flex; align-items: center; gap: 10px; }
-.device-toggle { display: flex; background: #18181b; border-radius: 6px; padding: 3px; }
-.dev-btn { background: none; border: none; color: #a1a1aa; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
-.dev-btn.active { background: #3f3f46; color: #fff; }
-.publish-btn { background: #16a34a; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-.publish-btn:hover { background: #15803d; }
-.publish-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.view-link { color: #d1d5db; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border: 1px solid #374151; border-radius: 6px; }
-.logout-btn { background: #1f2937; color: #f87171; border: 1px solid #374151; padding: 7px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.publish-btn { background: #16a34a; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.publish-btn:disabled { opacity: 0.6; }
+.view-link { color: #d1d5db; text-decoration: none; font-size: 12px; padding: 6px 10px; border: 1px solid #374151; border-radius: 6px; }
+.logout-btn { background: #1f2937; color: #f87171; border: 1px solid #374151; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
-/* LOGIN OVERLAY */
+/* LOGIN */
 .login-screen { position: fixed; inset: 0; background: #09090b; display: flex; align-items: center; justify-content: center; z-index: 5000; }
-.login-box { background: #fff; padding: 35px; border-radius: 14px; width: 370px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
-.login-box h2 { font-size: 22px; margin-bottom: 6px; }
-.login-box p { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+.login-box { background: #fff; padding: 32px; border-radius: 14px; width: 350px; text-align: center; }
 
-/* WORKSPACE LAYOUT */
+/* WORKSPACE */
 .workspace { flex: 1; display: flex; overflow: hidden; }
 .tab-view { display: none; width: 100%; height: 100%; }
 .tab-view.active { display: flex; }
 
-/* LEFT SIDEBAR */
-.left-dock { width: 245px; background: var(--panel); border-right: 1px solid var(--border); padding: 15px; overflow-y: auto; flex-shrink: 0; }
+/* LEFT DOCK */
+.left-dock { width: 230px; background: var(--panel); border-right: 1px solid var(--border); padding: 14px; overflow-y: auto; flex-shrink: 0; }
 .dock-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; font-weight: 800; margin-bottom: 10px; }
-.element-item { width: 100%; padding: 10px 12px; margin-bottom: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1e293b; transition: 0.2s; }
-.element-item:hover { border-color: #2563EB; background: #eff6ff; color: #2563EB; }
-.element-item i { font-size: 15px; color: #2563EB; width: 18px; text-align: center; }
+.add-el-btn { width: 100%; padding: 10px 12px; margin-bottom: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1e293b; }
+.add-el-btn:hover { border-color: #2563EB; background: #eff6ff; color: #2563EB; }
+.add-el-btn i { color: #2563EB; width: 18px; text-align: center; }
 
-/* CENTER LIVE CANVAS */
-.canvas-area { flex: 1; background: #cbd5e1; padding: 22px; overflow-y: auto; display: flex; justify-content: center; align-items: flex-start; }
-.live-frame { width: 100%; max-width: 1100px; background: #fff; min-height: 85vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.18); overflow: hidden; transition: max-width 0.3s ease; }
-.live-frame.mobile-mode { max-width: 390px; }
-.mock-banner { background: #000; text-align: center; }
-.mock-banner img { max-height: 60px; }
-.mock-nav { background: #0b0b0b; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; }
-
-/* DRAGGABLE CANVAS BLOCK */
-.canvas-block { position: relative; border: 2px solid transparent; transition: border-color 0.2s; cursor: pointer; }
-.canvas-block:hover { border-color: #93c5fd; }
-.canvas-block.selected { border-color: #2563EB; }
-.block-float-bar { position: absolute; top: 6px; right: 6px; background: #2563EB; color: #fff; border-radius: 6px; padding: 4px 8px; display: none; align-items: center; gap: 8px; z-index: 50; font-size: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-.canvas-block:hover .block-float-bar, .canvas-block.selected .block-float-bar { display: flex; }
-.drag-handle { cursor: grab; padding: 2px 5px; font-weight: bold; }
-.float-del-btn { background: #dc2626; border: none; color: #fff; padding: 3px 7px; border-radius: 4px; cursor: pointer; font-size: 11px; }
-[contenteditable="true"]:focus { outline: 2px dashed #2563EB; background: rgba(37, 99, 235, 0.08); border-radius: 4px; }
-
-/* PREVIEW BLOCK STYLES */
-.pv-announce { padding: 11px 20px; font-weight: 700; letter-spacing: 0.4px; }
-.pv-hero { background: linear-gradient(135deg, #050505 0%, #111827 100%); color: #fff; padding: 50px 25px; }
-.pv-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; }
-.pv-hero-grid.single-col { grid-template-columns: 1fr; }
-.pv-sec { padding: 40px 25px; border-bottom: 1px solid #f1f5f9; }
-.pv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; }
-.pv-split.media-left .pv-media { order: -1; }
-.pv-media img, .pv-media video { width: 100%; border-radius: 10px; max-height: 280px; object-fit: cover; }
-.pv-btn { display: inline-block; margin-top: 14px; padding: 10px 22px; background: var(--accent); color: #fff; border-radius: 6px; font-size: 13px; font-weight: bold; }
-.pv-placeholder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
-.pv-card-mock { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #f8fafc; text-align: center; }
-.pv-card-mock img { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; }
-.pv-socials { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 15px; }
-.pv-soc-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-
-/* RIGHT INSPECTOR PANEL & FONT PICKER */
-.right-inspector { width: 320px; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; overflow-y: auto; flex-shrink: 0; }
-.font-picker-box { border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 8px; margin-bottom: 10px; }
-.font-list-scroll { max-height: 150px; overflow-y: auto; border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; margin-top: 6px; }
-.font-opt { padding: 7px 10px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
-.font-opt:hover, .font-opt.active { background: #eff6ff; color: #2563EB; font-weight: bold; }
-
-/* STORE MANAGER TABS */
-.manager-scroll { flex: 1; overflow-y: auto; padding: 25px; }
-.manager-container { max-width: 960px; margin: 0 auto 60px; }
-.card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid #e5e7eb; }
-.card-title { font-size: 17px; font-weight: bold; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 5px; margin-top: 8px; }
-.input-field, .textarea-field, .select-field { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; margin-bottom: 10px; outline: none; background: #fff; }
-.textarea-field { min-height: 85px; resize: vertical; }
-.checkbox-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 16px; font-size: 14px; font-weight: bold; }
-.checkbox-row input { width: 18px; height: 18px; }
-.primary-btn { width: 100%; padding: 13px; background: #2563EB; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
-.primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.gallery-preview { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-.thumb-box { position: relative; width: 82px; height: 82px; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
-.thumb-box img { width: 100%; height: 100%; object-fit: cover; }
-.remove-img-btn { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #dc2626; color: #fff; border: none; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.list-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 10px; background: #f9fafb; }
-.item-left { display: flex; align-items: center; gap: 12px; }
-.item-left img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
-.item-title { font-weight: bold; font-size: 15px; }
-.item-meta { font-size: 12px; color: #6b7280; margin-top: 3px; }
-.action-btns { display: flex; gap: 6px; }
-.edit-btn { padding: 7px 12px; border: none; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; background: #e0e7ff; color: #1d4ed8; }
-.del-btn { padding: 7px 12px; border: none; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; background: #fee2e2; color: #b91c1c; }
-.save-sm-btn { padding: 7px 12px; border: none; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; background: #0a8f3d; color: #fff; }
-.order-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; }
-.order-top { display: flex; justify-content: space-between; border-bottom: 1px solid #f3f4f6; padding-bottom: 8px; margin-bottom: 8px; }
-.order-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f3f4f6; }
-.order-controls select, .order-controls input { padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; }
-
-@media (max-width: 850px) {
-    .workspace { flex-direction: column; overflow-y: auto; }
-    .left-dock, .right-inspector { width: 100%; height: auto; }
-    .form-grid { grid-template-columns: 1fr; }
-    .list-item { flex-direction: column; align-items: flex-start; }
+/* FREE-FORM CANVAS */
+.canvas-scroll { flex: 1; overflow: auto; padding: 24px; display: flex; justify-content: center; align-items: flex-start; }
+.wix-board {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-width: 700px;
+    height: 800px;
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
 }
+
+/* DRAGGABLE & RESIZABLE FREE ELEMENT */
+.drag-node {
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+    border: 1.5px dashed transparent;
+    transition: border-color 0.15s;
+}
+.drag-node:hover { border-color: #93c5fd; }
+.drag-node.active-node { border: 2px solid #2563EB; }
+.drag-node:active { cursor: grabbing; }
+
+.node-toolbar {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    background: #2563EB;
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    z-index: 999;
+}
+.drag-node.active-node .node-toolbar { display: flex; }
+.node-del { background: #dc2626; border: none; color: #fff; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 10px; }
+
+/* RESIZE HANDLE (BOTTOM RIGHT CORNER) */
+.resize-handle {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 14px;
+    height: 14px;
+    background: #2563EB;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    cursor: nwse-resize;
+    display: none;
+    z-index: 999;
+}
+.drag-node.active-node .resize-handle { display: block; }
+
+.node-content { width: 100%; height: 100%; overflow: hidden; }
+.node-content img, .node-content video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; pointer-events: none; }
+.node-btn-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; }
+
+/* RIGHT INSPECTOR */
+.right-inspector { width: 310px; background: var(--panel); border-left: 1px solid var(--border); padding: 15px; overflow-y: auto; flex-shrink: 0; }
+.font-box { border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 8px; margin-bottom: 10px; }
+.font-scroll { max-height: 140px; overflow-y: auto; border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; margin-top: 6px; }
+.font-row { padding: 6px 10px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f5f9; }
+.font-row:hover, .font-row.sel { background: #eff6ff; color: #2563EB; font-weight: bold; }
+
+/* MANAGER TABS */
+.manager-scroll { flex: 1; overflow-y: auto; padding: 22px; }
+.manager-container { max-width: 920px; margin: 0 auto 50px; }
+.card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 18px; border: 1px solid #e5e7eb; }
+.card-title { font-size: 16px; font-weight: bold; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-size: 11px; font-weight: 700; color: #374151; margin: 8px 0 4px; text-transform: uppercase; }
+.inp, .txt, .sel { width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
+.primary-btn { width: 100%; padding: 12px; background: #2563EB; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+.gallery-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.thumb-box { position: relative; width: 75px; height: 75px; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
+.thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+.remove-img-btn { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; background: #dc2626; color: #fff; border: none; font-size: 11px; cursor: pointer; }
+.list-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 8px; background: #f9fafb; }
+.item-left { display: flex; align-items: center; gap: 10px; }
+.item-left img { width: 55px; height: 55px; object-fit: cover; border-radius: 6px; }
+.edit-btn { padding: 6px 10px; border: none; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; background: #e0e7ff; color: #1d4ed8; }
+.del-btn { padding: 6px 10px; border: none; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; background: #fee2e2; color: #b91c1c; }
 </style>
 </head>
 <body>
 
 <div class="login-screen" id="loginScreen">
     <div class="login-box">
-        <h2>MANYZA STUDIO</h2>
-        <p>Enter Admin PIN to launch Wix-Style Visual Editor</p>
-        <input type="password" id="pinInput" class="input-field" placeholder="Admin PIN" maxlength="10" style="text-align:center; font-size:18px; letter-spacing:4px;">
-        <button type="button" class="primary-btn" onclick="unlockStudio()">Open Studio</button>
+        <h2 style="margin-bottom:6px;">MANYZA FREE-FORM STUDIO</h2>
+        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">Enter Admin PIN to drag &amp; design freely</p>
+        <input type="password" id="pinInput" class="inp" placeholder="Admin PIN" style="text-align:center; font-size:18px; letter-spacing:4px;">
+        <button type="button" class="primary-btn" onclick="unlockStudio()">Launch Studio</button>
     </div>
 </div>
 
 <header class="studio-topbar">
     <div class="brand-area">
-        <h1><i class="fa-solid fa-wand-magic-sparkles" style="color:#3b82f6;"></i> MANYZA STUDIO</h1>
+        <h1><i class="fa-solid fa-up-down-left-right" style="color:#3b82f6;"></i> MANYZA STUDIO</h1>
         <div class="main-nav">
-            <button type="button" class="nav-pill active" onclick="openWorkspaceTab('editorView', this)"><i class="fa-solid fa-paintbrush"></i> Page Builder</button>
-            <button type="button" class="nav-pill" onclick="openWorkspaceTab('productsTab', this)"><i class="fa-solid fa-box-open"></i> Products</button>
-            <button type="button" class="nav-pill" onclick="openWorkspaceTab('catalogsTab', this)"><i class="fa-solid fa-folder-tree"></i> Catalogs</button>
-            <button type="button" class="nav-pill" onclick="openWorkspaceTab('ordersTab', this)"><i class="fa-solid fa-receipt"></i> Orders</button>
-            <button type="button" class="nav-pill" onclick="openWorkspaceTab('policiesTab', this)"><i class="fa-solid fa-file-shield"></i> Policies</button>
+            <button type="button" class="nav-pill active" onclick="switchWorkspace('editorView', this)"><i class="fa-solid fa-paintbrush"></i> Free Canvas</button>
+            <button type="button" class="nav-pill" onclick="switchWorkspace('productsTab', this)"><i class="fa-solid fa-box"></i> Products</button>
+            <button type="button" class="nav-pill" onclick="switchWorkspace('catalogsTab', this)"><i class="fa-solid fa-folder"></i> Catalogs</button>
+            <button type="button" class="nav-pill" onclick="switchWorkspace('ordersTab', this)"><i class="fa-solid fa-receipt"></i> Orders</button>
+            <button type="button" class="nav-pill" onclick="switchWorkspace('policiesTab', this)"><i class="fa-solid fa-file-shield"></i> Policies</button>
         </div>
     </div>
     <div class="top-actions">
-        <div class="device-toggle">
-            <button type="button" class="dev-btn active" id="btnDesktop" onclick="setPreviewDevice('desktop')"><i class="fa-solid fa-desktop"></i></button>
-            <button type="button" class="dev-btn" id="btnMobile" onclick="setPreviewDevice('mobile')"><i class="fa-solid fa-mobile-screen"></i></button>
-        </div>
         <a href="index.html" target="_blank" class="view-link">Live Site ↗</a>
-        <button type="button" class="publish-btn" id="publishBuilderBtn" onclick="publishPageBuilder()"><i class="fa-solid fa-rocket"></i> Publish Live</button>
+        <button type="button" class="publish-btn" id="pubBtn" onclick="publishFreeCanvas()"><i class="fa-solid fa-rocket"></i> Publish Live</button>
         <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
     </div>
 </header>
 
 <div class="workspace">
-    <!-- TAB 1: WIX-STYLE VISUAL EDITOR -->
+    <!-- TAB 1: FREE-FORM WIX CANVAS -->
     <div id="editorView" class="tab-view active">
         <aside class="left-dock">
-            <div class="dock-title">+ Add Section Block</div>
-            <button type="button" class="element-item" onclick="addSectionBlock('announcement')"><i class="fa-solid fa-bullhorn"></i> Announcement Bar</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('hero')"><i class="fa-solid fa-star"></i> Hero Banner</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('text')"><i class="fa-solid fa-align-left"></i> Custom Text Block</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('split')"><i class="fa-solid fa-columns"></i> Photo/Video + Text</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('video')"><i class="fa-solid fa-play-circle"></i> Full-Width Video</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('catalogs')"><i class="fa-solid fa-th-large"></i> Catalogs Grid</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('products')"><i class="fa-solid fa-shopping-bag"></i> Products Grid</button>
-            <button type="button" class="element-item" onclick="addSectionBlock('social')"><i class="fa-solid fa-share-nodes"></i> Social Links Bar</button>
+            <div class="dock-title">+ Add Free Element</div>
+            <button type="button" class="add-el-btn" onclick="addFreeItem('text')"><i class="fa-solid fa-font"></i> Add Text / Heading</button>
+            <button type="button" class="add-el-btn" onclick="addFreeItem('media')"><i class="fa-solid fa-photo-film"></i> Add Photo / Video</button>
+            <button type="button" class="add-el-btn" onclick="addFreeItem('button')"><i class="fa-solid fa-square-plus"></i> Add Action Button</button>
+            <button type="button" class="add-el-btn" onclick="addFreeItem('box')"><i class="fa-solid fa-vector-square"></i> Add Background Box</button>
 
-            <div class="dock-title" style="margin-top:20px;">Global Site Theme</div>
+            <div class="dock-title" style="margin-top:18px;">Canvas Settings</div>
+            <label>Canvas Background</label>
+            <input type="color" id="canvasBgColor" value="#ffffff" style="width:100%; height:34px; border:none; cursor:pointer;" oninput="updateCanvasStyle()">
+            <label>Canvas Height (px)</label>
+            <input type="number" id="canvasHeightInp" class="inp" value="800" min="400" max="3000" step="50" oninput="updateCanvasStyle()">
             <label>Brand Accent Color</label>
-            <input type="color" id="globalAccentColor" value="#2563EB" style="width:100%; height:36px; border:none; cursor:pointer;" onchange="updateAccentPreview(this.value)">
+            <input type="color" id="globalAccentColor" value="#2563EB" style="width:100%; height:34px; border:none; cursor:pointer;">
+
+            <p style="font-size:11px; color:#64748b; margin-top:12px; line-height:1.5;">
+                ✋ <b>Drag anywhere:</b> Click &amp; drag any item to place it wherever you want.<br>
+                ↘️ <b>Resize:</b> Drag the blue dot at the bottom-right corner to resize.
+            </p>
         </aside>
 
-        <main class="canvas-area">
-            <div class="live-frame" id="liveFrame">
-                <div class="mock-banner"><img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA"></div>
-                <div class="mock-nav"><span>MANYZA</span><span>Home &nbsp; Shop &nbsp; My Orders</span></div>
-                <div id="sortableCanvas"></div>
-            </div>
+        <main class="canvas-scroll">
+            <div class="wix-board" id="wixBoard"></div>
         </main>
 
-        <aside class="right-inspector" id="inspectorPanel">
-            <div class="dock-title">Section Properties (1000+ Fonts)</div>
-            <div id="inspectorContent">
-                <p style="font-size:13px; color:#64748b; margin-top:20px;">Click any section in the center preview to customize fonts, colors, photos, videos, or buttons.</p>
+        <aside class="right-inspector">
+            <div class="dock-title">Element Properties (1000+ Fonts)</div>
+            <div id="inspectorBox">
+                <p style="font-size:13px; color:#64748b; margin-top:15px;">Click any item on the board to edit text, font, color, photo, video, or layer order.</p>
             </div>
         </aside>
     </div>
@@ -203,30 +201,24 @@ label { display: block; font-size: 12px; font-weight: 700; color: #374151; margi
     <div id="productsTab" class="tab-view">
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
-                <div class="card-title">
-                    <span id="prodFormTitle"><i class="fa-solid fa-plus-circle"></i> Add New Product</span>
-                    <button type="button" id="cancelProdEditBtn" style="display:none;background:none;border:none;color:#b91c1c;font-weight:bold;cursor:pointer;" onclick="resetProductForm()">Cancel Edit</button>
-                </div>
+                <div class="card-title"><span id="prodFormTitle">Add New Product</span><button type="button" id="cancelProdEditBtn" style="display:none;background:none;border:none;color:#dc2626;font-weight:bold;cursor:pointer;" onclick="resetProductForm()">Cancel</button></div>
                 <input type="hidden" id="editProductId">
                 <div class="form-grid">
-                    <div><label>Product Name *</label><input type="text" id="pName" class="input-field" placeholder="Product name"></div>
+                    <div><label>Product Name *</label><input type="text" id="pName" class="inp"></div>
                     <div>
-                        <label>Catalog / Category *</label>
-                        <select id="pCategorySelect" class="select-field" onchange="handleCategorySelect()">
-                            <option value="General">General</option>
-                            <option value="__CUSTOM__">+ Type Custom Category</option>
-                        </select>
-                        <input type="text" id="pCategoryCustom" class="input-field" placeholder="Enter custom category name" style="display:none;">
+                        <label>Category *</label>
+                        <select id="pCategorySelect" class="sel" onchange="handleCategorySelect()"><option value="General">General</option><option value="__CUSTOM__">+ Type Custom Category</option></select>
+                        <input type="text" id="pCategoryCustom" class="inp" placeholder="Custom category" style="display:none;">
                     </div>
-                    <div><label>Offer Price (₹) *</label><input type="number" id="pPrice" class="input-field" placeholder="499"></div>
-                    <div><label>Original MRP (₹)</label><input type="number" id="pOriginalPrice" class="input-field" placeholder="1299"></div>
+                    <div><label>Offer Price (₹) *</label><input type="number" id="pPrice" class="inp"></div>
+                    <div><label>Original MRP (₹)</label><input type="number" id="pOriginalPrice" class="inp"></div>
                 </div>
-                <label>Product Description</label><textarea id="pDescription" class="textarea-field"></textarea>
-                <label>Colors (comma separated)</label><input type="text" id="pColors" class="input-field" placeholder="Black, Silver, Blue">
-                <label>Product Photos (Up to 10)</label><input type="file" id="pImagesInput" class="input-field" accept="image/*" multiple onchange="handleProductImages(event)">
+                <label>Description</label><textarea id="pDescription" class="txt" rows="3"></textarea>
+                <label>Colors (comma separated)</label><input type="text" id="pColors" class="inp" placeholder="Black, Blue">
+                <label>Photos (Up to 10)</label><input type="file" id="pImagesInput" class="inp" accept="image/*" multiple onchange="handleProductImages(event)">
                 <div class="gallery-preview" id="prodGalleryPreview"></div>
-                <div class="checkbox-row"><input type="checkbox" id="pCod" checked><label for="pCod" style="margin:0;">Cash on Delivery (COD) Available</label></div>
-                <button type="button" class="primary-btn" id="saveProdBtn" onclick="saveProduct()">Save &amp; Publish Product</button>
+                <label style="display:flex;align-items:center;gap:8px;margin:8px 0 14px;"><input type="checkbox" id="pCod" checked> Cash on Delivery Available</label>
+                <button type="button" class="primary-btn" id="saveProdBtn" onclick="saveProduct()">Save Product</button>
             </div>
             <div class="card">
                 <div class="card-title"><span>All Products (<span id="prodCount">0</span>)</span><button type="button" onclick="loadProducts()" style="background:none;border:none;color:#2563EB;font-weight:bold;cursor:pointer;">Refresh</button></div>
@@ -239,20 +231,14 @@ label { display: block; font-size: 12px; font-weight: 700; color: #374151; margi
     <div id="catalogsTab" class="tab-view">
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
-                <div class="card-title">
-                    <span id="catFormTitle">Create New Catalog</span>
-                    <button type="button" id="cancelCatEditBtn" style="display:none;background:none;border:none;color:#b91c1c;font-weight:bold;cursor:pointer;" onclick="resetCatalogForm()">Cancel</button>
-                </div>
+                <div class="card-title"><span id="catFormTitle">Create New Catalog</span><button type="button" id="cancelCatEditBtn" style="display:none;background:none;border:none;color:#dc2626;font-weight:bold;cursor:pointer;" onclick="resetCatalogForm()">Cancel</button></div>
                 <input type="hidden" id="editCatalogId">
-                <label>Catalog Name *</label><input type="text" id="cName" class="input-field" placeholder="e.g. Watches, Audio, Gadgets">
-                <label>Catalog Cover Photo</label><input type="file" id="cImageFile" class="input-field" accept="image/*" onchange="handleCatalogImage(event)">
+                <label>Catalog Name *</label><input type="text" id="cName" class="inp">
+                <label>Cover Photo</label><input type="file" id="cImageFile" class="inp" accept="image/*" onchange="handleCatalogImage(event)">
                 <div class="gallery-preview" id="catImagePreview"></div>
                 <button type="button" class="primary-btn" id="saveCatBtn" onclick="saveCatalog()">Save Catalog</button>
             </div>
-            <div class="card">
-                <div class="card-title"><span>Active Catalogs (<span id="catCount">0</span>)</span></div>
-                <div id="adminCatalogList">Loading...</div>
-            </div>
+            <div class="card"><div class="card-title"><span>Active Catalogs (<span id="catCount">0</span>)</span></div><div id="adminCatalogList">Loading...</div></div>
         </div></div>
     </div>
 
@@ -261,7 +247,7 @@ label { display: block; font-size: 12px; font-weight: 700; color: #374151; margi
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
                 <div class="card-title"><span>Orders History (<span id="orderCount">0</span>)</span><button type="button" onclick="loadOrders()" style="background:none;border:none;color:#2563EB;font-weight:bold;cursor:pointer;">Refresh</button></div>
-                <input type="text" id="orderSearch" class="input-field" placeholder="Search Order ID, Name or Phone..." oninput="renderOrders()">
+                <input type="text" id="orderSearch" class="inp" placeholder="Search Order ID, Name, Phone..." oninput="renderOrders()">
                 <div id="adminOrdersList">Loading...</div>
             </div>
         </div></div>
@@ -272,20 +258,20 @@ label { display: block; font-size: 12px; font-weight: 700; color: #374151; margi
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
                 <div class="card-title"><span>Store Policies</span></div>
-                <label>Return &amp; Refund Policy</label><textarea id="dPolicyReturn" class="textarea-field"></textarea>
-                <label>Shipping Policy</label><textarea id="dPolicyShipping" class="textarea-field"></textarea>
-                <label>Privacy Policy</label><textarea id="dPolicyPrivacy" class="textarea-field"></textarea>
-                <label>Terms &amp; Conditions</label><textarea id="dPolicyTerms" class="textarea-field"></textarea>
-                <button type="button" class="primary-btn" onclick="publishPageBuilder()">Save Policies</button>
+                <label>Return &amp; Refund Policy</label><textarea id="dPolicyReturn" class="txt" rows="3"></textarea>
+                <label>Shipping Policy</label><textarea id="dPolicyShipping" class="txt" rows="3"></textarea>
+                <label>Privacy Policy</label><textarea id="dPolicyPrivacy" class="txt" rows="3"></textarea>
+                <label>Terms &amp; Conditions</label><textarea id="dPolicyTerms" class="txt" rows="3"></textarea>
+                <button type="button" class="primary-btn" onclick="publishFreeCanvas()">Save Policies</button>
             </div>
         </div></div>
     </div>
 </div>
-<script>
+
+    <script>
 const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
 
-// 1000+ GOOGLE FONTS DIRECTORY (CURATED + LIVE CUSTOM SEARCH)
-const CURATED_GOOGLE_FONTS = [
+const GOOGLE_FONTS_LIST = [
     "Poppins","Montserrat","Roboto","Open Sans","Lato","Inter","Oswald","Raleway","Playfair Display","Merriweather",
     "Ubuntu","Nunito","Rubik","Work Sans","Fira Sans","Quicksand","Barlow","Mulish","DM Sans","Josefin Sans",
     "Anton","Bebas Neue","Cinzel","Abril Fatface","Lobster","Pacifico","Dancing Script","Comfortaa","Righteous","Orbitron",
@@ -348,12 +334,12 @@ const CURATED_GOOGLE_FONTS = [
     "Zen Kurenaido","Zen Loop","Zen Maru Gothic","Zen Old Mincho","Zen Tokyo Zoo","Zeyada","Zhi Mang Xing","Zilla Slab Highlight"
 ];
 
-const loadedFontsCache = new Set();
-function loadPreviewFont(fontName) {
-    if (!fontName) return;
-    const clean = fontName.replace(/['"]/g, "").split(",")[0].trim();
-    if (!clean || loadedFontsCache.has(clean)) return;
-    loadedFontsCache.add(clean);
+const loadedFonts = new Set();
+function loadPreviewFont(name) {
+    if (!name) return;
+    const clean = name.replace(/['"]/g, "").trim();
+    if (!clean || loadedFonts.has(clean)) return;
+    loadedFonts.add(clean);
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
@@ -361,6 +347,9 @@ function loadPreviewFont(fontName) {
 }
 
 let adminPin = "";
+let freeItems = [];
+let activeIdx = -1;
+let pendingUploads = {};
 let allProducts = [];
 let allCatalogs = [];
 let allOrders = [];
@@ -368,49 +357,41 @@ let existingProductImages = [];
 let newProductImagesBase64 = [];
 let catalogImageBase64 = "";
 let existingCatalogImage = "";
-let pageSections = [];
-let selectedIndex = 0;
-let pendingSectionUploads = {};
 
 function unlockStudio() {
     const val = document.getElementById("pinInput").value.trim();
     if (!val) return alert("Enter Admin PIN");
     adminPin = val;
     sessionStorage.setItem("MANYZA_ADMIN_PIN", adminPin);
-    showDashboard();
+    startStudio();
 }
 function logoutAdmin() {
     sessionStorage.removeItem("MANYZA_ADMIN_PIN");
     location.reload();
 }
-async function showDashboard() {
+async function startStudio() {
     document.getElementById("loginScreen").style.display = "none";
-    await Promise.all([loadBuilderData(), loadCatalogs(), loadProducts()]);
-    renderLiveCanvas();
-    if (pageSections.length > 0) selectBlock(0);
+    await Promise.all([loadCanvasSettings(), loadCatalogs(), loadProducts()]);
+    renderBoard();
+    if (freeItems.length > 0) selectNode(0);
 }
 (function() {
     const saved = sessionStorage.getItem("MANYZA_ADMIN_PIN");
-    if (saved) { adminPin = saved; showDashboard(); }
+    if (saved) { adminPin = saved; startStudio(); }
 })();
 
-function openWorkspaceTab(tabId, btn) {
-    document.querySelectorAll(".tab-view").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+function switchWorkspace(tabId, btn) {
+    document.querySelectorAll(".tab-view").forEach(function(p) { p.classList.remove("active"); });
+    document.querySelectorAll(".nav-pill").forEach(function(b) { b.classList.remove("active"); });
     document.getElementById(tabId).classList.add("active");
     btn.classList.add("active");
     if (tabId === "ordersTab" && !allOrders.length) loadOrders();
 }
 
-function setPreviewDevice(mode) {
-    document.getElementById("btnDesktop").classList.toggle("active", mode === "desktop");
-    document.getElementById("btnMobile").classList.toggle("active", mode === "mobile");
-    document.getElementById("liveFrame").classList.toggle("mobile-mode", mode === "mobile");
-}
-
-function updateAccentPreview(color) {
-    document.documentElement.style.setProperty("--accent", color);
-    renderLiveCanvas();
+function updateCanvasStyle() {
+    const board = document.getElementById("wixBoard");
+    board.style.backgroundColor = document.getElementById("canvasBgColor").value;
+    board.style.height = (document.getElementById("canvasHeightInp").value || 800) + "px";
 }
 
 function compressImageFile(file) {
@@ -436,229 +417,296 @@ function compressImageFile(file) {
     });
 }
 
-function getDefaultSections() {
+function getDefaultFreeItems() {
     return [
-        { id: "sec_ann_1", type: "announcement", title: "🎉 FREE EXPRESS DELIVERY ACROSS INDIA | LIMITED TIME OFFER", bgColor: "#2563EB", textColor: "#ffffff", fontFamily: "Poppins", fontSize: "14px", align: "center" },
-        { id: "sec_hero_1", type: "hero", title: "Live Premium.", highlight: "Less Pay.", subtitle: "Discover stylish gadgets and accessories designed for your everyday lifestyle at unbeatable prices.", btnText: "SHOP NOW", btnLink: "catalog.html", mediaUrl: "", fontFamily: "Montserrat", fontSize: "42px", align: "left" },
-        { id: "sec_cat_1", type: "catalogs", title: "Shop by Category", subtitle: "Find exactly what you need", fontFamily: "Poppins", fontSize: "26px", align: "left" },
-        { id: "sec_prod_1", type: "products", title: "Best Sellers", subtitle: "Top rated collections from MANYZA", fontFamily: "Poppins", fontSize: "30px", align: "center" },
-        { id: "sec_soc_1", type: "social", title: "Follow MANYZA Official", subtitle: "Stay connected for exclusive drops & offers", instagram: "https://instagram.com", youtube: "https://youtube.com", whatsapp: "https://wa.me", facebook: "", fontFamily: "Poppins", fontSize: "24px", align: "center" }
+        { id: "el_1", type: "box", x: 0, y: 0, w: 100, h: 420, z: 1, bgColor: "#09090b", radius: 0 },
+        { id: "el_2", type: "text", x: 6, y: 70, w: 48, h: 90, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 42, color: "#ffffff", bold: true, align: "left" },
+        { id: "el_3", type: "text", x: 6, y: 170, w: 46, h: 70, z: 2, text: "Discover smart gadgets & lifestyle tech engineered for everyday excellence.", fontFamily: "Poppins", fontSize: 16, color: "#d1d5db", bold: false, align: "left" },
+        { id: "el_4", type: "button", x: 6, y: 260, w: 18, h: 48, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15 },
+        { id: "el_5", type: "media", x: 56, y: 50, w: 38, h: 310, z: 2, mediaUrl: "" }
     ];
 }
 
-async function loadBuilderData() {
+async function loadCanvasSettings() {
     try {
         const res = await fetch(scriptURL + "?action=getSiteSettings");
         const data = await res.json();
         if (data && data.success && data.settings) {
             const s = data.settings;
-            if (s.accentColor) {
-                document.getElementById("globalAccentColor").value = s.accentColor;
-                document.documentElement.style.setProperty("--accent", s.accentColor);
-            }
+            if (s.accentColor) document.getElementById("globalAccentColor").value = s.accentColor;
+            if (s.canvasBg) document.getElementById("canvasBgColor").value = s.canvasBg;
+            if (s.canvasHeight) document.getElementById("canvasHeightInp").value = s.canvasHeight;
             if (s.policyReturn) document.getElementById("dPolicyReturn").value = s.policyReturn;
             if (s.policyShipping) document.getElementById("dPolicyShipping").value = s.policyShipping;
             if (s.policyPrivacy) document.getElementById("dPolicyPrivacy").value = s.policyPrivacy;
             if (s.policyTerms) document.getElementById("dPolicyTerms").value = s.policyTerms;
-            pageSections = s.pageSectionsJson ? JSON.parse(s.pageSectionsJson) : getDefaultSections();
-        } else pageSections = getDefaultSections();
-    } catch (err) { pageSections = getDefaultSections(); }
+            updateCanvasStyle();
+            freeItems = s.freeElementsJson ? JSON.parse(s.freeElementsJson) : getDefaultFreeItems();
+        } else {
+            freeItems = getDefaultFreeItems();
+        }
+    } catch (e) {
+        freeItems = getDefaultFreeItems();
+    }
 }
 
-function addSectionBlock(type) {
-    const base = {
-        id: "sec_" + Date.now(), type: type,
-        title: "Click to Edit Heading", highlight: "Highlight",
-        subtitle: "Click directly on this text to edit your content.",
-        btnText: "SHOP NOW", btnLink: "catalog.html", mediaUrl: "", mediaPosition: "right",
-        bgColor: type === "announcement" ? "#2563EB" : "#ffffff",
-        textColor: type === "announcement" ? "#ffffff" : "#111827",
-        instagram: "https://instagram.com", youtube: "", whatsapp: "https://wa.me", facebook: "",
-        fontFamily: "Poppins", fontSize: type === "announcement" ? "14px" : "30px", align: "center"
+function addFreeItem(type) {
+    const id = "el_" + Date.now();
+    const item = {
+        id: id,
+        type: type,
+        x: 15,
+        y: 120,
+        w: type === "text" ? 40 : (type === "button" ? 18 : 35),
+        h: type === "text" ? 65 : (type === "button" ? 46 : 240),
+        z: freeItems.length + 2,
+        text: type === "button" ? "EXPLORE NOW" : "Drag me anywhere & edit text",
+        link: "catalog.html",
+        mediaUrl: "",
+        bgColor: type === "button" ? "#2563EB" : "#f3f4f6",
+        color: type === "button" ? "#ffffff" : "#111827",
+        fontFamily: "Poppins",
+        fontSize: type === "button" ? 14 : 28,
+        bold: true,
+        align: "left",
+        radius: 12
     };
-    if (type === "announcement") base.title = "🔥 FLASH SALE: FLAT 20% OFF ON ALL GADGETS!";
-    if (type === "text") { base.title = "Our Story & Promise"; base.subtitle = "Write any custom message, offer details, or brand story here."; }
-    if (type === "social") { base.title = "Connect With Us"; base.subtitle = "Follow our social channels for daily updates"; }
-    if (type === "video") base.title = "Watch MANYZA in Action";
-    if (type === "catalogs") base.title = "Shop by Category";
-    if (type === "products") base.title = "Featured Collection";
-
-    pageSections.push(base);
-    renderLiveCanvas();
-    selectBlock(pageSections.length - 1);
+    freeItems.push(item);
+    renderBoard();
+    selectNode(freeItems.length - 1);
 }
 
-function deleteCanvasBlock(e, index) {
+function deleteNode(e, idx) {
     e.stopPropagation();
-    if (!confirm("Remove this section block?")) return;
-    const removed = pageSections.splice(index, 1)[0];
-    if (removed) delete pendingSectionUploads[removed.id];
-    selectedIndex = Math.max(0, index - 1);
-    renderLiveCanvas();
-    if (pageSections.length) selectBlock(selectedIndex);
-    else document.getElementById("inspectorContent").innerHTML = "<p style='color:#64748b;font-size:13px;'>Add a section from the left panel.</p>";
+    const rem = freeItems.splice(idx, 1)[0];
+    if (rem) delete pendingUploads[rem.id];
+    activeIdx = -1;
+    renderBoard();
+    document.getElementById("inspectorBox").innerHTML = "<p style='color:#64748b;font-size:13px;'>Select any element on the board to edit.</p>";
 }
 
-function renderMediaPreview(url) {
-    if (!url) return '<div style="background:#1e293b;color:#94a3b8;padding:35px;text-align:center;border-radius:10px;font-size:12px;">No Photo/Video Added (Select block &amp; upload on right →)</div>';
+function renderMediaContent(url) {
+    if (!url) return '<div style="width:100%;height:100%;background:#1e293b;color:#94a3b8;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:12px;text-align:center;padding:10px;">Photo / Video Placeholder<br>(Upload or paste URL on right →)</div>';
     if (url.includes("youtube.com") || url.includes("youtu.be")) {
-        return '<div style="background:#000;color:#fff;padding:35px;text-align:center;border-radius:10px;"><i class="fa-brands fa-youtube fa-2x" style="color:#ef4444;"></i><p style="margin-top:8px;font-size:12px;">YouTube Video Linked</p></div>';
+        return '<div style="width:100%;height:100%;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;"><i class="fa-brands fa-youtube fa-2x" style="color:#ef4444;"></i><span style="font-size:11px;margin-top:6px;">YouTube Video</span></div>';
     }
     if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) {
-        return '<video src="' + url + '" muted loop autoplay style="width:100%;border-radius:10px;"></video>';
+        return '<video src="' + url + '" muted loop autoplay></video>';
     }
     return '<img src="' + url + '" alt="Media">';
 }
 
-function renderLiveCanvas() {
-    const canvas = document.getElementById("sortableCanvas");
-    canvas.innerHTML = pageSections.map(function(b, idx) {
-        const cleanFont = (b.fontFamily || "Poppins").replace(/['"]/g, "");
-        loadPreviewFont(cleanFont);
-        const isSel = idx === selectedIndex ? "selected" : "";
-        const hStyle = "font-family:'" + cleanFont + "', sans-serif; font-size:" + b.fontSize + "; text-align:" + b.align + ";";
-        const pStyle = "text-align:" + b.align + ";";
+function renderBoard() {
+    const board = document.getElementById("wixBoard");
+    board.innerHTML = freeItems.map(function(el, idx) {
+        if (el.fontFamily) loadPreviewFont(el.fontFamily);
+        const isAct = idx === activeIdx ? "active-node" : "";
+        const pos = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + el.h + "px; z-index:" + (el.z || 1) + ";";
 
-        let innerHTML = "";
-        if (b.type === "announcement") {
-            innerHTML = '<div class="pv-announce" style="background:' + (b.bgColor || '#2563EB') + '; color:' + (b.textColor || '#fff') + '; ' + hStyle + '"><span contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</span></div>';
-        } else if (b.type === "text") {
-            innerHTML = '<div class="pv-sec" style="background:' + (b.bgColor || '#ffffff') + '; color:' + (b.textColor || '#111827') + '; ' + pStyle + '"><h2 style="' + hStyle + ' font-weight:800; margin-bottom:10px;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</h2><p style="font-size:15px; line-height:1.6; opacity:0.85; max-width:800px; margin:0 auto;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'subtitle\', this.innerText)">' + b.subtitle + '</p>' + (b.btnText ? '<span class="pv-btn">' + b.btnText + '</span>' : '') + '</div>';
-        } else if (b.type === "social") {
-            innerHTML = '<div class="pv-sec" style="' + pStyle + '"><h2 style="' + hStyle + ' font-weight:800;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</h2><p style="color:#64748b; font-size:14px; margin-top:4px;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'subtitle\', this.innerText)">' + (b.subtitle || '') + '</p><div class="pv-socials">' + (b.instagram ? '<span class="pv-soc-icon"><i class="fa-brands fa-instagram"></i></span>' : '') + (b.youtube ? '<span class="pv-soc-icon"><i class="fa-brands fa-youtube"></i></span>' : '') + (b.whatsapp ? '<span class="pv-soc-icon"><i class="fa-brands fa-whatsapp"></i></span>' : '') + (b.facebook ? '<span class="pv-soc-icon"><i class="fa-brands fa-facebook-f"></i></span>' : '') + '</div></div>';
-        } else if (b.type === "hero") {
-            innerHTML = '<div class="pv-hero"><div class="pv-hero-grid ' + (b.align === 'center' ? 'single-col' : '') + '" style="' + pStyle + '"><div><h1 style="' + hStyle + ' font-weight:900;"><span contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</span> <span style="color:var(--accent);" contenteditable="true" oninput="inlineEdit(' + idx + ', \'highlight\', this.innerText)">' + (b.highlight || '') + '</span></h1><p style="color:#d1d5db; margin-top:10px; font-size:14px;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'subtitle\', this.innerText)">' + b.subtitle + '</p>' + (b.btnText ? '<span class="pv-btn">' + b.btnText + '</span>' : '') + '</div><div class="pv-media">' + renderMediaPreview(b.mediaUrl) + '</div></div></div>';
-        } else if (b.type === "split") {
-            innerHTML = '<div class="pv-sec"><div class="pv-split ' + (b.mediaPosition === 'left' ? 'media-left' : '') + '" style="' + pStyle + '"><div><h2 style="' + hStyle + ' font-weight:800;"><span contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</span> <span style="color:var(--accent);" contenteditable="true" oninput="inlineEdit(' + idx + ', \'highlight\', this.innerText)">' + (b.highlight || '') + '</span></h2><p style="color:#64748b; margin-top:8px; font-size:14px;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'subtitle\', this.innerText)">' + b.subtitle + '</p>' + (b.btnText ? '<span class="pv-btn">' + b.btnText + '</span>' : '') + '</div><div class="pv-media">' + renderMediaPreview(b.mediaUrl) + '</div></div></div>';
-        } else if (b.type === "video") {
-            innerHTML = '<div class="pv-sec" style="' + pStyle + '"><h2 style="' + hStyle + ' font-weight:800; margin-bottom:10px;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</h2><div class="pv-media">' + renderMediaPreview(b.mediaUrl) + '</div></div>';
-        } else if (b.type === "catalogs") {
-            const sampleCats = allCatalogs.length ? allCatalogs.slice(0, 3) : [{name:"Watches"},{name:"Gadgets"},{name:"Audio"}];
-            innerHTML = '<div class="pv-sec" style="' + pStyle + '"><h2 style="' + hStyle + ' font-weight:800;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</h2><div class="pv-placeholder-grid">' + sampleCats.map(function(c) { return '<div class="pv-card-mock"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><b>' + c.name + '</b></div>'; }).join("") + '</div></div>';
-        } else if (b.type === "products") {
-            const sampleProds = allProducts.length ? allProducts.slice(0, 3) : [{name:"Smart Watch", price:999},{name:"Earbuds Pro", price:799},{name:"Mini Speaker", price:599}];
-            innerHTML = '<div class="pv-sec" style="' + pStyle + '"><h2 style="' + hStyle + ' font-weight:800;" contenteditable="true" oninput="inlineEdit(' + idx + ', \'title\', this.innerText)">' + b.title + '</h2><div class="pv-placeholder-grid">' + sampleProds.map(function(p) { return '<div class="pv-card-mock"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div><b>' + p.name + '</b></div><span style="color:var(--accent);font-weight:bold;">₹' + p.price + '</span></div>'; }).join("") + '</div></div>';
+        let body = "";
+        if (el.type === "text") {
+            body = '<div class="node-content" style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + ';">' + (el.text || '') + '</div>';
+        } else if (el.type === "media") {
+            body = '<div class="node-content">' + renderMediaContent(el.mediaUrl) + '</div>';
+        } else if (el.type === "button") {
+            body = '<div class="node-btn-mock" style="background:' + (el.bgColor || '#2563EB') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 14) + 'px;">' + (el.text || 'BUTTON') + '</div>';
+        } else if (el.type === "box") {
+            body = '<div style="width:100%;height:100%;background:' + (el.bgColor || '#f3f4f6') + ';border-radius:' + (el.radius || 12) + 'px;"></div>';
         }
 
-        return '<div class="canvas-block ' + isSel + '" data-id="' + b.id + '" onclick="selectBlock(' + idx + ')"><div class="block-float-bar"><span class="drag-handle" title="Drag to reorder">⋮⋮ Drag</span><button type="button" class="float-del-btn" onclick="deleteCanvasBlock(event, ' + idx + ')"><i class="fa-solid fa-trash"></i></button></div>' + innerHTML + '</div>';
+        return '<div class="drag-node ' + isAct + '" data-idx="' + idx + '" style="' + pos + '" onmousedown="startDrag(event, ' + idx + ')" ontouchstart="startDrag(event, ' + idx + ')">' +
+            '<div class="node-toolbar"><span>' + el.type.toUpperCase() + '</span><button type="button" class="node-del" onclick="deleteNode(event, ' + idx + ')"><i class="fa-solid fa-trash"></i></button></div>' +
+            body +
+            '<div class="resize-handle" onmousedown="startResize(event, ' + idx + ')" ontouchstart="startResize(event, ' + idx + ')"></div>' +
+        '</div>';
     }).join("");
+}
 
-    new Sortable(canvas, {
-        handle: ".drag-handle",
-        animation: 180,
-        onEnd: function(evt) {
-            const moved = pageSections.splice(evt.oldIndex, 1)[0];
-            pageSections.splice(evt.newIndex, 0, moved);
-            selectedIndex = evt.newIndex;
-            renderLiveCanvas();
-            selectBlock(selectedIndex);
+/* ==========================================================
+   TRUE FREE-FORM X/Y DRAGGING & CORNER RESIZE ENGINE
+========================================================== */
+function startDrag(e, idx) {
+    if (e.target.classList.contains("resize-handle") || e.target.closest(".node-del")) return;
+    e.stopPropagation();
+    selectNode(idx);
+
+    const board = document.getElementById("wixBoard");
+    const rect = board.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    const startXPercent = freeItems[idx].x;
+    const startYPx = freeItems[idx].y;
+
+    function onMove(ev) {
+        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        const dxPercent = ((cx - clientX) / rect.width) * 100;
+        const dyPx = cy - clientY;
+
+        freeItems[idx].x = Math.max(0, Math.min(95, Math.round((startXPercent + dxPercent) * 10) / 10));
+        freeItems[idx].y = Math.max(0, Math.round(startYPx + dyPx));
+
+        const nodeEl = board.querySelector('.drag-node[data-idx="' + idx + '"]');
+        if (nodeEl) {
+            nodeEl.style.left = freeItems[idx].x + "%";
+            nodeEl.style.top = freeItems[idx].y + "px";
         }
-    });
-}
-
-function inlineEdit(idx, field, val) {
-    pageSections[idx][field] = val;
-}
-
-function filterGoogleFontsList(query) {
-    const q = (query || "").toLowerCase().trim();
-    const listEl = document.getElementById("googleFontsScroll");
-    if (!listEl) return;
-    const currentFont = (pageSections[selectedIndex] && pageSections[selectedIndex].fontFamily ? pageSections[selectedIndex].fontFamily : "Poppins").replace(/['"]/g, "");
-    let matches = CURATED_GOOGLE_FONTS.filter(function(f) { return f.toLowerCase().includes(q); });
-    if (q && !matches.some(function(f) { return f.toLowerCase() === q; })) {
-        const customTitled = query.trim().replace(/\b\w/g, function(l) { return l.toUpperCase(); });
-        matches.unshift(customTitled);
     }
-    listEl.innerHTML = matches.slice(0, 60).map(function(f) {
-        const safeName = f.replace(/'/g, "\\'");
-        return '<div class="font-opt ' + (f === currentFont ? 'active' : '') + '" onclick="applyGoogleFont(\'' + safeName + '\')"><span>' + f + '</span>' + (f === currentFont ? '<i class="fa-solid fa-check"></i>' : '') + '</div>';
+
+    function onEnd() {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onEnd);
+        document.removeEventListener("touchmove", onMove);
+        document.removeEventListener("touchend", onEnd);
+    }
+
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onEnd);
+    document.addEventListener("touchmove", onMove, { passive: false });
+    document.addEventListener("touchend", onEnd);
+}
+
+function startResize(e, idx) {
+    e.stopPropagation();
+    e.preventDefault();
+    const board = document.getElementById("wixBoard");
+    const rect = board.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    const startW = freeItems[idx].w;
+    const startH = freeItems[idx].h;
+
+    function onResizeMove(ev) {
+        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        const dwPercent = ((cx - clientX) / rect.width) * 100;
+        const dhPx = cy - clientY;
+
+        freeItems[idx].w = Math.max(5, Math.min(100, Math.round((startW + dwPercent) * 10) / 10));
+        freeItems[idx].h = Math.max(24, Math.round(startH + dhPx));
+
+        const nodeEl = board.querySelector('.drag-node[data-idx="' + idx + '"]');
+        if (nodeEl) {
+            nodeEl.style.width = freeItems[idx].w + "%";
+            nodeEl.style.height = freeItems[idx].h + "px";
+        }
+    }
+
+    function onResizeEnd() {
+        document.removeEventListener("mousemove", onResizeMove);
+        document.removeEventListener("mouseup", onResizeEnd);
+        document.removeEventListener("touchmove", onResizeMove);
+        document.removeEventListener("touchend", onResizeEnd);
+    }
+
+    document.addEventListener("mousemove", onResizeMove);
+    document.addEventListener("mouseup", onResizeEnd);
+    document.addEventListener("touchmove", onResizeMove, { passive: false });
+    document.addEventListener("touchend", onResizeEnd);
+}
+
+/* ==========================================================
+   INSPECTOR & 1000+ GOOGLE FONTS PICKER
+========================================================== */
+function filterFonts(q) {
+    const query = (q || "").toLowerCase().trim();
+    const box = document.getElementById("fontScrollList");
+    if (!box || activeIdx < 0) return;
+    const cur = freeItems[activeIdx].fontFamily || "Poppins";
+    let list = GOOGLE_FONTS_LIST.filter(function(f) { return f.toLowerCase().includes(query); });
+    if (query && !list.some(function(f) { return f.toLowerCase() === query; })) {
+        list.unshift(q.trim().replace(/\b\w/g, function(l) { return l.toUpperCase(); }));
+    }
+    box.innerHTML = list.slice(0, 60).map(function(f) {
+        const safe = f.replace(/'/g, "\\'");
+        return '<div class="font-row ' + (f === cur ? 'sel' : '') + '" onclick="pickFont(\'' + safe + '\')">' + f + '</div>';
     }).join("");
 }
 
-function applyGoogleFont(fontName) {
+function pickFont(fontName) {
+    if (activeIdx < 0) return;
     loadPreviewFont(fontName);
-    pageSections[selectedIndex].fontFamily = fontName;
-    renderLiveCanvas();
-    const sInp = document.getElementById("fontSearchInp");
-    filterGoogleFontsList(sInp ? sInp.value : "");
+    freeItems[activeIdx].fontFamily = fontName;
+    renderBoard();
+    const s = document.getElementById("fontSearchBox");
+    filterFonts(s ? s.value : "");
 }
 
-function selectBlock(idx) {
-    selectedIndex = idx;
-    document.querySelectorAll(".canvas-block").forEach(function(el, i) { el.classList.toggle("selected", i === idx); });
-    const b = pageSections[idx];
-    if (!b) return;
+function selectNode(idx) {
+    activeIdx = idx;
+    document.querySelectorAll(".drag-node").forEach(function(n, i) { n.classList.toggle("active-node", i === idx); });
+    const el = freeItems[idx];
+    if (!el) return;
 
-    const hasMedia = b.type === "hero" || b.type === "split" || b.type === "video";
-    const hasColors = b.type === "announcement" || b.type === "text";
-    const hasBtn = b.type === "hero" || b.type === "split" || b.type === "text";
-    const activeFont = (b.fontFamily || "Poppins").replace(/['"]/g, "");
+    let html = '<div style="background:#eff6ff;color:#1e40af;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:bold;margin-bottom:8px;">Selected: ' + el.type.toUpperCase() + '</div>';
 
-    let html = '<div style="background:#eff6ff; color:#1e40af; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:bold; margin-bottom:10px;">Editing: ' + b.type.toUpperCase() + ' (' + activeFont + ')</div>';
-    html += '<label>Search 1000+ Google Fonts</label><div class="font-picker-box"><input type="text" id="fontSearchInp" class="input-field" style="margin-bottom:0;" placeholder="Type any Google Font name..." oninput="filterGoogleFontsList(this.value)"><div class="font-list-scroll" id="googleFontsScroll"></div></div>';
-    html += '<label>Heading / Text Size</label><select class="select-field" onchange="updateInspectorField(\'fontSize\', this.value)">';
-    html += '<option value="14px" ' + (b.fontSize==='14px'?'selected':'') + '>Bar Small (14px)</option>';
-    html += '<option value="24px" ' + (b.fontSize==='24px'?'selected':'') + '>Small (24px)</option>';
-    html += '<option value="30px" ' + (b.fontSize==='30px'?'selected':'') + '>Medium (30px)</option>';
-    html += '<option value="42px" ' + (b.fontSize==='42px'?'selected':'') + '>Large (42px)</option>';
-    html += '<option value="52px" ' + (b.fontSize==='52px'?'selected':'') + '>Extra Large (52px)</option></select>';
+    if (el.type === "text" || el.type === "button") {
+        html += '<label>Edit Text Content</label><textarea class="txt" rows="2" oninput="updateProp(\'text\', this.value)">' + (el.text || '') + '</textarea>';
+        html += '<label>Search 1000+ Google Fonts</label><div class="font-box"><input type="text" id="fontSearchBox" class="inp" style="margin-bottom:0;" placeholder="Type any font name..." oninput="filterFonts(this.value)"><div class="font-scroll" id="fontScrollList"></div></div>';
+        html += '<label>Font Size (px)</label><input type="number" class="inp" value="' + (el.fontSize || 24) + '" min="10" max="120" oninput="updateProp(\'fontSize\', Number(this.value))">';
+        html += '<label>Text Color</label><input type="color" value="' + (el.color || '#111827') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'color\', this.value)">';
+    }
 
-    html += '<label>Text Alignment</label><select class="select-field" onchange="updateInspectorField(\'align\', this.value)">';
-    html += '<option value="left" ' + (b.align==='left'?'selected':'') + '>Left Align</option>';
-    html += '<option value="center" ' + (b.align==='center'?'selected':'') + '>Center Align</option>';
-    html += '<option value="right" ' + (b.align==='right'?'selected':'') + '>Right Align</option></select>';
+    if (el.type === "text") {
+        html += '<label>Alignment</label><select class="sel" onchange="updateProp(\'align\', this.value)"><option value="left" ' + (el.align==='left'?'selected':'') + '>Left</option><option value="center" ' + (el.align==='center'?'selected':'') + '>Center</option><option value="right" ' + (el.align==='right'?'selected':'') + '>Right</option></select>';
+        html += '<label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" ' + (el.bold?'checked':'') + ' onchange="updateProp(\'bold\', this.checked)"> Bold Text</label>';
+    }
 
-    if (hasColors) {
-        html += '<label>Background Color</label><input type="color" value="' + (b.bgColor || '#2563EB') + '" style="width:100%;height:34px;border:none;cursor:pointer;margin-bottom:8px;" oninput="updateInspectorField(\'bgColor\', this.value)">';
-        html += '<label>Text Color</label><input type="color" value="' + (b.textColor || '#ffffff') + '" style="width:100%;height:34px;border:none;cursor:pointer;margin-bottom:8px;" oninput="updateInspectorField(\'textColor\', this.value)">';
+    if (el.type === "button") {
+        html += '<label>Button Link (e.g. catalog.html)</label><input type="text" class="inp" value="' + (el.link || 'catalog.html') + '" oninput="updateProp(\'link\', this.value)">';
+        html += '<label>Button Background</label><input type="color" value="' + (el.bgColor || '#2563EB') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'bgColor\', this.value)">';
     }
-    if (hasBtn) {
-        html += '<label>Button Text (Empty to hide)</label><input type="text" class="input-field" value="' + (b.btnText || '') + '" oninput="updateInspectorField(\'btnText\', this.value)">';
-        html += '<label>Button Link (e.g. catalog.html)</label><input type="text" class="input-field" value="' + (b.btnLink || 'catalog.html') + '" oninput="updateInspectorField(\'btnLink\', this.value)">';
+
+    if (el.type === "box") {
+        html += '<label>Box Fill Color</label><input type="color" value="' + (el.bgColor || '#f3f4f6') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'bgColor\', this.value)">';
+        html += '<label>Corner Roundness (px)</label><input type="number" class="inp" value="' + (el.radius || 12) + '" min="0" max="100" oninput="updateProp(\'radius\', Number(this.value))">';
     }
-    if (b.type === 'social') {
-        html += '<label>Instagram URL</label><input type="text" class="input-field" value="' + (b.instagram || '') + '" oninput="updateInspectorField(\'instagram\', this.value)">';
-        html += '<label>YouTube URL</label><input type="text" class="input-field" value="' + (b.youtube || '') + '" oninput="updateInspectorField(\'youtube\', this.value)">';
-        html += '<label>WhatsApp Link</label><input type="text" class="input-field" value="' + (b.whatsapp || '') + '" oninput="updateInspectorField(\'whatsapp\', this.value)">';
-        html += '<label>Facebook URL</label><input type="text" class="input-field" value="' + (b.facebook || '') + '" oninput="updateInspectorField(\'facebook\', this.value)">';
+
+    if (el.type === "media") {
+        const uVal = (el.mediaUrl && !el.mediaUrl.startsWith("data:")) ? el.mediaUrl : "";
+        html += '<label>Upload Photo</label><input type="file" class="inp" accept="image/*" onchange="uploadNodePhoto(event)">';
+        html += '<label>OR Paste YouTube / MP4 / Image URL</label><input type="text" class="inp" placeholder="https://youtube.com... or .mp4" value="' + uVal + '" oninput="updateProp(\'mediaUrl\', this.value)">';
     }
-    if (b.type === 'split') {
-        html += '<label>Photo / Video Position</label><select class="select-field" onchange="updateInspectorField(\'mediaPosition\', this.value)"><option value="right" ' + (b.mediaPosition!=='left'?'selected':'') + '>Media on Right, Text on Left</option><option value="left" ' + (b.mediaPosition==='left'?'selected':'') + '>Media on Left, Text on Right</option></select>';
-    }
-    if (hasMedia) {
-        const urlVal = (b.mediaUrl && !b.mediaUrl.startsWith('data:')) ? b.mediaUrl : '';
-        html += '<label>Upload Photo (From Phone/PC)</label><input type="file" class="input-field" accept="image/*" onchange="uploadInspectorPhoto(event)">';
-        html += '<label>OR Paste Video URL (YouTube / MP4) or Image URL</label><input type="text" class="input-field" placeholder="https://youtube.com... or .mp4" value="' + urlVal + '" oninput="updateInspectorField(\'mediaUrl\', this.value)">';
-    }
-    document.getElementById("inspectorContent").innerHTML = html;
-    filterGoogleFontsList("");
+
+    html += '<label>Layer Order (Bring Forward / Send Back)</label><div style="display:flex;gap:8px;"><button type="button" class="edit-btn" style="flex:1;" onclick="changeLayer(1)">Bring Forward ↑</button><button type="button" class="edit-btn" style="flex:1;" onclick="changeLayer(-1)">Send Back ↓</button></div>';
+
+    document.getElementById("inspectorBox").innerHTML = html;
+    if (el.type === "text" || el.type === "button") filterFonts("");
 }
 
-function updateInspectorField(field, val) {
-    pageSections[selectedIndex][field] = val;
-    renderLiveCanvas();
+function updateProp(key, val) {
+    if (activeIdx < 0) return;
+    freeItems[activeIdx][key] = val;
+    renderBoard();
 }
 
-async function uploadInspectorPhoto(e) {
+function changeLayer(delta) {
+    if (activeIdx < 0) return;
+    freeItems[activeIdx].z = Math.max(1, (freeItems[activeIdx].z || 1) + delta);
+    renderBoard();
+}
+
+async function uploadNodePhoto(e) {
     const file = e.target.files[0];
-    if (!file) return;
+    if (!file || activeIdx < 0) return;
     const b64 = await compressImageFile(file);
-    const id = pageSections[selectedIndex].id;
-    pendingSectionUploads[id] = b64;
-    pageSections[selectedIndex].mediaUrl = b64;
-    renderLiveCanvas();
+    const id = freeItems[activeIdx].id;
+    pendingUploads[id] = b64;
+    freeItems[activeIdx].mediaUrl = b64;
+    renderBoard();
 }
 
-async function publishPageBuilder() {
-    const btn = document.getElementById("publishBuilderBtn");
+async function publishFreeCanvas() {
+    const btn = document.getElementById("pubBtn");
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publishing...';
 
-    const cleanSections = pageSections.map(function(sec) {
-        const copy = Object.assign({}, sec);
-        if (copy.mediaUrl && copy.mediaUrl.startsWith("data:")) copy.mediaUrl = "";
-        return copy;
+    const cleanItems = freeItems.map(function(it) {
+        const c = Object.assign({}, it);
+        if (c.mediaUrl && c.mediaUrl.startsWith("data:")) c.mediaUrl = "";
+        return c;
     });
 
     try {
@@ -670,27 +718,24 @@ async function publishPageBuilder() {
                 pin: adminPin,
                 settings: {
                     accentColor: document.getElementById("globalAccentColor").value,
+                    canvasBg: document.getElementById("canvasBgColor").value,
+                    canvasHeight: document.getElementById("canvasHeightInp").value,
                     policyReturn: document.getElementById("dPolicyReturn").value.trim(),
                     policyShipping: document.getElementById("dPolicyShipping").value.trim(),
                     policyPrivacy: document.getElementById("dPolicyPrivacy").value.trim(),
                     policyTerms: document.getElementById("dPolicyTerms").value.trim()
                 },
-                imagesBase64: pendingSectionUploads
+                imagesBase64: pendingUploads
             })
         });
-        const uploadResult = await res.json();
-        if (!uploadResult.success) {
-            alert("Error: " + (uploadResult.error || "Failed to publish"));
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Publish Live';
-            return;
-        }
+        const up = await res.json();
+        if (!up.success) throw new Error(up.error || "Upload failed");
 
-        const uploadedMap = uploadResult.settings || {};
-        cleanSections.forEach(function(sec, i) {
-            if (uploadedMap[sec.id]) {
-                sec.mediaUrl = uploadedMap[sec.id];
-                pageSections[i].mediaUrl = uploadedMap[sec.id];
+        const map = up.settings || {};
+        cleanItems.forEach(function(it, i) {
+            if (map[it.id]) {
+                it.mediaUrl = map[it.id];
+                freeItems[i].mediaUrl = map[it.id];
             }
         });
 
@@ -700,22 +745,26 @@ async function publishPageBuilder() {
             body: JSON.stringify({
                 action: "saveSiteSettings",
                 pin: adminPin,
-                settings: { pageSectionsJson: JSON.stringify(cleanSections) }
+                settings: { freeElementsJson: JSON.stringify(cleanItems) }
             })
         });
-        const finalData = await finalRes.json();
-        if (finalData.success) {
-            pendingSectionUploads = {};
-            renderLiveCanvas();
-            alert("Page Design Published Live! Open your website to see it.");
-        } else alert("Error saving layout: " + finalData.error);
-    } catch (err) { alert("Network error: " + err.message); }
+        const fin = await finalRes.json();
+        if (fin.success) {
+            pendingUploads = {};
+            renderBoard();
+            alert("Published Live! Your exact free-form design is now live on your website.");
+        } else {
+            alert("Error: " + fin.error);
+        }
+    } catch (err) {
+        alert("Publish error: " + err.message);
+    }
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Publish Live';
 }
 
 /* ==========================================================
-   PRODUCTS, CATALOGS & ORDERS LOGIC
+   PRODUCTS, CATALOGS & ORDERS MANAGEMENT
 ========================================================== */
 async function handleProductImages(event) {
     const files = Array.from(event.target.files || []);
@@ -750,17 +799,17 @@ async function saveProduct() {
     const editId = document.getElementById("editProductId").value.trim();
     if (!name || price <= 0) return alert("Enter Product Name and Price.");
     const btn = document.getElementById("saveProdBtn");
-    btn.disabled = true; btn.innerText = "Publishing...";
+    btn.disabled = true; btn.innerText = "Saving...";
     try {
         const res = await fetch(scriptURL, {
             method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ action: "saveProduct", pin: adminPin, id: editId, name, category, price, originalPrice, description, colors, existingImages: existingProductImages, newImagesBase64: newProductImagesBase64, cod, status: "Active" })
         });
         const r = await res.json();
-        if (r.success) { alert("Product Saved!"); resetProductForm(); await loadProducts(); renderLiveCanvas(); }
+        if (r.success) { alert("Product Saved!"); resetProductForm(); loadProducts(); }
         else alert("Error: " + r.error);
     } catch (e) { alert("Error: " + e.message); }
-    btn.disabled = false; btn.innerText = "Save & Publish Product";
+    btn.disabled = false; btn.innerText = "Save Product";
 }
 async function loadProducts() {
     const el = document.getElementById("adminProductList");
@@ -770,9 +819,9 @@ async function loadProducts() {
         allProducts = data.products || [];
         document.getElementById("prodCount").innerText = allProducts.length;
         el.innerHTML = allProducts.length ? allProducts.map(function(p) {
-            return '<div class="list-item"><div class="item-left"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div><div class="item-title">' + p.name + '</div><div class="item-meta">' + p.category + ' | ₹' + p.price + ' | ' + (p.images||[]).length + '/10 photos</div></div></div><div class="action-btns"><button type="button" class="edit-btn" onclick="editProduct(\'' + p.id + '\')">Edit</button><button type="button" class="del-btn" onclick="deleteProduct(\'' + p.id + '\')">Delete</button></div></div>';
-        }).join("") : "<p style='color:#6b7280;text-align:center;'>No products yet.</p>";
-    } catch (e) { el.innerHTML = "<p style='color:#b91c1c;'>Failed to load.</p>"; }
+            return '<div class="list-item"><div class="item-left"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div><b>' + p.name + '</b><div style="font-size:12px;color:#64748b;">' + p.category + ' | ₹' + p.price + '</div></div></div><div style="display:flex;gap:6px;"><button type="button" class="edit-btn" onclick="editProduct(\'' + p.id + '\')">Edit</button><button type="button" class="del-btn" onclick="deleteProduct(\'' + p.id + '\')">Delete</button></div></div>';
+        }).join("") : "<p>No products yet.</p>";
+    } catch (e) { el.innerHTML = "<p>Failed to load.</p>"; }
 }
 function editProduct(id) {
     const p = allProducts.find(function(x) { return x.id === id; });
@@ -788,7 +837,6 @@ function editProduct(id) {
     renderProductGalleryPreview();
     document.getElementById("prodFormTitle").innerText = "Edit Product (" + p.id + ")";
     document.getElementById("cancelProdEditBtn").style.display = "inline";
-    document.querySelector("#productsTab .manager-scroll").scrollTo({ top: 0, behavior: "smooth" });
 }
 function resetProductForm() {
     document.getElementById("editProductId").value = ""; document.getElementById("pName").value = "";
@@ -801,7 +849,7 @@ function resetProductForm() {
 async function deleteProduct(id) {
     if (!confirm("Delete product?")) return;
     await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteProduct", pin: adminPin, id }) });
-    await loadProducts(); renderLiveCanvas();
+    loadProducts();
 }
 async function handleCatalogImage(e) {
     if (!e.target.files[0]) return;
@@ -815,7 +863,7 @@ async function saveCatalog() {
     const btn = document.getElementById("saveCatBtn");
     btn.disabled = true; btn.innerText = "Saving...";
     await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "saveCatalog", pin: adminPin, id: editId, name, imageUrl: existingCatalogImage, imageBase64: catalogImageBase64, status: "Active" }) });
-    resetCatalogForm(); await loadCatalogs(); renderLiveCanvas();
+    resetCatalogForm(); loadCatalogs();
     btn.disabled = false; btn.innerText = "Save Catalog";
 }
 async function loadCatalogs() {
@@ -827,7 +875,7 @@ async function loadCatalogs() {
         document.getElementById("catCount").innerText = allCatalogs.length;
         const sel = document.getElementById("pCategorySelect");
         sel.innerHTML = '<option value="General">General</option>' + allCatalogs.map(function(c) { return '<option value="' + c.name + '">' + c.name + '</option>'; }).join("") + '<option value="__CUSTOM__">+ Type Custom Category</option>';
-        el.innerHTML = allCatalogs.map(function(c) { return '<div class="list-item"><div class="item-left"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><div class="item-title">' + c.name + '</div></div><div class="action-btns"><button type="button" class="edit-btn" onclick="editCatalog(\'' + c.id + '\')">Edit</button><button type="button" class="del-btn" onclick="deleteCatalog(\'' + c.id + '\')">Delete</button></div></div>'; }).join("");
+        el.innerHTML = allCatalogs.map(function(c) { return '<div class="list-item"><div class="item-left"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><b>' + c.name + '</b></div><div style="display:flex;gap:6px;"><button type="button" class="edit-btn" onclick="editCatalog(\'' + c.id + '\')">Edit</button><button type="button" class="del-btn" onclick="deleteCatalog(\'' + c.id + '\')">Delete</button></div></div>'; }).join("");
     } catch (e) {}
 }
 function editCatalog(id) {
@@ -848,7 +896,7 @@ function resetCatalogForm() {
 async function deleteCatalog(id) {
     if (!confirm("Delete catalog?")) return;
     await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteCatalog", pin: adminPin, id }) });
-    await loadCatalogs(); renderLiveCanvas();
+    loadCatalogs();
 }
 async function loadOrders() {
     const el = document.getElementById("adminOrdersList");
@@ -864,7 +912,7 @@ function renderOrders() {
     const q = document.getElementById("orderSearch").value.toLowerCase().trim();
     const list = allOrders.filter(function(o) { return o.orderId.toLowerCase().includes(q) || o.name.toLowerCase().includes(q) || o.phone.includes(q); });
     document.getElementById("adminOrdersList").innerHTML = list.map(function(o) {
-        return '<div class="order-card"><div class="order-top"><strong>#' + o.orderId + ' - ' + o.product + ' (x' + o.quantity + ')</strong><span>' + o.date + '</span></div><div style="font-size:13px;color:#374151;">' + o.name + ' (' + o.phone + ') | ₹' + o.totalPrice + ' (' + o.paymentMethod + ')<br>' + o.address + '</div><div class="order-controls"><select id="st_' + o.orderId + '"><option value="Pending" ' + (o.status==='Pending'?'selected':'') + '>Pending</option><option value="Paid" ' + (o.status==='Paid'?'selected':'') + '>Paid</option><option value="Shipped" ' + (o.status==='Shipped'?'selected':'') + '>Shipped</option><option value="Delivered" ' + (o.status==='Delivered'?'selected':'') + '>Delivered</option></select><input type="text" id="tr_' + o.orderId + '" placeholder="Tracking ID" value="' + (o.trackingId||'') + '"><button type="button" class="save-sm-btn" onclick="updateOrderRow(\'' + o.orderId + '\', this)">Update</button></div></div>';
+        return '<div class="card" style="padding:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:6px;margin-bottom:6px;"><b>#' + o.orderId + ' - ' + o.product + ' (x' + o.quantity + ')</b><span>' + o.date + '</span></div><div style="font-size:13px;color:#374151;margin-bottom:8px;">' + o.name + ' (' + o.phone + ') | ₹' + o.totalPrice + ' (' + o.paymentMethod + ')<br>' + o.address + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="st_' + o.orderId + '" class="sel" style="width:auto;margin:0;"><option value="Pending" ' + (o.status==='Pending'?'selected':'') + '>Pending</option><option value="Paid" ' + (o.status==='Paid'?'selected':'') + '>Paid</option><option value="Shipped" ' + (o.status==='Shipped'?'selected':'') + '>Shipped</option><option value="Delivered" ' + (o.status==='Delivered'?'selected':'') + '>Delivered</option></select><input type="text" id="tr_' + o.orderId + '" class="inp" style="width:160px;margin:0;" placeholder="Tracking ID" value="' + (o.trackingId||'') + '"><button type="button" class="publish-btn" onclick="updateOrderRow(\'' + o.orderId + '\', this)">Update</button></div></div>';
     }).join("");
 }
 async function updateOrderRow(orderId, btn) {
