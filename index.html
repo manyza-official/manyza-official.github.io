@@ -10,53 +10,24 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
 body { background: #ffffff; color: #111827; overflow-x: hidden; }
 
-.top-banner { background: #000; text-align: center; }
-.top-banner img { max-height: 75px; max-width: 100%; display: block; margin: 0 auto; }
-.navbar { background: #0b0b0b; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+/* TOP BANNER & STICKY NAVBAR WITH PADDING */
+.top-banner { background: #000000; padding: 10px 15px 4px; text-align: center; }
+.top-banner img { max-height: 72px; max-width: 100%; display: block; margin: 0 auto; }
+.navbar { background: #0b0b0b; color: #fff; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #222; }
 .nav-brand { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #fff; text-decoration: none; }
-.nav-links { display: flex; gap: 16px; align-items: center; }
-.nav-links a, .nav-links button { color: #e5e7eb; text-decoration: none; font-size: 14px; font-weight: 600; background: none; border: none; cursor: pointer; }
-.orders-pill { background: var(--accent) !important; color: #fff !important; padding: 7px 14px; border-radius: 20px; font-size: 13px !important; }
+.nav-links { display: flex; gap: 18px; align-items: center; }
+.nav-links a { color: #e5e7eb; text-decoration: none; font-size: 14px; font-weight: 600; }
+.orders-pill { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
 
 /* FREE-FORM WIX CANVAS */
-.wix-canvas-container {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    min-height: 800px;
-    background: #ffffff;
-    overflow: hidden;
-}
-.free-item {
-    position: absolute;
-    word-wrap: break-word;
-}
-.free-item img, .free-item video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-}
-.free-item iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: 10px;
-}
-.free-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 8px;
-}
+.wix-canvas-container { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; min-height: 850px; background: #ffffff; overflow: hidden; }
+.free-item { position: absolute; word-wrap: break-word; }
+.free-item img, .free-item video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+.free-item iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; }
+.free-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; font-weight: bold; border-radius: 8px; }
+.free-icon { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 
-/* STORE PRODUCTS & CATALOGS SECTION BELOW CANVAS */
+/* STORE SECTIONS */
 .store-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 20px 0 40px; }
 .cat-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; text-align: center; text-decoration: none; color: #111827; }
@@ -65,16 +36,13 @@ body { background: #ffffff; color: #111827; overflow-x: hidden; }
 .prod-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; text-decoration: none; color: #111827; }
 .prod-card img { width: 100%; height: 200px; object-fit: cover; }
 
-footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: center; margin-top: 40px; }
+/* FOOTER & MODAL */
+footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: center; margin-top: 30px; }
 .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
 .footer-links a { color: #d1d5db; text-decoration: none; font-size: 13px; }
 .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; z-index: 1500; text-decoration: none; }
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
 .modal-box { background: #fff; width: 100%; max-width: 480px; border-radius: 14px; padding: 22px; max-height: 85vh; overflow-y: auto; }
-
-@media (max-width: 768px) {
-    .wix-canvas-container { min-height: 600px; }
-}
 </style>
 </head>
 <body>
@@ -89,10 +57,8 @@ footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: ce
     </div>
 </nav>
 
-<!-- FREE-FORM DRAGGABLE CANVAS AREA -->
 <div class="wix-canvas-container" id="freeCanvasRender"></div>
 
-<!-- STORE CATALOGS & PRODUCTS -->
 <div class="store-wrap">
     <h2 style="font-size:24px; font-weight:800;">Shop by Category</h2>
     <div class="cat-grid" id="liveCatalogsGrid"></div>
@@ -102,26 +68,25 @@ footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: ce
 
 <footer>
     <div class="footer-links">
-        <a href="policies.html?tab=shipping">Shipping Policy</a>
+        <a href="policies.html?tab=shipping">Shipping &amp; Delivery Policy</a>
         <a href="policies.html?tab=privacy">Privacy Policy</a>
         <a href="policies.html?tab=terms">Terms &amp; Conditions</a>
-        <a href="policies.html?tab=return">Return Policy</a>
+        <a href="policies.html?tab=return">Return &amp; Refund Policy</a>
     </div>
     <p>© 2026 MANYZA Official Store. Support: +91 98470 87160</p>
 </footer>
 
 <div class="modal-overlay" id="ordersModal">
     <div class="modal-box">
-        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
-            <h3>My Orders</h3>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid #e5e7eb; padding-bottom:10px; margin-bottom:12px;">
+            <h3><i class="fa-solid fa-bag-shopping"></i> My Orders</h3>
             <button style="background:none;border:none;font-size:24px;cursor:pointer;" onclick="closeOrdersModal()">&times;</button>
         </div>
-        <div id="ordersContainer">Loading...</div>
+        <div id="ordersContainer">Loading your orders...</div>
     </div>
 </div>
 
-<a href="https://wa.me" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
-
+<a href="https://wa.me!" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
 <script>
 const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
 const loadedFonts = new Set();
@@ -140,52 +105,85 @@ function loadGoogleFont(name) {
 function renderMedia(url) {
     if (!url) return "";
     const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-    if (yt && yt[1]) return '<iframe src="https://youtube.com' + yt[1] + '" allowfullscreen></iframe>';
+    if (yt && yt[1]) return '<iframe src="https://youtube.com' + yt[1] + '?rel=0" allowfullscreen></iframe>';
     if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) return '<video src="' + url + '" autoplay muted loop playsinline controls></video>';
-    return '<img src="' + url + '" alt="MANYZA">';
+    return '<img src="' + url + '" alt="MANYZA" loading="lazy">';
+}
+
+function getDefaultCanvasItems() {
+    return [
+        { id: "el_1", type: "box", x: 0, y: 0, w: 100, h: 420, z: 1, bgColor: "#09090b", radius: 0 },
+        { id: "el_2", type: "text", x: 6, y: 65, w: 48, h: 90, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 42, color: "#ffffff", bold: true, align: "left" },
+        { id: "el_3", type: "text", x: 6, y: 165, w: 46, h: 70, z: 2, text: "Smart tech and lifestyle essentials built for value and performance.", fontFamily: "Poppins", fontSize: 16, color: "#d1d5db", bold: false, align: "left" },
+        { id: "el_4", type: "button", x: 6, y: 255, w: 18, h: 48, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15 },
+        { id: "el_5", type: "media", x: 56, y: 45, w: 38, h: 310, z: 2, mediaUrl: "" },
+        { id: "el_6", type: "icon", x: 10, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-truck-fast", color: "#2563EB", fontSize: 34 },
+        { id: "el_7", type: "text", x: 5, y: 520, w: 18, h: 55, z: 2, text: "FREE DELIVERY\nDelivered to Doorstep", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
+        { id: "el_8", type: "icon", x: 34, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-shield-halved", color: "#2563EB", fontSize: 34 },
+        { id: "el_9", type: "text", x: 29, y: 520, w: 18, h: 55, z: 2, text: "SECURE PAYMENT\nSafe UPI & COD", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
+        { id: "el_10", type: "icon", x: 58, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-award", color: "#2563EB", fontSize: 34 },
+        { id: "el_11", type: "text", x: 53, y: 520, w: 18, h: 55, z: 2, text: "PREMIUM QUALITY\nQuality You Can Trust", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
+        { id: "el_12", type: "icon", x: 82, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-bolt", color: "#2563EB", fontSize: 34 },
+        { id: "el_13", type: "text", x: 77, y: 520, w: 18, h: 55, z: 2, text: "EXPRESS DISPATCH\nFast Delivery India", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" }
+    ];
 }
 
 async function initStore() {
     try {
         const [setRes, catRes, prodRes] = await Promise.all([
-            fetch(scriptURL + "?action=getSiteSettings").then(r => r.json()).catch(() => ({})),
-            fetch(scriptURL + "?action=getCatalogs").then(r => r.json()).catch(() => ({})),
-            fetch(scriptURL + "?action=getProducts").then(r => r.json()).catch(() => ({}))
+            fetch(scriptURL + "?action=getSiteSettings").then(function(r) { return r.json(); }).catch(function() { return {}; }),
+            fetch(scriptURL + "?action=getCatalogs").then(function(r) { return r.json(); }).catch(function() { return {}; }),
+            fetch(scriptURL + "?action=getProducts").then(function(r) { return r.json(); }).catch(function() { return {}; })
         ]);
 
         const canvas = document.getElementById("freeCanvasRender");
+        let items = getDefaultCanvasItems();
+
         if (setRes && setRes.success && setRes.settings) {
             const s = setRes.settings;
             if (s.accentColor) document.documentElement.style.setProperty("--accent", s.accentColor);
             if (s.canvasHeight) canvas.style.minHeight = s.canvasHeight + "px";
             if (s.canvasBg) canvas.style.background = s.canvasBg;
             if (s.freeElementsJson) {
-                const items = JSON.parse(s.freeElementsJson);
-                canvas.innerHTML = items.map(function(el) {
-                    if (el.fontFamily) loadGoogleFont(el.fontFamily);
-                    const posStyle = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + (el.h ? el.h + "px" : "auto") + "; z-index:" + (el.z || 1) + ";";
-                    if (el.type === "text") {
-                        return '<div class="free-item" style="' + posStyle + ' font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + ';">' + (el.text || '') + '</div>';
-                    }
-                    if (el.type === "media") {
-                        return '<div class="free-item" style="' + posStyle + '">' + renderMedia(el.mediaUrl) + '</div>';
-                    }
-                    if (el.type === "button") {
-                        return '<div class="free-item" style="' + posStyle + '"><a href="' + (el.link || 'catalog.html') + '" class="free-btn" style="background:' + (el.bgColor || 'var(--accent)') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 15) + 'px;">' + (el.text || 'SHOP NOW') + '</a></div>';
-                    }
-                    if (el.type === "box") {
-                        return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px;"></div>';
-                    }
-                    return "";
-                }).join("");
+                try {
+                    const parsed = JSON.parse(s.freeElementsJson);
+                    if (Array.isArray(parsed) && parsed.length > 0) items = parsed;
+                } catch (e) {}
             }
         }
 
+        canvas.innerHTML = items.map(function(el) {
+            if (el.fontFamily) loadGoogleFont(el.fontFamily);
+            const posStyle = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + (el.h ? el.h + "px" : "auto") + "; z-index:" + (el.z || 1) + ";";
+
+            if (el.type === "text") {
+                const safeTxt = String(el.text || "").replace(/\n/g, "<br>");
+                return '<div class="free-item" style="' + posStyle + ' font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + '; line-height:1.35;">' + safeTxt + '</div>';
+            }
+            if (el.type === "icon") {
+                return '<div class="free-item" style="' + posStyle + '"><div class="free-icon" style="color:' + (el.color || '#2563EB') + '; font-size:' + (el.fontSize || 36) + 'px;"><i class="' + (el.iconClass || 'fa-solid fa-star') + '"></i></div></div>';
+            }
+            if (el.type === "media") {
+                return '<div class="free-item" style="' + posStyle + '">' + renderMedia(el.mediaUrl) + '</div>';
+            }
+            if (el.type === "button") {
+                return '<div class="free-item" style="' + posStyle + '"><a href="' + (el.link || 'catalog.html') + '" class="free-btn" style="background:' + (el.bgColor || 'var(--accent)') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 15) + 'px;">' + (el.text || 'SHOP NOW') + '</a></div>';
+            }
+            if (el.type === "box") {
+                return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px;"></div>';
+            }
+            return "";
+        }).join("");
+
         const cats = catRes.catalogs || [];
-        document.getElementById("liveCatalogsGrid").innerHTML = cats.map(c => '<a href="catalog.html?category=' + encodeURIComponent(c.name) + '" class="cat-card"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><h4>' + c.name + '</h4></a>').join("");
+        document.getElementById("liveCatalogsGrid").innerHTML = cats.map(function(c) {
+            return '<a href="catalog.html?category=' + encodeURIComponent(c.name) + '" class="cat-card"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><h4>' + c.name + '</h4></a>';
+        }).join("");
 
         const prods = prodRes.products || [];
-        document.getElementById("liveProductsGrid").innerHTML = prods.map(p => '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="prod-card"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div style="padding:12px;"><b>' + p.name + '</b><div style="color:var(--accent);font-weight:800;margin-top:4px;">₹' + p.price + '</div></div></a>').join("");
+        document.getElementById("liveProductsGrid").innerHTML = prods.map(function(p) {
+            return '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="prod-card"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div style="padding:12px;"><b>' + p.name + '</b><div style="color:var(--accent);font-weight:800;margin-top:4px;">₹' + p.price + '</div></div></a>';
+        }).join("");
     } catch (e) {}
 }
 
@@ -194,10 +192,20 @@ function closeOrdersModal() { document.getElementById("ordersModal").style.displ
 async function fetchUserOrders() {
     const box = document.getElementById("ordersContainer");
     const memberId = localStorage.getItem("MANYZA_MEMBER_ID") || localStorage.getItem("memberId") || "";
-    if (!memberId) { box.innerHTML = "<p>No orders found.</p>"; return; }
-    const res = await fetch(scriptURL + "?memberId=" + encodeURIComponent(memberId));
-    const data = await res.json();
-    box.innerHTML = (data.orders && data.orders.length) ? data.orders.reverse().map(o => '<div style="border:1px solid #e5e7eb;padding:10px;border-radius:8px;margin-bottom:8px;"><b>#' + o.orderId + '</b> - ' + o.status + '<br>' + o.product + ' • ₹' + o.totalPrice + '</div>').join("") : "<p>No orders yet.</p>";
+    if (!memberId) {
+        box.innerHTML = '<p style="color:#6b7280;text-align:center;padding:20px;">No orders found on this device yet.</p>';
+        return;
+    }
+    box.innerHTML = '<p style="text-align:center;color:#6b7280;">Loading your orders...</p>';
+    try {
+        const res = await fetch(scriptURL + "?memberId=" + encodeURIComponent(memberId));
+        const data = await res.json();
+        box.innerHTML = (data.orders && data.orders.length) ? data.orders.reverse().map(function(o) {
+            return '<div style="border:1px solid #e5e7eb;padding:12px;border-radius:8px;margin-bottom:10px;background:#f9fafb;"><b>#' + o.orderId + '</b> • <span style="color:#2563EB;font-weight:bold;">' + o.status + '</span><br>' + o.product + ' (x' + o.quantity + ') • ₹' + o.totalPrice + (o.trackingId ? '<br><small style="color:#059669;font-weight:bold;">Tracking ID: ' + o.trackingId + '</small>' : '') + '</div>';
+        }).join("") : '<p style="color:#6b7280;text-align:center;">No orders yet.</p>';
+    } catch (e) {
+        box.innerHTML = '<p style="color:#dc2626;text-align:center;">Error loading orders.</p>';
+    }
 }
 initStore();
 </script>
