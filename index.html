@@ -932,6 +932,32 @@ function getOrCreateMemberId() {
 const currentMemberId = getOrCreateMemberId();
 
 async function initHomePage() {
+    // 0. Apply Live Site Design from Admin Dashboard
+try {
+    const setRes = await fetch(scriptURL + "?action=getSiteSettings");
+    const setData = await setRes.json();
+    if (setData && setData.success && setData.settings) {
+        const s = setData.settings;
+        if (s.heroTitle1 || s.heroTitle2) {
+            document.querySelector(".hero-title").innerHTML = `${s.heroTitle1 || "Live Premium."}<br><span>${s.heroTitle2 || "Less Pay."}</span>`;
+        }
+        if (s.heroSub) document.querySelector(".hero-sub").innerText = s.heroSub;
+        if (s.heroImage) document.querySelector(".hero-visual img").src = s.heroImage;
+        if (s.promoTitle1 || s.promoTitle2) {
+            document.querySelector(".upgrade-content h2").innerHTML = `${s.promoTitle1 || "Upgrade"}<br><span>${s.promoTitle2 || "Your Everyday."}</span>`;
+        }
+        if (s.promoSub) document.querySelector(".upgrade-content p").innerText = s.promoSub;
+        if (s.promoImage) document.querySelector(".upgrade-img img").src = s.promoImage;
+        if (s.whyDesc) document.querySelector(".why-desc").innerText = s.whyDesc;
+        if (s.whyImage) document.querySelector(".showcase-banner img").src = s.whyImage;
+        if (s.accentColor) {
+            document.querySelectorAll(".hero-btn, .orders-btn, .btn-buy, .badge-off").forEach(el => {
+                el.style.background = s.accentColor;
+            });
+        }
+    }
+} catch (e) { console.log("Settings load skipped"); }
+
     // 1. Load Catalogs
     const catGrid = document.getElementById("homeCatalogGrid");
     try {
