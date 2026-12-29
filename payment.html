@@ -1,0 +1,3074 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MANYZA Secure Payment</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+margin:0;
+background:#f3f3f3;
+color:#111;
+display:flex;
+flex-direction:column;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:#fff;
+min-height:100vh;
+box-shadow:0 5px 25px rgba(0,0,0,.12);
+}
+
+.header{
+padding:0;
+border-bottom:none;
+background:#000;
+height:88px;
+width:100vw;
+margin-left:calc(50% - 50vw);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.logo{
+width:190px;
+height:76px;
+max-height:none;
+object-fit:contain;
+object-position:center;
+display:block;
+background:transparent;
+}
+
+.content{
+padding:20px;
+padding-bottom:115px;
+}
+
+.title{
+font-size:22px;
+font-weight:bold;
+margin-bottom:18px;
+}
+
+.order-card{
+border:1px solid #ddd;
+border-radius:10px;
+overflow:hidden;
+background:#fff;
+}
+
+.card-title{
+padding:14px 15px;
+font-size:16px;
+font-weight:bold;
+background:#f7f7f7;
+border-bottom:1px solid #ddd;
+}
+
+.order-details{
+padding:16px;
+}
+
+.product-label{
+font-size:12px;
+color:#666;
+margin-bottom:5px;
+}
+
+.product-name{
+font-size:18px;
+font-weight:bold;
+line-height:1.4;
+}
+
+.price-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:18px;
+padding-top:15px;
+border-top:1px solid #eee;
+}
+
+.total-label{
+font-size:16px;
+font-weight:bold;
+}
+
+.price{
+font-size:25px;
+font-weight:bold;
+color:#0a8f3d;
+}
+
+
+/* ==========================================================
+   DELIVERY ADDRESS
+========================================================== */
+
+.address-card{
+margin-top:14px;
+border:1px solid #ddd;
+border-radius:10px;
+overflow:hidden;
+background:#fff;
+}
+
+.address-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px 14px;
+background:#f7f7f7;
+border-bottom:1px solid #ddd;
+}
+
+.address-title{
+font-size:15px;
+font-weight:bold;
+}
+
+.edit-address-btn{
+border:none;
+background:none;
+color:#2563EB;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+padding:4px 2px;
+}
+
+.address-view{
+padding:13px 14px;
+}
+
+.address-name{
+font-size:14px;
+font-weight:bold;
+margin-bottom:4px;
+}
+
+.address-phone{
+font-size:12px;
+color:#555;
+margin-bottom:7px;
+}
+
+.address-text{
+font-size:12px;
+line-height:1.5;
+color:#555;
+}
+
+.address-edit{
+display:none;
+padding:13px 14px;
+}
+
+.address-input,
+.address-textarea{
+width:100%;
+border:1px solid #ccc;
+border-radius:7px;
+padding:10px;
+font-size:13px;
+outline:none;
+margin-bottom:9px;
+background:#fff;
+}
+
+.address-textarea{
+min-height:70px;
+resize:vertical;
+}
+
+.address-input:focus,
+.address-textarea:focus{
+border-color:#2563EB;
+}
+
+.address-buttons{
+display:flex;
+gap:8px;
+margin-top:2px;
+}
+
+.save-address-btn{
+flex:1;
+padding:10px;
+border:none;
+border-radius:7px;
+background:#2563EB;
+color:#fff;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.cancel-address-btn{
+flex:1;
+padding:10px;
+border:1px solid #ccc;
+border-radius:7px;
+background:#fff;
+color:#333;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.save-address-btn:disabled{
+opacity:.7;
+cursor:not-allowed;
+}
+
+
+/* ==========================================================
+   PAYMENT
+========================================================== */
+
+.payment-section{
+margin-top:18px;
+border:1px solid #ddd;
+border-radius:10px;
+overflow:hidden;
+}
+
+.payment-title{
+padding:14px 15px;
+font-size:16px;
+font-weight:bold;
+background:#f7f7f7;
+border-bottom:1px solid #ddd;
+}
+
+.payment-box{
+padding:15px;
+}
+
+.upi-option{
+display:flex;
+align-items:center;
+padding:14px 12px;
+border:1px solid #ddd;
+border-radius:9px;
+margin-bottom:10px;
+cursor:pointer;
+background:#fff;
+transition:.2s;
+}
+
+.upi-option:hover{
+background:#f7f7f7;
+}
+
+.upi-option.selected{
+border:2px solid #2563EB;
+background:#f5f8ff;
+}
+
+.upi-option.disabled{
+opacity:.5;
+pointer-events:none;
+cursor:not-allowed;
+}
+
+.radio{
+width:20px;
+height:20px;
+border:2px solid #999;
+border-radius:50%;
+margin-right:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.upi-option.selected .radio{
+border-color:#2563EB;
+}
+
+.upi-option.selected .radio::after{
+content:"";
+width:10px;
+height:10px;
+background:#2563EB;
+border-radius:50%;
+}
+
+.app-icon{
+width:42px;
+height:42px;
+border-radius:9px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+margin-right:12px;
+background:#f1f1f1;
+}
+
+.app-name{
+font-size:15px;
+font-weight:bold;
+}
+
+.app-sub{
+font-size:11px;
+color:#777;
+margin-top:3px;
+}
+
+.payment-instruction{
+margin:14px 0 8px;
+padding:11px 12px;
+background:#f8f8f8;
+border-left:3px solid #2563EB;
+border-radius:6px;
+font-size:12px;
+line-height:1.5;
+color:#555;
+text-align:center;
+}
+
+
+/* ==========================================================
+   BOTTOM ACTION SECTION
+========================================================== */
+
+.bottom-action-section{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:430px;
+padding:12px 20px;
+background:#fff;
+border-top:1px solid #ddd;
+box-shadow:0 -4px 15px rgba(0,0,0,.10);
+z-index:1000;
+}
+
+#payBtn{
+display:block;
+width:100%;
+padding:15px;
+border:none;
+border-radius:8px;
+background:#2563EB;
+color:#fff;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+margin:0;
+box-shadow:0 4px 15px rgba(0,0,0,.18);
+}
+
+#payBtn:hover{
+background:#1d4ed8;
+}
+
+#payBtn:disabled{
+opacity:.7;
+cursor:not-allowed;
+}
+
+#paid{
+display:none;
+width:100%;
+padding:15px;
+border:none;
+border-radius:8px;
+background:#2563EB;
+color:#fff;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+margin:0;
+box-shadow:0 4px 15px rgba(0,0,0,.18);
+}
+
+#paid:hover{
+background:#1d4ed8;
+}
+
+#paid:active{
+background:#1e40af;
+}
+
+#appMessage{
+display:none;
+margin-top:12px;
+padding:11px;
+border-radius:8px;
+background:#fff8e6;
+border:1px solid #f1d48a;
+font-size:12px;
+line-height:1.5;
+color:#555;
+text-align:center;
+}
+
+/* UPI PAYER NAME POPUP */
+.payer-modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+z-index:2000;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.payer-modal.show{
+display:flex;
+}
+.payer-modal-card{
+width:100%;
+max-width:360px;
+background:#fff;
+border-radius:12px;
+padding:22px;
+box-shadow:0 10px 35px rgba(0,0,0,.25);
+}
+.payer-modal-title{
+font-size:18px;
+font-weight:bold;
+margin-bottom:8px;
+}
+.payer-modal-note{
+font-size:13px;
+line-height:1.5;
+color:#666;
+margin-bottom:16px;
+}
+#upiPayerName{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+outline:none;
+margin-bottom:12px;
+}
+#upiPayerName:focus{
+border-color:#2563EB;
+}
+#payerNameDone{
+width:100%;
+padding:13px;
+border:0;
+border-radius:8px;
+background:#2563EB;
+color:#fff;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+#payerNameDone:disabled{
+opacity:.7;
+cursor:not-allowed;
+}
+
+.security{
+margin-top:18px;
+padding:13px;
+border-radius:8px;
+background:#f6fff9;
+border:1px solid #d8f1df;
+font-size:12px;
+color:#555;
+line-height:1.5;
+}
+
+.security i{
+color:#0a8f3d;
+margin-right:5px;
+}
+
+@media(max-width:450px){
+
+.content{
+padding:18px;
+padding-bottom:115px;
+}
+
+.logo{
+width:165px;
+height:70px;
+max-height:none;
+}
+
+.title{
+font-size:21px;
+}
+
+.product-name{
+font-size:17px;
+}
+
+.price{
+font-size:24px;
+}
+
+.bottom-action-section{
+padding:12px 18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img
+src="MANYZA Futuristic Logo Banner.png"
+alt="MANYZA"
+class="logo">
+
+</div>
+
+<div class="content">
+
+<div class="title">
+Complete Your Payment
+</div>
+
+<div class="order-card">
+
+<div class="card-title">
+Order Summary
+</div>
+
+<div class="order-details">
+
+<div class="product-label">
+Product
+</div>
+
+<div class="product-name" id="product">
+Product Name
+</div>
+
+<div class="price-row">
+
+<div class="total-label">
+Product Amount
+</div>
+
+<div class="price" id="productAmount">
+₹0
+</div>
+
+</div>
+
+<div class="price-row" style="margin-top:10px;padding-top:10px;">
+
+<div class="total-label" style="font-size:14px;font-weight:normal;">
+Shipping Fee
+</div>
+
+<div style="font-size:15px;font-weight:bold;">
+₹49
+</div>
+
+</div>
+
+<div class="price-row" style="margin-top:10px;padding-top:12px;">
+
+<div class="total-label">
+Total Amount
+</div>
+
+<div class="price" id="price">
+₹0
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================================
+     DELIVERY ADDRESS
+========================================================= -->
+
+<div class="address-card">
+
+<div class="address-header">
+
+<div class="address-title">
+Delivery Address
+</div>
+
+<button
+type="button"
+class="edit-address-btn"
+id="editAddressBtn"
+onclick="editAddress()">
+
+Edit
+
+</button>
+
+</div>
+
+<div
+class="address-view"
+id="addressView">
+
+<div
+class="address-name"
+id="addressName">
+
+Loading...
+
+</div>
+
+<div
+class="address-phone"
+id="addressPhone">
+
+</div>
+
+<div
+class="address-text"
+id="addressText">
+
+Loading delivery address...
+
+</div>
+
+</div>
+
+<div
+class="address-edit"
+id="addressEdit">
+
+<input
+type="text"
+id="editName"
+class="address-input"
+placeholder="Full Name">
+
+<input
+type="tel"
+id="editPhone"
+class="address-input"
+placeholder="Mobile Number"
+maxlength="10">
+
+<textarea
+id="editAddressField"
+class="address-textarea"
+placeholder="Full Address"></textarea>
+
+<input
+type="text"
+id="editLandmark"
+class="address-input"
+placeholder="Landmark">
+
+<input
+type="text"
+id="editCity"
+class="address-input"
+placeholder="City">
+
+<input
+type="text"
+id="editState"
+class="address-input"
+placeholder="State">
+
+<input
+type="tel"
+id="editPincode"
+class="address-input"
+placeholder="Pincode"
+maxlength="6">
+
+<div class="address-buttons">
+
+<button
+type="button"
+class="cancel-address-btn"
+onclick="cancelAddressEdit()">
+
+Cancel
+
+</button>
+
+<button
+type="button"
+class="save-address-btn"
+id="saveAddressBtn"
+onclick="saveEditedAddress()">
+
+Save Address
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="payment-section">
+
+<div class="payment-title">
+Choose Payment Method
+</div>
+
+<div class="payment-box">
+
+<div class="upi-option"
+data-app="gpay"
+onclick="selectApp(this,'gpay')">
+
+<div class="radio"></div>
+
+<div class="app-icon">
+<i class="fa-brands fa-google"></i>
+</div>
+
+<div>
+
+<div class="app-name">
+Google Pay
+</div>
+
+<div class="app-sub">
+Pay using Google Pay
+</div>
+
+</div>
+
+</div>
+
+<div class="upi-option"
+data-app="phonepe"
+onclick="selectApp(this,'phonepe')">
+
+<div class="radio"></div>
+
+<div class="app-icon">
+<i class="fa-solid fa-mobile-screen-button"></i>
+</div>
+
+<div>
+
+<div class="app-name">
+PhonePe
+</div>
+
+<div class="app-sub">
+Pay using PhonePe
+</div>
+
+</div>
+
+</div>
+
+<div class="upi-option selected"
+data-app="upi"
+onclick="selectApp(this,'upi')">
+
+<div class="radio"></div>
+
+<div class="app-icon">
+<i class="fa-solid fa-qrcode"></i>
+</div>
+
+<div>
+
+<div class="app-name">
+Other UPI Apps
+</div>
+
+<div class="app-sub">
+Use any available UPI app
+</div>
+
+</div>
+
+</div>
+
+<div class="upi-option"
+data-app="cod"
+id="codOption"
+style="display:none;"
+onclick="selectApp(this,'cod')">
+
+<div class="radio"></div>
+
+<div class="app-icon">
+<i class="fa-solid fa-truck"></i>
+</div>
+
+<div>
+<div class="app-name">Cash on Delivery</div>
+<div class="app-sub">Pay when your order is delivered</div>
+</div>
+
+</div>
+
+<div
+class="payment-instruction"
+id="paymentInstruction">
+
+Select your preferred payment method and click <b>Pay Now</b> to continue.
+
+</div>
+
+<div class="bottom-action-section">
+
+<button
+type="button"
+id="payBtn"
+onclick="payNow()">
+
+Pay Now
+
+</button>
+
+<button
+type="button"
+id="paid"
+onclick="showVerification()">
+
+I Have Paid
+
+</button>
+
+</div>
+
+<div id="appMessage"></div>
+
+</div>
+
+</div>
+
+<div class="security">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Your payment is processed through UPI.
+Never share your UPI PIN or OTP with anyone.
+
+</div>
+
+</div>
+
+</div>
+
+<div style="width:100%;max-width:430px;text-align:center;padding:18px 10px;font-size:11px;color:#777;">
+
+“Shop smart. Live better.”
+
+</div>
+
+<!-- UPI PAYER NAME POPUP -->
+<div class="payer-modal" id="payerNameModal">
+<div class="payer-modal-card">
+<div class="payer-modal-title">Enter UPI Payer Name</div>
+<div class="payer-modal-note">Enter the name shown in the UPI app used to make this payment.</div>
+<input
+type="text"
+id="upiPayerName"
+placeholder="UPI payer name"
+autocomplete="name"
+maxlength="100">
+<button type="button" id="payerNameDone" onclick="submitPayerName()">Done</button>
+<div id="payerNameMessage" style="display:none;margin-top:10px;font-size:12px;color:#b91c1c;text-align:center;"></div>
+</div>
+</div>
+
+<script>
+
+const scriptURL =
+"https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
+
+const params =
+new URLSearchParams(window.location.search);
+
+const product =
+(params.get("product") || "Product Name").trim();
+
+const price =
+(params.get("price") || "0").trim();
+
+let orderId =
+(params.get("orderId") || "").trim();
+
+const color =
+(params.get("color") || "").trim();
+
+const session =
+(params.get("session") || "").trim();
+
+const memberId =
+(params.get("memberId") || "").trim();
+
+const quantity =
+(params.get("quantity") || "1").trim();
+
+const originalPrice =
+(params.get("originalPrice") || price).trim();
+
+const codAvailable =
+params.get("cod") === "1";
+
+const totalPrice =
+(params.get("totalPrice") || price).trim();
+
+/* Fixed shipping fee added only on the payment page */
+const SHIPPING_FEE = 49;
+
+const checkoutStorageKey =
+session
+? "MANYZACheckout_" + session
+: null;
+
+const paymentStateKey =
+session
+? "MANYZAPaymentState_" + session
+: "MANYZAPaymentState_current";
+
+document.getElementById("product").innerText =
+product;
+
+const productSubtotal =
+(Number(totalPrice) > 0
+? Number(totalPrice)
+: (Number(price) || 0) * (Number(quantity) || 1));
+
+const displayTotal =
+productSubtotal + SHIPPING_FEE;
+
+document.getElementById("productAmount").innerText =
+"₹" + productSubtotal.toLocaleString("en-IN");
+
+document.getElementById("price").innerText =
+"₹" + displayTotal.toLocaleString("en-IN");
+
+let selectedApp = "upi";
+
+let paymentStarted = false;
+
+let returnedFromUPI = false;
+
+let pageWasHidden = false;
+
+let fallbackTimer = null;
+
+let goingBackToCheckout = false;
+
+let goingToThankYou = false;
+
+let paymentSavePromise = null;
+
+let paymentSaveCompleted = false;
+
+let paymentSaveError = null;
+
+
+function getPaymentState(){
+
+try{
+
+return JSON.parse(
+sessionStorage.getItem(paymentStateKey) || "{}"
+);
+
+}
+catch(error){
+
+return {};
+
+}
+
+}
+
+
+function savePaymentState(state){
+
+try{
+
+sessionStorage.setItem(
+paymentStateKey,
+JSON.stringify(state)
+);
+
+}
+catch(error){
+
+console.error(
+"PAYMENT STATE SAVE ERROR:",
+error
+);
+
+}
+
+}
+
+
+function clearPaymentState(){
+
+try{
+
+sessionStorage.removeItem(
+paymentStateKey
+);
+
+}
+catch(error){
+
+console.error(
+"PAYMENT STATE CLEAR ERROR:",
+error
+);
+
+}
+
+}
+
+
+function restorePaymentState(){
+
+const state =
+getPaymentState();
+
+paymentStarted =
+state.paymentStarted === true;
+
+returnedFromUPI =
+state.returnedFromUPI === true;
+
+if(!returnedFromUPI){
+
+paymentStarted = false;
+
+document.getElementById("payBtn")
+.style.display =
+"block";
+
+document.getElementById("payBtn")
+.disabled =
+false;
+
+document.getElementById("payBtn")
+.innerText =
+"Pay Now";
+
+document.getElementById("paid")
+.style.display =
+"none";
+
+document
+.querySelectorAll(".upi-option")
+.forEach(function(option){
+
+option.classList.remove("disabled");
+
+});
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"Select your preferred payment method and click <b>Pay Now</b> to continue.";
+
+return;
+
+}
+
+paymentStarted = true;
+
+document.getElementById("payBtn")
+.style.display =
+"none";
+
+document.getElementById("paid")
+.style.display =
+"block";
+
+document.getElementById("paid")
+.disabled =
+false;
+
+document
+.querySelectorAll(".upi-option")
+.forEach(function(option){
+
+option.classList.add("disabled");
+
+});
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"Payment initiated. Please click <b>I Have Paid</b> to continue.";
+
+}
+
+
+function loadDeliveryAddress(){
+
+if(!checkoutStorageKey){
+
+document.getElementById("addressName").innerText =
+"Delivery details unavailable";
+
+document.getElementById("addressPhone").innerText =
+"";
+
+document.getElementById("addressText").innerText =
+"Please return to checkout.";
+
+return;
+
+}
+
+const savedDetails =
+sessionStorage.getItem(checkoutStorageKey);
+
+if(!savedDetails){
+
+document.getElementById("addressName").innerText =
+"Delivery details unavailable";
+
+document.getElementById("addressPhone").innerText =
+"";
+
+document.getElementById("addressText").innerText =
+"Please return to checkout.";
+
+return;
+
+}
+
+try{
+
+const data =
+JSON.parse(savedDetails);
+
+const name =
+String(data.name || "").trim();
+
+const phone =
+String(data.phone || "").trim();
+
+const address =
+String(data.address || "").trim();
+
+const landmark =
+String(data.landmark || "").trim();
+
+const city =
+String(data.city || "").trim();
+
+const state =
+String(data.state || "").trim();
+
+const pincode =
+String(data.pincode || "").trim();
+
+document.getElementById("addressName").innerText =
+name || "Customer";
+
+document.getElementById("addressPhone").innerText =
+phone;
+
+let addressParts = [];
+
+if(address){
+addressParts.push(address);
+}
+
+if(landmark){
+addressParts.push(landmark);
+}
+
+let cityState = [];
+
+if(city){
+cityState.push(city);
+}
+
+if(state){
+cityState.push(state);
+}
+
+if(cityState.length){
+addressParts.push(cityState.join(", "));
+}
+
+if(pincode){
+addressParts.push(pincode);
+}
+
+document.getElementById("addressText").innerText =
+addressParts.join(", ") ||
+"Delivery address not available";
+
+document.getElementById("editName").value =
+name;
+
+document.getElementById("editPhone").value =
+phone.replace(/^\+91/,"");
+
+document.getElementById("editAddressField").value =
+address;
+
+document.getElementById("editLandmark").value =
+landmark;
+
+document.getElementById("editCity").value =
+city;
+
+document.getElementById("editState").value =
+state;
+
+document.getElementById("editPincode").value =
+pincode;
+
+if(data.orderId){
+
+orderId =
+String(data.orderId).trim();
+
+}
+
+}
+catch(error){
+
+console.error(
+"ADDRESS LOAD ERROR:",
+error
+);
+
+}
+
+}
+
+
+async function fetchOrderDetailsIfMissing() {
+  const hasSaved = checkoutStorageKey && sessionStorage.getItem(checkoutStorageKey);
+  if (!hasSaved && orderId) {
+    try {
+      const res = await fetch(scriptURL + "?orderId=" + encodeURIComponent(orderId));
+      const result = await res.json();
+      if (result && result.success && result.order) {
+        const ord = result.order;
+        const fallbackKey = checkoutStorageKey || ("MANYZACheckout_link_" + orderId);
+        const subtotal = Number(ord.totalPrice) > SHIPPING_FEE
+          ? Number(ord.totalPrice) - SHIPPING_FEE
+          : (Number(ord.price) || 0) * (Number(ord.quantity) || 1);
+
+        const reconstructedData = {
+          orderId: ord.orderId,
+          product: ord.product,
+          price: Number(ord.price) || 0,
+          originalPrice: Number(ord.price) || 0,
+          quantity: Number(ord.quantity) || 1,
+          totalPrice: subtotal,
+          name: ord.name,
+          phone: ord.phone,
+          address: ord.address,
+          landmark: ord.landmark,
+          city: ord.city,
+          state: ord.state,
+          pincode: ord.pincode,
+          color: ord.color,
+          memberId: ord.memberId
+        };
+
+        sessionStorage.setItem(fallbackKey, JSON.stringify(reconstructedData));
+        if (!checkoutStorageKey) {
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.search + "&session=link_" + encodeURIComponent(orderId)
+          );
+          location.reload();
+          return;
+        }
+      }
+    } catch (err) {
+      console.error("ORDER FETCH ERROR:", err);
+    }
+  }
+  loadDeliveryAddress();
+  restorePaymentState();
+}
+
+fetchOrderDetailsIfMissing();
+
+if(codAvailable){
+  document.getElementById("codOption").style.display = "flex";
+}
+
+
+/* ==========================================================
+   EDIT ADDRESS
+   PAYMENT STATE IS NOT CLEARED
+========================================================== */
+
+function editAddress(){
+
+let backURL =
+"checkout.html" +
+"?product=" +
+encodeURIComponent(product) +
+"&price=" +
+encodeURIComponent(price) +
+"&originalPrice=" +
+encodeURIComponent(originalPrice) +
+"&quantity=" +
+encodeURIComponent(quantity) +
+"&totalPrice=" +
+encodeURIComponent(totalPrice);
+
+const activeSession =
+  new URLSearchParams(window.location.search).get("session") ||
+  session ||
+  (orderId ? "link_" + orderId : "");
+
+if (activeSession) {
+  backURL +=
+    "&session=" +
+    encodeURIComponent(activeSession);
+}
+
+if(orderId){
+
+backURL +=
+"&orderId=" +
+encodeURIComponent(orderId);
+
+}
+
+if(color){
+
+backURL +=
+"&color=" +
+encodeURIComponent(color);
+
+}
+
+if(memberId){
+
+backURL +=
+"&memberId=" +
+encodeURIComponent(memberId);
+
+}
+
+
+/* ==========================================================
+   PAYMENT STARTED / COMPLETED
+   If user already returned from UPI,
+   index.html will hide quantity box.
+========================================================== */
+
+const paymentState =
+getPaymentState();
+
+if(
+paymentState.returnedFromUPI === true ||
+paymentState.paymentCompleted === true
+){
+
+backURL +=
+"&paid=1";
+
+}
+
+
+/*
+ IMPORTANT:
+ Do NOT clear paymentState here.
+*/
+
+window.location.replace(backURL);
+
+}
+
+
+function cancelAddressEdit(){
+
+loadDeliveryAddress();
+
+document.getElementById("addressEdit")
+.style.display =
+"none";
+
+document.getElementById("addressView")
+.style.display =
+"block";
+
+document.getElementById("editAddressBtn")
+.style.display =
+"block";
+
+}
+
+
+async function updateExistingOrderInSheet(orderData){
+
+if(!orderId){
+
+return true;
+
+}
+
+const response =
+await fetch(
+scriptURL,
+{
+method:"POST",
+
+headers:{
+"Content-Type":
+"text/plain;charset=utf-8"
+},
+
+body:
+JSON.stringify(orderData)
+
+}
+);
+
+const responseText =
+await response.text();
+
+console.log(
+"ADDRESS UPDATE RESPONSE:",
+responseText
+);
+
+let result;
+
+try{
+
+result =
+JSON.parse(responseText);
+
+}
+catch(error){
+
+throw new Error(
+"Google Apps Script returned an invalid response."
+);
+
+}
+
+if(
+!result ||
+result.success !== true
+){
+
+throw new Error(
+result &&
+result.error
+? result.error
+: "Address update failed."
+);
+
+}
+
+if(result.orderId){
+
+orderId =
+String(result.orderId).trim();
+
+}
+
+return true;
+
+}
+
+
+async function saveEditedAddress(){
+
+if(!checkoutStorageKey){
+
+alert(
+"Checkout session is missing."
+);
+
+return;
+
+}
+
+const saveBtn =
+document.getElementById("saveAddressBtn");
+
+const name =
+document.getElementById("editName")
+.value
+.trim();
+
+const phone =
+document.getElementById("editPhone")
+.value
+.replace(/\D/g,"")
+.trim();
+
+const address =
+document.getElementById("editAddressField")
+.value
+.trim();
+
+const landmark =
+document.getElementById("editLandmark")
+.value
+.trim();
+
+const city =
+document.getElementById("editCity")
+.value
+.trim();
+
+const state =
+document.getElementById("editState")
+.value
+.trim();
+
+const pincode =
+document.getElementById("editPincode")
+.value
+.replace(/\D/g,"")
+.trim();
+
+if(!name){
+
+alert(
+"Please enter your name."
+);
+
+return;
+
+}
+
+if(!/^[0-9]{10}$/.test(phone)){
+
+alert(
+"Please enter a valid 10-digit mobile number."
+);
+
+return;
+
+}
+
+if(!address){
+
+alert(
+"Please enter your delivery address."
+);
+
+return;
+
+}
+
+if(!landmark){
+
+alert(
+"Please enter your landmark."
+);
+
+return;
+
+}
+
+if(!city){
+
+alert(
+"Please enter your city."
+);
+
+return;
+
+}
+
+if(!state){
+
+alert(
+"Please enter your state."
+);
+
+return;
+
+}
+
+if(!/^[0-9]{6}$/.test(pincode)){
+
+alert(
+"Please enter a valid 6-digit pincode."
+);
+
+return;
+
+}
+
+let oldData = {};
+
+try{
+
+oldData =
+JSON.parse(
+sessionStorage.getItem(
+checkoutStorageKey
+) || "{}"
+);
+
+}
+catch(error){
+
+console.error(
+"OLD CHECKOUT DATA ERROR:",
+error
+);
+
+}
+
+const updatedData = {
+
+...oldData,
+
+product:
+oldData.product ||
+product,
+
+price:
+oldData.price ??
+Number(price),
+
+originalPrice:
+oldData.originalPrice ??
+Number(originalPrice),
+
+quantity:
+oldData.quantity ||
+parseInt(quantity,10) ||
+1,
+
+totalPrice:
+oldData.totalPrice ??
+Number(totalPrice),
+
+name:
+name,
+
+phone:
+"+91" + phone,
+
+address:
+address,
+
+landmark:
+landmark,
+
+city:
+city,
+
+state:
+state,
+
+pincode:
+pincode,
+
+color:
+oldData.color ||
+color ||
+"-",
+
+memberId:
+String(
+oldData.memberId ||
+memberId ||
+""
+).trim()
+
+};
+
+if(orderId){
+
+updatedData.orderId =
+orderId;
+
+}
+
+sessionStorage.setItem(
+checkoutStorageKey,
+JSON.stringify(updatedData)
+);
+
+saveBtn.disabled =
+true;
+
+saveBtn.innerText =
+"Saving...";
+
+if(orderId){
+
+try{
+
+await updateExistingOrderInSheet(
+updatedData
+);
+
+}
+catch(error){
+
+console.error(
+"ADDRESS UPDATE FAILED:",
+error
+);
+
+saveBtn.disabled =
+false;
+
+saveBtn.innerText =
+"Save Address";
+
+alert(
+"Address was saved on this device, but the order sheet could not be updated.\n\n" +
+error.message
+);
+
+return;
+
+}
+
+}
+
+loadDeliveryAddress();
+
+document.getElementById("addressEdit")
+.style.display =
+"none";
+
+document.getElementById("addressView")
+.style.display =
+"block";
+
+document.getElementById("editAddressBtn")
+.style.display =
+"block";
+
+saveBtn.disabled =
+false;
+
+saveBtn.innerText =
+"Save Address";
+
+}
+
+
+function getThankYouURL(){
+
+let thankYouURL =
+"https://loxica4977.github.io/loxica-payment/thankyou.html" +
+
+"?orderId=" +
+encodeURIComponent(orderId) +
+
+"&product=" +
+encodeURIComponent(product) +
+
+"&price=" +
+encodeURIComponent(displayTotal) +
+
+"&shippingFee=" +
+encodeURIComponent(SHIPPING_FEE);
+
+if(color){
+
+thankYouURL +=
+"&color=" +
+encodeURIComponent(color);
+
+}
+
+if(quantity){
+
+thankYouURL +=
+"&quantity=" +
+encodeURIComponent(quantity);
+
+}
+
+return thankYouURL;
+
+}
+
+
+function goBackToCheckout(){
+
+if(goingBackToCheckout){
+
+return;
+
+}
+
+goingBackToCheckout = true;
+
+let backURL =
+"index.html" +
+"?product=" +
+encodeURIComponent(product) +
+"&price=" +
+encodeURIComponent(price) +
+"&originalPrice=" +
+encodeURIComponent(originalPrice) +
+"&quantity=" +
+encodeURIComponent(quantity) +
+"&totalPrice=" +
+encodeURIComponent(totalPrice);
+
+if(session){
+
+backURL +=
+"&session=" +
+encodeURIComponent(session);
+
+}
+
+if(orderId){
+
+backURL +=
+"&orderId=" +
+encodeURIComponent(orderId);
+
+}
+
+if(color){
+
+backURL +=
+"&color=" +
+encodeURIComponent(color);
+
+}
+
+if(memberId){
+
+backURL +=
+"&memberId=" +
+encodeURIComponent(memberId);
+
+}
+
+
+/* ==========================================================
+   PAYMENT STARTED / COMPLETED
+   Hide quantity when returning to index.
+========================================================== */
+
+const paymentState =
+getPaymentState();
+
+if(
+paymentState.returnedFromUPI === true ||
+paymentState.paymentCompleted === true
+){
+
+backURL +=
+"&paid=1";
+
+}
+
+clearPaymentState();
+
+window.location.replace(backURL);
+
+}
+
+
+history.replaceState(
+null,
+"",
+window.location.href
+);
+
+
+window.addEventListener(
+"popstate",
+function(){
+
+return;
+
+});
+
+
+function selectApp(element,app){
+
+if(paymentStarted || returnedFromUPI){
+
+return;
+
+}
+
+document
+.querySelectorAll(".upi-option")
+.forEach(function(option){
+
+option.classList.remove("selected");
+
+});
+
+element.classList.add("selected");
+
+selectedApp = app;
+
+if(app === "gpay"){
+
+document.getElementById("payBtn").innerText =
+"Pay Now";
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"Google Pay selected. Click <b>Pay Now</b> to continue.";
+
+}
+
+else if(app === "phonepe"){
+
+document.getElementById("payBtn").innerText =
+"Pay Now";
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"PhonePe selected. Click <b>Pay Now</b> to continue.";
+
+}
+
+else if(app === "cod"){
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"Cash on Delivery selected. Click <b>Place COD Order</b> to confirm your order.";
+
+document.getElementById("payBtn").innerText =
+"Place COD Order";
+
+}
+
+else{
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"UPI selected. Click <b>Pay Now</b> to continue.";
+
+document.getElementById("payBtn").innerText =
+"Pay Now";
+
+}
+
+}
+
+
+function getCheckoutOrderData(){
+
+if(!checkoutStorageKey){
+
+throw new Error(
+"Checkout session is missing."
+);
+
+}
+
+const savedDetails =
+sessionStorage.getItem(checkoutStorageKey);
+
+if(!savedDetails){
+
+throw new Error(
+"Checkout details are missing."
+);
+
+}
+
+let checkoutData;
+
+try{
+
+checkoutData =
+JSON.parse(savedDetails);
+
+}
+catch(error){
+
+console.error(
+"CHECKOUT SESSION PARSE ERROR:",
+error
+);
+
+throw new Error(
+"Unable to read checkout details."
+);
+
+}
+
+const finalMemberId =
+String(
+checkoutData.memberId ||
+memberId ||
+""
+).trim();
+
+if(!finalMemberId){
+
+throw new Error(
+"Customer account information is missing."
+);
+
+}
+
+if(checkoutData.orderId){
+
+orderId =
+String(
+checkoutData.orderId
+).trim();
+
+}
+
+const finalQuantity =
+Math.max(
+1,
+parseInt(
+checkoutData.quantity ||
+quantity ||
+"1",
+10
+) || 1
+);
+
+const finalPrice =
+Number(
+checkoutData.price ??
+price
+) || 0;
+
+let finalTotalPrice =
+Number(
+checkoutData.totalPrice
+) || 0;
+
+if(finalTotalPrice <= 0){
+
+finalTotalPrice =
+finalPrice *
+finalQuantity;
+
+}
+
+const orderData = {
+
+product:
+checkoutData.product ||
+product,
+
+price:
+finalPrice,
+
+originalPrice:
+Number(
+checkoutData.originalPrice ??
+originalPrice
+) || finalPrice,
+
+quantity:
+finalQuantity,
+
+totalPrice:
+finalTotalPrice + SHIPPING_FEE,
+
+productTotal:
+finalTotalPrice,
+
+shippingFee:
+SHIPPING_FEE,
+
+name:
+checkoutData.name ||
+"",
+
+phone:
+checkoutData.phone ||
+"",
+
+address:
+checkoutData.address ||
+"",
+
+landmark:
+checkoutData.landmark ||
+"",
+
+city:
+checkoutData.city ||
+"",
+
+state:
+checkoutData.state ||
+"",
+
+pincode:
+checkoutData.pincode ||
+"",
+
+color:
+checkoutData.color ||
+color ||
+"-",
+
+memberId:
+finalMemberId,
+
+paymentMethod:
+selectedApp === "cod" ? "COD" : "UPI"
+
+};
+
+if(orderId){
+
+orderData.orderId =
+orderId;
+
+}
+
+return {
+
+checkoutData:
+checkoutData,
+
+orderData:
+orderData,
+
+finalMemberId:
+finalMemberId
+
+};
+
+}
+
+
+async function saveOrderToSheet(){
+
+if(paymentSaveCompleted){
+
+return orderId;
+
+}
+
+if(paymentSaveError){
+
+throw paymentSaveError;
+
+}
+
+const data =
+getCheckoutOrderData();
+
+const orderData =
+data.orderData;
+
+const checkoutData =
+data.checkoutData;
+
+const finalMemberId =
+data.finalMemberId;
+
+console.log(
+"========== MANYZA PAYMENT SAVE START =========="
+);
+
+console.log(
+"ORDER DATA:",
+orderData
+);
+
+const response =
+await fetch(
+scriptURL,
+{
+method:"POST",
+
+headers:{
+"Content-Type":
+"text/plain;charset=utf-8"
+},
+
+body:
+JSON.stringify(
+orderData
+)
+
+}
+);
+
+const responseText =
+await response.text();
+
+console.log(
+"GOOGLE SCRIPT RAW RESPONSE:",
+responseText
+);
+
+let result;
+
+try{
+
+result =
+JSON.parse(responseText);
+
+}
+catch(jsonError){
+
+console.error(
+"INVALID JSON FROM GOOGLE SCRIPT:",
+jsonError
+);
+
+throw new Error(
+"Google Apps Script returned an invalid response."
+);
+
+}
+
+if(
+!result ||
+result.success !== true
+){
+
+throw new Error(
+result &&
+result.error
+? result.error
+: "Order could not be saved."
+);
+
+}
+
+const returnedOrderId =
+String(
+result.orderId || ""
+).trim();
+
+if(!returnedOrderId){
+
+throw new Error(
+"Order ID not received from Google Apps Script."
+);
+
+}
+
+orderId =
+returnedOrderId;
+
+checkoutData.orderId =
+orderId;
+
+checkoutData.memberId =
+finalMemberId;
+
+checkoutData.quantity =
+orderData.quantity;
+
+/* Keep the product subtotal in session storage.
+   Shipping is added once when building the payment amount. */
+checkoutData.totalPrice =
+orderData.productTotal;
+
+sessionStorage.setItem(
+checkoutStorageKey,
+JSON.stringify(checkoutData)
+);
+
+paymentSaveCompleted =
+true;
+
+paymentSaveError =
+null;
+
+console.log(
+"MANYZA ORDER SAVED SUCCESSFULLY:",
+orderId
+);
+
+return orderId;
+
+}
+
+
+function buildUPILink(){
+
+const data =
+getCheckoutOrderData();
+
+const amount =
+Number(
+data.orderData.totalPrice
+) || 0;
+
+if(amount <= 0){
+
+throw new Error(
+"Invalid payment amount."
+);
+
+}
+
+const upiID =
+"muhammedmubeen7780@okhdfcbank";
+
+const commonParams =
+"?pa=" +
+encodeURIComponent(upiID) +
+
+"&pn=" +
+encodeURIComponent("MANYZA") +
+
+"&am=" +
+encodeURIComponent(
+amount.toFixed(2)
+) +
+
+"&cu=INR" +
+
+"&tn=" +
+encodeURIComponent(orderId ? "Order " + orderId : product);
+
+
+if(selectedApp === "gpay"){
+
+return (
+"tez://upi/pay" +
+commonParams
+);
+
+}
+
+if(selectedApp === "phonepe"){
+
+return (
+"phonepe://pay" +
+commonParams
+);
+
+}
+
+return (
+"upi://pay" +
+commonParams
+);
+
+}
+
+
+async function payNow(){
+
+if(paymentStarted){
+
+return;
+
+}
+
+pageWasHidden =
+false;
+
+returnedFromUPI =
+false;
+
+paymentStarted =
+true;
+
+savePaymentState({
+
+paymentStarted:
+true,
+
+returnedFromUPI:
+false
+
+});
+
+const payBtn =
+document.getElementById("payBtn");
+
+const message =
+document.getElementById("appMessage");
+
+payBtn.disabled =
+true;
+
+payBtn.innerText =
+"Loading...";
+
+message.style.display =
+"none";
+
+try{
+
+paymentSavePromise =
+saveOrderToSheet();
+
+await paymentSavePromise;
+
+if(!orderId){
+
+throw new Error(
+"Order ID was not received."
+);
+
+}
+
+console.log(
+"PAYMENT SAVE COMPLETE. ORDER ID:",
+orderId
+);
+
+if(selectedApp === "cod"){
+
+savePaymentState({
+paymentStarted:false,
+returnedFromUPI:false,
+paymentCompleted:false
+});
+
+window.location.replace(
+getThankYouURL() + "&paymentMethod=COD"
+);
+
+return;
+
+}
+
+}
+catch(error){
+
+console.error(
+"PAYMENT SAVE ERROR:",
+error
+);
+
+paymentStarted =
+false;
+
+clearPaymentState();
+
+paymentSaveError =
+error;
+
+payBtn.disabled =
+false;
+
+payBtn.innerText =
+"Pay Now";
+
+message.style.display =
+"block";
+
+message.innerHTML =
+"Unable to save your order. Please try again.";
+
+alert(
+"Your order could not be saved.\n\n" +
+error.message
+);
+
+return;
+
+}
+
+let appLink;
+
+try{
+
+appLink =
+buildUPILink();
+
+}
+catch(error){
+
+console.error(
+"UPI LINK ERROR:",
+error
+);
+
+paymentStarted =
+false;
+
+clearPaymentState();
+
+payBtn.disabled =
+false;
+
+payBtn.innerText =
+"Pay Now";
+
+alert(
+error.message
+);
+
+return;
+
+}
+
+payBtn.innerText =
+"Opening Payment...";
+
+setTimeout(function(){
+
+try{
+
+window.location.href =
+appLink;
+
+}
+catch(error){
+
+console.error(
+"UPI OPEN ERROR:",
+error
+);
+
+}
+
+},100);
+
+fallbackTimer =
+setTimeout(function(){
+
+if(
+document.visibilityState === "visible" &&
+!pageWasHidden &&
+!returnedFromUPI
+){
+
+paymentStarted =
+false;
+
+clearPaymentState();
+
+payBtn.disabled =
+false;
+
+payBtn.innerText =
+"Pay Now";
+
+message.style.display =
+"block";
+
+message.innerHTML =
+"Payment app did not open. Please select a UPI app and try again.";
+
+}
+
+},5000);
+
+}
+
+
+document.addEventListener(
+"visibilitychange",
+function(){
+
+if(
+document.visibilityState === "hidden"
+){
+
+if(paymentStarted){
+
+pageWasHidden =
+true;
+
+}
+
+return;
+
+}
+
+if(
+document.visibilityState === "visible" &&
+paymentStarted &&
+pageWasHidden &&
+!returnedFromUPI
+){
+
+setTimeout(function(){
+
+handleUPIReturn();
+
+},500);
+
+}
+
+});
+
+
+function handleUPIReturn(){
+
+if(!paymentStarted){
+
+return;
+
+}
+
+if(returnedFromUPI){
+
+return;
+
+}
+
+returnedFromUPI =
+true;
+
+if(fallbackTimer){
+
+clearTimeout(
+fallbackTimer
+);
+
+fallbackTimer =
+null;
+
+}
+
+savePaymentState({
+
+paymentStarted:
+true,
+
+returnedFromUPI:
+true
+
+});
+
+const payBtn =
+document.getElementById("payBtn");
+
+payBtn.style.display =
+"none";
+
+const paidBtn =
+document.getElementById("paid");
+
+paidBtn.style.display =
+"block";
+
+paidBtn.disabled =
+false;
+
+paidBtn.innerText =
+"I Have Paid";
+
+document
+.querySelectorAll(".upi-option")
+.forEach(function(option){
+
+option.classList.add("disabled");
+
+});
+
+document.getElementById("appMessage")
+.style.display =
+"none";
+
+document.getElementById("paymentInstruction")
+.innerHTML =
+"Payment initiated. Please click <b>I Have Paid</b> to continue.";
+
+loadDeliveryAddress();
+
+}
+
+
+window.addEventListener(
+"pageshow",
+function(){
+
+loadDeliveryAddress();
+
+restorePaymentState();
+
+});
+
+
+async function showVerification(){
+
+const paidBtn =
+document.getElementById("paid");
+
+if(paidBtn.disabled){
+
+return;
+
+}
+
+if(paymentSavePromise){
+
+paidBtn.disabled =
+true;
+
+paidBtn.innerText =
+"Processing...";
+
+try{
+
+await paymentSavePromise;
+
+}
+catch(error){
+
+console.error(
+"PAYMENT SAVE FAILED:",
+error
+);
+
+paidBtn.disabled =
+false;
+
+paidBtn.innerText =
+"I Have Paid";
+
+alert(
+"Unable to save your order.\n\n" +
+error.message
+);
+
+return;
+
+}
+
+}
+
+if(
+!orderId &&
+checkoutStorageKey
+){
+
+const savedDetails =
+sessionStorage.getItem(
+checkoutStorageKey
+);
+
+if(savedDetails){
+
+try{
+
+const checkoutData =
+JSON.parse(savedDetails);
+
+if(checkoutData.orderId){
+
+orderId =
+String(
+checkoutData.orderId
+).trim();
+
+}
+
+}
+catch(error){
+
+console.error(
+"CHECKOUT DATA ERROR:",
+error
+);
+
+}
+
+}
+
+}
+
+if(!orderId){
+
+paidBtn.disabled =
+false;
+
+paidBtn.innerText =
+"I Have Paid";
+
+alert(
+"Order could not be confirmed. Please try again."
+);
+
+return;
+
+}
+
+
+/* ==========================================================
+   PAYMENT COMPLETED
+   Keep payment state so index.html receives paid=1
+========================================================== */
+
+savePaymentState({
+
+paymentStarted:
+true,
+
+returnedFromUPI:
+true,
+
+paymentCompleted:
+true
+
+});
+
+goingToThankYou =
+false;
+
+/* Show payer-name popup before moving to Thank You page */
+const payerModal =
+document.getElementById("payerNameModal");
+
+payerModal.classList.add("show");
+
+const payerNameInput =
+document.getElementById("upiPayerName");
+
+payerNameInput.value = "";
+
+document.getElementById("payerNameMessage")
+.style.display = "none";
+
+setTimeout(function(){
+payerNameInput.focus();
+},100);
+
+}
+
+/* Save payer name to the existing order row, then continue */
+async function submitPayerName(){
+
+const input =
+document.getElementById("upiPayerName");
+
+const doneBtn =
+document.getElementById("payerNameDone");
+
+const message =
+document.getElementById("payerNameMessage");
+
+const payerName =
+input.value.trim();
+
+if(!payerName){
+
+message.innerText =
+"Please enter the UPI payer name.";
+
+message.style.display =
+"block";
+
+input.focus();
+
+return;
+
+}
+
+if(!orderId){
+
+message.innerText =
+"Order ID is missing. Please contact MANYZA.";
+
+message.style.display =
+"block";
+
+return;
+
+}
+
+doneBtn.disabled = true;
+doneBtn.innerText = "Saving...";
+
+message.style.display = "none";
+
+try{
+
+const response =
+await fetch(scriptURL,{
+method:"POST",
+headers:{
+"Content-Type":"text/plain;charset=utf-8"
+},
+body:JSON.stringify({
+action:"updatePayerName",
+orderId:orderId,
+upiPayerName:payerName
+})
+});
+
+const responseText =
+await response.text();
+
+let result;
+
+try{
+result = JSON.parse(responseText);
+}
+catch(error){
+throw new Error("Invalid response from Google Apps Script.");
+}
+
+if(!result || result.success !== true){
+throw new Error(
+result && result.error
+? result.error
+: "Payer name could not be saved."
+);
+}
+
+/* Save locally as well for this order session */
+try{
+const savedDetails =
+sessionStorage.getItem(checkoutStorageKey);
+
+if(savedDetails){
+const checkoutData = JSON.parse(savedDetails);
+checkoutData.upiPayerName = payerName;
+sessionStorage.setItem(
+checkoutStorageKey,
+JSON.stringify(checkoutData)
+);
+}
+}
+catch(storageError){
+console.error("PAYER NAME LOCAL SAVE ERROR:",storageError);
+}
+
+goingToThankYou = true;
+
+window.location.replace(
+getThankYouURL() +
+"&upiPayerName=" +
+encodeURIComponent(payerName)
+);
+
+}
+catch(error){
+
+console.error("UPI PAYER NAME SAVE ERROR:",error);
+
+message.innerText =
+"Could not save the payer name. Please try again.";
+
+message.style.display =
+"block";
+
+doneBtn.disabled = false;
+doneBtn.innerText = "Done";
+
+}
+
+}
+
+
+/* ==========================================================
+   INITIAL PAYMENT UI SAFETY
+========================================================== */
+
+(function(){
+
+try{
+
+sessionStorage.removeItem(
+"MANYZAPaymentStarted"
+);
+
+sessionStorage.removeItem(
+"MANYZAPaymentReturned"
+);
+
+}
+catch(error){
+
+console.error(
+"OLD PAYMENT STATE CLEANUP ERROR:",
+error
+);
+
+}
+
+const state =
+getPaymentState();
+
+if(state.returnedFromUPI === true){
+
+restorePaymentState();
+
+}
+else{
+
+paymentStarted =
+false;
+
+returnedFromUPI =
+false;
+
+document.getElementById("payBtn")
+.style.display =
+"block";
+
+document.getElementById("payBtn")
+.disabled =
+false;
+
+document.getElementById("payBtn")
+.innerText =
+"Pay Now";
+
+document.getElementById("paid")
+.style.display =
+"none";
+
+document
+.querySelectorAll(".upi-option")
+.forEach(function(option){
+
+option.classList.remove("disabled");
+
+});
+
+}
+
+})();
+
+</script>
+
+</body>
+
+</html>
