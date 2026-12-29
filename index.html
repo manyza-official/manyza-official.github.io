@@ -172,6 +172,17 @@ async function initStore() {
             if (el.type === "box") {
                 return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px;"></div>';
             }
+                     if (el.type === "catalogs") {
+                return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Shop by Category') + '</h3><div class="cat-grid" style="margin:0;">' +
+                    cats.map(function(c) { return '<a href="catalog.html?category=' + encodeURIComponent(c.name) + '" class="cat-card"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><h4>' + c.name + '</h4></a>'; }).join("") +
+                '</div></div>';
+            }
+            if (el.type === "products") {
+                return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Featured Products') + '</h3><div class="prod-grid" style="margin:0;">' +
+                    prods.map(function(p) { return '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="prod-card"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div style="padding:12px;"><b>' + p.name + '</b><div style="color:var(--accent);font-weight:800;margin-top:4px;">₹' + p.price + '</div></div></a>'; }).join("") +
+                '</div></div>';
+            }
+
             return "";
         }).join("");
 
