@@ -390,6 +390,10 @@ label{
         <button class="tab-btn" onclick="switchTab('ordersTab', this)">
             <i class="fa-solid fa-receipt"></i> Orders History
         </button>
+                <button class="tab-btn" onclick="switchTab('designTab', this)">
+            <i class="fa-solid fa-paintbrush"></i> Site Design
+        </button>
+
     </nav>
 
     <div class="container">
@@ -504,8 +508,82 @@ label{
                 <div id="adminOrdersList">Loading orders...</div>
             </div>
         </div>
+                <!-- ==================================================
+             TAB 4: SITE DESIGN (WIX-STYLE VISUAL EDITOR)
+        =================================================== -->
+        <div id="designTab" class="tab-panel">
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-palette"></i> Site Theme &amp; Colors</span>
+                </div>
+                <label>Primary Accent Color (Buttons &amp; Highlights)</label>
+                <input type="color" id="dAccentColor" value="#2563eb" style="width:80px;height:42px;border:none;cursor:pointer;margin-bottom:14px;">
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-image"></i> Hero Banner (Top Section)</span>
+                </div>
+                <label>Main Heading Line 1</label>
+                <input type="text" id="dHeroTitle1" class="input-field" placeholder="Live Premium.">
+                <label>Main Heading Line 2 (Highlighted)</label>
+                <input type="text" id="dHeroTitle2" class="input-field" placeholder="Less Pay.">
+                <label>Subtitle Description</label>
+                <textarea id="dHeroSub" class="textarea-field" placeholder="Discover stylish gadgets and accessories..."></textarea>
+                <label>Hero Banner Image (Upload New)</label>
+                <input type="file" id="dHeroImgFile" class="input-field" accept="image/*" onchange="handleDesignImg(event, 'heroImage', 'prevHeroImg')">
+                <div class="gallery-preview" id="prevHeroImg"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-bolt"></i> Second Promo Banner (Middle Section)</span>
+                </div>
+                <label>Promo Title Line 1</label>
+                <input type="text" id="dPromoTitle1" class="input-field" placeholder="Upgrade">
+                <label>Promo Title Line 2 (Highlighted)</label>
+                <input type="text" id="dPromoTitle2" class="input-field" placeholder="Your Everyday.">
+                <label>Promo Subtitle</label>
+                <input type="text" id="dPromoSub" class="input-field" placeholder="Premium gadgets. Better prices.">
+                <label>Second Banner Image (Upload New)</label>
+                <input type="file" id="dPromoImgFile" class="input-field" accept="image/*" onchange="handleDesignImg(event, 'promoImage', 'prevPromoImg')">
+                <div class="gallery-preview" id="prevPromoImg"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-star"></i> Why Choose MANYZA &amp; Showcase</span>
+                </div>
+                <label>Brand Story / Description</label>
+                <textarea id="dWhyDesc" class="textarea-field" placeholder="At MANYZA, we believe shopping should be simple..."></textarea>
+                <label>Brand Showcase Banner Image (Upload New)</label>
+                <input type="file" id="dWhyImgFile" class="input-field" accept="image/*" onchange="handleDesignImg(event, 'whyImage', 'prevWhyImg')">
+                <div class="gallery-preview" id="prevWhyImg"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-file-shield"></i> Store Policies Editor</span>
+                </div>
+                <label>Return &amp; Refund Policy</label>
+                <textarea id="dPolicyReturn" class="textarea-field" placeholder="Enter your Return & Refund Policy..."></textarea>
+                <label>Shipping Policy</label>
+                <textarea id="dPolicyShipping" class="textarea-field" placeholder="Enter your Shipping Policy..."></textarea>
+                <label>Privacy Policy</label>
+                <textarea id="dPolicyPrivacy" class="textarea-field" placeholder="Enter your Privacy Policy..."></textarea>
+                <label>Terms &amp; Conditions</label>
+                <textarea id="dPolicyTerms" class="textarea-field" placeholder="Enter your Terms & Conditions..."></textarea>
+            </div>
+
+            <button type="button" class="primary-btn" id="saveDesignBtn" onclick="saveSiteDesign()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Publish Site Design Changes
+            </button>
+        </div>
+
 
     </div>
+
+    
 </div>
 
 <script>
@@ -547,6 +625,7 @@ function showDashboard() {
     document.getElementById("logoutBtn").style.display = "inline-block";
     loadCatalogs();
     loadProducts();
+    loadSiteDesign();
 }
 
 (function() {
@@ -1055,6 +1134,95 @@ async function updateOrderRow(orderId, btn) {
         btn.disabled = false;
     }
 }
+    /* ==========================================================
+   SITE DESIGN VISUAL EDITOR LOGIC
+========================================================== */
+let designImagesBase64 = {};
+let currentSiteSettings = {};
+
+async function loadSiteDesign() {
+    try {
+        const res = await fetch(scriptURL + "?action=getSiteSettings");
+        const data = await res.json();
+        if (data && data.success && data.settings) {
+            const s = data.settings;
+            currentSiteSettings = s;
+            if (s.accentColor) document.getElementById("dAccentColor").value = s.accentColor;
+            if (s.heroTitle1) document.getElementById("dHeroTitle1").value = s.heroTitle1;
+            if (s.heroTitle2) document.getElementById("dHeroTitle2").value = s.heroTitle2;
+            if (s.heroSub) document.getElementById("dHeroSub").value = s.heroSub;
+            if (s.promoTitle1) document.getElementById("dPromoTitle1").value = s.promoTitle1;
+            if (s.promoTitle2) document.getElementById("dPromoTitle2").value = s.promoTitle2;
+            if (s.promoSub) document.getElementById("dPromoSub").value = s.promoSub;
+            if (s.whyDesc) document.getElementById("dWhyDesc").value = s.whyDesc;
+            if (s.policyReturn) document.getElementById("dPolicyReturn").value = s.policyReturn;
+            if (s.policyShipping) document.getElementById("dPolicyShipping").value = s.policyShipping;
+            if (s.policyPrivacy) document.getElementById("dPolicyPrivacy").value = s.policyPrivacy;
+            if (s.policyTerms) document.getElementById("dPolicyTerms").value = s.policyTerms;
+
+            if (s.heroImage) document.getElementById("prevHeroImg").innerHTML = `<div class="thumb-box"><img src="${s.heroImage}"></div>`;
+            if (s.promoImage) document.getElementById("prevPromoImg").innerHTML = `<div class="thumb-box"><img src="${s.promoImage}"></div>`;
+            if (s.whyImage) document.getElementById("prevWhyImg").innerHTML = `<div class="thumb-box"><img src="${s.whyImage}"></div>`;
+        }
+    } catch (err) {
+        console.log("Design load error:", err);
+    }
+}
+
+async function handleDesignImg(event, key, previewId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const b64 = await compressImageFile(file);
+    designImagesBase64[key] = b64;
+    document.getElementById(previewId).innerHTML = `<div class="thumb-box"><img src="${b64}"></div>`;
+}
+
+async function saveSiteDesign() {
+    const btn = document.getElementById("saveDesignBtn");
+    btn.disabled = true;
+    btn.innerText = "Publishing Design...";
+
+    const settingsPayload = {
+        accentColor: document.getElementById("dAccentColor").value,
+        heroTitle1: document.getElementById("dHeroTitle1").value.trim(),
+        heroTitle2: document.getElementById("dHeroTitle2").value.trim(),
+        heroSub: document.getElementById("dHeroSub").value.trim(),
+        promoTitle1: document.getElementById("dPromoTitle1").value.trim(),
+        promoTitle2: document.getElementById("dPromoTitle2").value.trim(),
+        promoSub: document.getElementById("dPromoSub").value.trim(),
+        whyDesc: document.getElementById("dWhyDesc").value.trim(),
+        policyReturn: document.getElementById("dPolicyReturn").value.trim(),
+        policyShipping: document.getElementById("dPolicyShipping").value.trim(),
+        policyPrivacy: document.getElementById("dPolicyPrivacy").value.trim(),
+        policyTerms: document.getElementById("dPolicyTerms").value.trim()
+    };
+
+    try {
+        const res = await fetch(scriptURL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                action: "saveSiteSettings",
+                pin: adminPin,
+                settings: settingsPayload,
+                imagesBase64: designImagesBase64
+            })
+        });
+        const result = await res.json();
+        if (result.success) {
+            alert("Site Design Published Live! Refresh your store to see changes.");
+            designImagesBase64 = {};
+        } else {
+            alert("Error: " + (result.error || "Could not save design"));
+        }
+    } catch (err) {
+        alert("Network error: " + err.message);
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Publish Site Design Changes';
+}
+
 </script>
 </body>
 </html>
