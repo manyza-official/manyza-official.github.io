@@ -515,51 +515,52 @@ const scriptURL =
 /* ==========================================================
    1. നിങ്ങളുടെ പ്രൊഡക്റ്റുകൾ ഇവിടെ എഡിറ്റ് ചെയ്യാം / പുതുതായി ചേർക്കാം
 ========================================================== */
-const PRODUCTS = [
-    {
-        id: "P1",
-        name: "MANYZA Classic Chrono Watch",
-        category: "Watches",
-        price: 499,
-        originalPrice: 1299,
-        image: "https://unsplash.com",
-        colors: ["Jet Black", "Silver Steel", "Royal Blue"],
-        cod: true
-    },
-    {
-        id: "P2",
-        name: "MANYZA Pro Wireless Earbuds",
-        category: "Gadgets",
-        price: 699,
-        originalPrice: 1999,
-        image: "https://unsplash.com",
-        colors: ["Matte Black", "Pure White"],
-        cod: true
-    },
-    {
-        id: "P3",
-        name: "MANYZA Urban Sneakers",
-        category: "Fashion",
-        price: 899,
-        originalPrice: 2199,
-        image: "https://unsplash.com",
-        colors: ["Red & Black", "All White"],
-        cod: false
-    },
-    {
-        id: "P4",
-        name: "MANYZA Polarized Aviator Sunglasses",
-        category: "Accessories",
-        price: 349,
-        originalPrice: 999,
-        image: "https://unsplash.com",
-        colors: ["Black Gold", "Dark Smoke"],
-        cod: true
-    }
-];
+let PRODUCTS = [];
 
 /* ==========================================================
-   2. MEMBER ID GENERATOR
+   1. GOOGLE SHEET-ൽ നിന്ന് പ്രൊഡക്റ്റുകൾ ഓട്ടോമാറ്റിക് ആയി എടുക്കുന്നു
+========================================================== */
+async function loadStoreProducts() {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#666;'>Loading MANYZA products...</p>";
+
+    try {
+        const res = await fetch(scriptURL + "?action=getProducts");
+        const data = await res.json();
+
+        if (data && data.success && Array.isArray(data.products)) {
+            PRODUCTS = data.products.filter(p => String(p.status).toLowerCase() === "active");
+            buildCategoryTabs(PRODUCTS);
+            renderProducts(PRODUCTS);
+        } else {
+            grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#666;'>No products available right now.</p>";
+        }
+    } catch (err) {
+        console.error("STORE LOAD ERROR:", err);
+        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#b91c1c;'>Unable to load products. Please refresh the page.</p>";
+    }
+}
+
+/* ==========================================================
+   2. കാറ്റഗറി ബട്ടണുകൾ ഓട്ടോമാറ്റിക് ആയി ഉണ്ടാക്കുന്നു
+========================================================== */
+function buildCategoryTabs(list) {
+    const tabsEl = document.getElementById("categoryTabs");
+    const uniqueCats = ["All"];
+    list.forEach(function(p) {
+        if (p.category && uniqueCats.indexOf(p.category) === -1) {
+            uniqueCats.push(p.category);
+        }
+    });
+
+    tabsEl.innerHTML = uniqueCats.map(function(cat) {
+        const isActive = cat === activeCategory ? "active" : "";
+        return `<button class="cat-btn ${isActive}" onclick="selectCategory('${cat}', this)">${cat}</button>`;
+    }).join("");
+}
+
+/* ==========================================================
+   3. MEMBER ID GENERATOR
 ========================================================== */
 function getOrCreateMemberId() {
     let mId = localStorage.getItem("MANYZA_MEMBER_ID");
@@ -574,7 +575,7 @@ const currentMemberId = getOrCreateMemberId();
 let activeCategory = "All";
 
 /* ==========================================================
-   3. RENDER PRODUCTS
+   4. RENDER PRODUCTS
 ========================================================== */
 function renderProducts(list) {
     const grid = document.getElementById("productGrid");
@@ -599,7 +600,7 @@ function renderProducts(list) {
             <div class="product-img-wrap">
                 ${discount > 0 ? `<span class="discount-tag">${discount}% OFF</span>` : ""}
                 ${item.cod ? `<span class="cod-tag">COD Available</span>` : ""}
-                <img src="${item.image}" alt="${item.name}" loading="lazy">
+                <img src="${item.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${item.name}" loading="lazy">
             </div>
             <div class="product-info">
                 <div class="product-cat">${item.category}</div>
@@ -634,6 +635,80 @@ function filterProducts() {
     });
     renderProducts(filtered);
 }
+
+/* ==========================================================
+   5. BUY NOW -> DIRECTLY OPENS checkout.html
+========================================================== */
+function buyProduct(productId) {
+    const item = PRODUCTS.find(p => p.id === productId);
+    if (!item) return;
+
+    const colorEl = document.getElementById("color_" + item.id);
+    const selectedColor = colorEl ? colorEl.value : "";
+    const sessionId = "S" + Date.now();
+
+    let checkoutURL =
+        "checkout.html" +
+        "?product=" + encodeURIComponent(item.name) +
+        "&price=" + encodeURIComponent(item.price) +
+        "&originalPrice=" + encodeURIComponent(item.originalPrice) +
+        "&quantity=1" +
+        "&session=" + encodeURIComponent(sessionId) +
+        "&memberId=" + encodeURIComponent(currentMemberId) +
+        "&cod=" + (item.cod ? "1" : "0");
+
+    if (selectedColor) {
+        checkoutURL += "&color=" + encodeURIComponent(selectedColor);
+    }
+
+    window.location.href = checkoutURL;
+}
+
+/* ==========================================================
+   6. MY ORDERS
+========================================================== */
+async function openMyOrders() {
+    const modal = document.getElementById("ordersModal");
+    const listEl = document.getElementById("ordersList");
+    modal.classList.add("show");
+    listEl.innerHTML = "<p style='text-align:center;padding:20px;color:#666;'>Loading orders...</p>";
+
+    try {
+        const res = await fetch(scriptURL + "?memberId=" + encodeURIComponent(currentMemberId));
+        const data = await res.json();
+
+        if (!data.success || !data.orders || !data.orders.length) {
+            listEl.innerHTML = "<p style='text-align:center;padding:25px;color:#666;'>No orders found on this device yet.</p>";
+            return;
+        }
+
+        listEl.innerHTML = data.orders.slice().reverse().map(function(ord) {
+            const isPaid = String(ord.status).toLowerCase() === "paid";
+            return `
+            <div class="order-item">
+                <div class="order-item-top">
+                    <span>Order #${ord.orderId}</span>
+                    <span class="status-badge ${isPaid ? "" : "pending"}">${ord.status}</span>
+                </div>
+                <div class="order-item-name">${ord.product} (x${ord.quantity})</div>
+                <div class="order-item-meta">
+                    Total: <strong>₹${ord.totalPrice}</strong> | Method: ${ord.paymentMethod}<br>
+                    ${ord.trackingId ? `Tracking ID: <strong>${ord.trackingId}</strong>` : "Tracking ID will be updated once shipped."}
+                </div>
+            </div>
+            `;
+        }).join("");
+    } catch (err) {
+        listEl.innerHTML = "<p style='text-align:center;padding:20px;color:#b91c1c;'>Unable to load orders right now.</p>";
+    }
+}
+
+function closeMyOrders() {
+    document.getElementById("ordersModal").classList.remove("show");
+}
+
+// സൈറ്റ് തുറക്കുമ്പോൾ പ്രൊഡക്റ്റുകൾ ലോഡ് ചെയ്യുന്നു
+loadStoreProducts();
 
 /* ==========================================================
    4. BUY NOW -> DIRECTLY OPENS checkout.html
