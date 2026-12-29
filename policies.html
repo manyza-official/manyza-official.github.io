@@ -77,6 +77,17 @@ function showPolicy(type) {
     document.getElementById("policyTitle").innerText = POLICIES[key].title;
     document.getElementById("policyBody").innerText = POLICIES[key].content;
 }
+    const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
+fetch(scriptURL + "?action=getSiteSettings").then(r => r.json()).then(d => {
+    if (d && d.success && d.settings) {
+        if (d.settings.policyReturn) POLICIES.return.content = d.settings.policyReturn;
+        if (d.settings.policyShipping) POLICIES.shipping.content = d.settings.policyShipping;
+        if (d.settings.policyPrivacy) POLICIES.privacy.content = d.settings.policyPrivacy;
+        if (d.settings.policyTerms) POLICIES.terms.content = d.settings.policyTerms;
+        showPolicy(new URLSearchParams(window.location.search).get("type") || "return");
+    }
+});
+
 
 const params = new URLSearchParams(window.location.search);
 showPolicy(params.get("type") || "return");
