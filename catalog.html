@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog | MANYZA Official Store</title>
+<link rel="stylesheet" href="https://cloudflare.com">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:Arial,Helvetica,sans-serif; }
+body{ background:#f3f4f6; color:#111827; min-height:100vh; display:flex; flex-direction:column; }
+
+.header{ background:#000; color:#fff; position:sticky; top:0; z-index:1000; }
+.header-inner{ max-width:1200px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; }
+.logo{ width:150px; height:55px; object-fit:contain; }
+.nav-links{ display:flex; gap:15px; align-items:center; }
+.nav-links a{ color:#fff; text-decoration:none; font-size:13px; font-weight:bold; }
+
+.container{ max-width:1200px; width:100%; margin:20px auto 50px; padding:0 16px; flex:1; }
+.top-bar{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.top-bar h1{ font-size:22px; }
+.filter-controls{ display:flex; gap:10px; flex-wrap:wrap; }
+.filter-controls input, .filter-controls select{ padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; background:#fff; outline:none; }
+
+.cat-pills{ display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; margin-bottom:10px; scrollbar-width:none; }
+.cat-pill{ padding:8px 16px; border:1px solid #d1d5db; background:#fff; border-radius:20px; font-size:13px; font-weight:bold; cursor:pointer; white-space:nowrap; }
+.cat-pill.active{ background:#2563EB; color:#fff; border-color:#2563EB; }
+
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+.card{ background:#fff; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit; box-shadow:0 2px 8px rgba(0,0,0,.04); transition:.2s; }
+.card:hover{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,.1); }
+.img-box{ width:100%; height:220px; background:#f9fafb; position:relative; }
+.img-box img{ width:100%; height:100%; object-fit:cover; }
+.badge{ position:absolute; top:8px; left:8px; background:#0a8f3d; color:#fff; font-size:11px; font-weight:bold; padding:3px 7px; border-radius:4px; }
+.info{ padding:14px; flex:1; display:flex; flex-direction:column; }
+.cat-label{ font-size:11px; color:#6b7280; text-transform:uppercase; margin-bottom:4px; }
+.title{ font-size:15px; font-weight:bold; margin-bottom:8px; line-height:1.4; }
+.price-row{ display:flex; align-items:baseline; gap:8px; margin-top:auto; }
+.price{ font-size:18px; font-weight:bold; color:#0a8f3d; }
+.mrp{ font-size:13px; color:#9ca3af; text-decoration:line-through; }
+
+.footer{ background:#000; color:#9ca3af; text-align:center; padding:22px 16px; font-size:12px; line-height:1.7; }
+.footer a{ color:#d1d5db; text-decoration:none; margin:0 6px; }
+
+@media(max-width:480px){
+    .grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
+    .img-box{ height:165px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="index.html"><img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA" class="logo"></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="catalog.html" style="color:#60a5fa;">Catalog</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="top-bar">
+        <h1 id="pageHeading">All Collections</h1>
+        <div class="filter-controls">
+            <input type="text" id="searchBox" placeholder="Search in catalog..." oninput="applyFilters()">
+            <select id="sortBox" onchange="applyFilters()">
+                <option value="default">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="cat-pills" id="catPills"></div>
+    <div class="grid" id="catalogGrid">
+        <p style="grid-column:1/-1;text-align:center;padding:50px;color:#666;">Loading catalog...</p>
+    </div>
+</main>
+
+<footer class="footer">
+    <div>
+        <a href="policies.html?type=return">Return Policy</a> |
+        <a href="policies.html?type=shipping">Shipping Policy</a> |
+        <a href="policies.html?type=privacy">Privacy Policy</a> |
+        <a href="policies.html?type=terms">Terms &amp; Conditions</a>
+    </div>
+    <div style="margin-top:8px;">© 2026 MANYZA Official Store. All rights reserved.</div>
+</footer>
+
+<script>
+const scriptURL = "https://google.com";
+const params = new URLSearchParams(window.location.search);
+let selectedCat = (params.get("category") || "All").trim();
+let allProducts = [];
+
+async function initCatalog() {
+    try {
+        const res = await fetch(scriptURL + "?action=getProducts");
+        const data = await res.json();
+        allProducts = (data.products || []).filter(p => String(p.status).toLowerCase() === "active");
+
+        const cats = ["All"];
+        allProducts.forEach(p => {
+            if (p.category && !cats.includes(p.category)) cats.push(p.category);
+        });
+
+        document.getElementById("catPills").innerHTML = cats.map(c => `
+            <button class="cat-pill ${c.toLowerCase() === selectedCat.toLowerCase() ? 'active' : ''}" onclick="chooseCat('${c}', this)">${c}</button>
+        `).join("");
+
+        applyFilters();
+    } catch (err) {
+        document.getElementById("catalogGrid").innerHTML = "<p style='grid-column:1/-1;text-align:center;color:#b91c1c;'>Error loading products.</p>";
+    }
+}
+
+function chooseCat(cat, btn) {
+    selectedCat = cat;
+    document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    applyFilters();
+}
+
+function applyFilters() {
+    const q = document.getElementById("searchBox").value.toLowerCase().trim();
+    const sort = document.getElementById("sortBox").value;
+
+    document.getElementById("pageHeading").innerText = selectedCat === "All" ? "All Collections" : selectedCat;
+
+    let list = allProducts.filter(p => {
+        const matchCat = selectedCat === "All" || p.category.toLowerCase() === selectedCat.toLowerCase();
+        const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+    });
+
+    if (sort === "low") list.sort((a, b) => a.price - b.price);
+    if (sort === "high") list.sort((a, b) => b.price - a.price);
+
+    const grid = document.getElementById("catalogGrid");
+    if (!list.length) {
+        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#666;'>No products found in this catalog.</p>";
+        return;
+    }
+
+    grid.innerHTML = list.map(p => {
+        const off = p.originalPrice > p.price ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+        return `
+        <a href="product.html?id=${encodeURIComponent(p.id)}" class="card">
+            <div class="img-box">
+                ${off > 0 ? `<span class="badge">${off}% OFF</span>` : ""}
+                <img src="${p.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${p.name}" loading="lazy">
+            </div>
+            <div class="info">
+                <div class="cat-label">${p.category}</div>
+                <div class="title">${p.name}</div>
+                <div class="price-row">
+                    <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
+                    ${p.originalPrice > p.price ? `<span class="mrp">₹${p.originalPrice.toLocaleString("en-IN")}</span>` : ""}
+                </div>
+            </div>
+        </a>`;
+    }).join("");
+}
+
+initCatalog();
+</script>
+</body>
+</html>
