@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MANYZA Admin Dashboard</title>
+<title>MANYZA Studio | Admin Dashboard</title>
 <link rel="stylesheet" href="https://cloudflare.com">
 <style>
 *{
@@ -13,10 +13,14 @@
     font-family:Arial,Helvetica,sans-serif;
 }
 body{
-    background:#f3f4f6;
-    color:#111;
+    background:#f0f2f5;
+    color:#111827;
     min-height:100vh;
 }
+
+/* ==========================================================
+   TOP HEADER
+========================================================== */
 .header{
     background:#000;
     color:#fff;
@@ -24,10 +28,20 @@ body{
     display:flex;
     align-items:center;
     justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 .header h1{
     font-size:18px;
     letter-spacing:1px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.header-right{
+    display:flex;
+    gap:10px;
 }
 .view-store-btn{
     background:#2563EB;
@@ -38,42 +52,145 @@ body{
     font-size:13px;
     font-weight:bold;
 }
-.container{
-    max-width:900px;
-    margin:20px auto;
-    padding:0 15px 50px;
+.logout-btn{
+    background:#1f2937;
+    color:#d1d5db;
+    border:1px solid #374151;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:13px;
+    cursor:pointer;
 }
 
-/* LOGIN BOX */
+/* ==========================================================
+   LOGIN BOX
+========================================================== */
 .login-card{
     max-width:380px;
-    margin:60px auto;
+    margin:70px auto;
     background:#fff;
-    padding:28px;
+    padding:30px;
     border-radius:12px;
-    box-shadow:0 6px 20px rgba(0,0,0,.08);
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
     text-align:center;
 }
 .login-card h2{
     margin-bottom:8px;
-    font-size:20px;
+    font-size:21px;
 }
 .login-card p{
     color:#6b7280;
     font-size:13px;
-    margin-bottom:18px;
+    margin-bottom:20px;
 }
-.input-field{
+
+/* ==========================================================
+   WIX-STYLE NAVIGATION TABS
+========================================================== */
+.nav-tabs{
+    background:#fff;
+    border-bottom:1px solid #e5e7eb;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:10px 15px;
+    overflow-x:auto;
+}
+.tab-btn{
+    padding:10px 18px;
+    border:none;
+    background:transparent;
+    color:#4b5563;
+    font-size:14px;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    white-space:nowrap;
+    transition:.2s;
+}
+.tab-btn:hover{
+    background:#f3f4f6;
+}
+.tab-btn.active{
+    background:#eff6ff;
+    color:#2563EB;
+}
+
+/* ==========================================================
+   LAYOUT & CARDS
+========================================================== */
+.container{
+    max-width:960px;
+    margin:22px auto;
+    padding:0 15px 60px;
+}
+.tab-panel{
+    display:none;
+}
+.tab-panel.active{
+    display:block;
+}
+.card{
+    background:#fff;
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+    margin-bottom:22px;
+    border:1px solid #e5e7eb;
+}
+.card-title{
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:16px;
+    padding-bottom:12px;
+    border-bottom:1px solid #e5e7eb;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    color:#374151;
+    margin-bottom:6px;
+}
+.input-field, .textarea-field, .select-field{
     width:100%;
-    padding:12px;
+    padding:11px 12px;
     border:1px solid #d1d5db;
     border-radius:8px;
-    font-size:15px;
+    font-size:14px;
     margin-bottom:14px;
     outline:none;
+    background:#fff;
 }
-.input-field:focus{
+.textarea-field{
+    min-height:95px;
+    resize:vertical;
+}
+.input-field:focus, .textarea-field:focus, .select-field:focus{
     border-color:#2563EB;
+}
+.checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:6px 0 16px;
+    font-size:14px;
+    font-weight:bold;
+}
+.checkbox-row input{
+    width:18px;
+    height:18px;
 }
 .primary-btn{
     width:100%;
@@ -85,6 +202,7 @@ body{
     font-size:15px;
     font-weight:bold;
     cursor:pointer;
+    transition:.2s;
 }
 .primary-btn:hover{
     background:#1d4ed8;
@@ -94,213 +212,318 @@ body{
     cursor:not-allowed;
 }
 
-/* DASHBOARD */
-.card{
-    background:#fff;
-    border-radius:10px;
-    padding:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,.06);
-    margin-bottom:22px;
-}
-.card-title{
-    font-size:17px;
-    font-weight:bold;
-    margin-bottom:16px;
-    padding-bottom:10px;
-    border-bottom:1px solid #e5e7eb;
+/* ==========================================================
+   MULTI-IMAGE GALLERY PREVIEW (UP TO 10 PHOTOS)
+========================================================== */
+.gallery-preview{
     display:flex;
-    justify-content:space-between;
-    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
 }
-.form-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
+.thumb-box{
+    position:relative;
+    width:82px;
+    height:82px;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid #d1d5db;
+    background:#f9fafb;
 }
-label{
-    display:block;
+.thumb-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.remove-img-btn{
+    position:absolute;
+    top:3px;
+    right:3px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:rgba(220,38,38,.9);
+    color:#fff;
+    border:none;
     font-size:12px;
     font-weight:bold;
-    color:#374151;
-    margin-bottom:5px;
-}
-.checkbox-row{
+    cursor:pointer;
     display:flex;
     align-items:center;
-    gap:8px;
-    margin:8px 0 16px;
-    font-size:14px;
-    font-weight:bold;
-}
-.checkbox-row input{
-    width:18px;
-    height:18px;
-}
-.img-preview{
-    width:100px;
-    height:100px;
-    object-fit:cover;
-    border-radius:8px;
-    border:1px solid #ddd;
-    display:none;
-    margin-bottom:12px;
+    justify-content:center;
 }
 
-/* PRODUCT LIST */
-.prod-item{
+/* ==========================================================
+   LIST ITEMS (PRODUCTS / CATALOGS / ORDERS)
+========================================================== */
+.list-item{
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:12px;
-    padding:12px;
+    padding:14px;
     border:1px solid #e5e7eb;
-    border-radius:8px;
+    border-radius:10px;
     margin-bottom:10px;
     background:#f9fafb;
 }
-.prod-left{
+.item-left{
     display:flex;
     align-items:center;
     gap:12px;
 }
-.prod-left img{
-    width:60px;
-    height:60px;
+.item-left img{
+    width:64px;
+    height:64px;
     object-fit:cover;
-    border-radius:6px;
-    background:#eee;
+    border-radius:8px;
+    background:#e5e7eb;
+    flex-shrink:0;
 }
-.prod-name{
+.item-title{
     font-weight:bold;
     font-size:15px;
+    color:#111827;
 }
-.prod-meta{
+.item-meta{
     font-size:12px;
     color:#6b7280;
-    margin-top:3px;
+    margin-top:4px;
+    line-height:1.4;
 }
 .action-btns{
     display:flex;
     gap:6px;
+    flex-shrink:0;
 }
-.edit-btn, .del-btn{
-    padding:7px 11px;
+.edit-btn, .del-btn, .save-sm-btn{
+    padding:7px 12px;
     border:none;
     border-radius:6px;
     font-size:12px;
     font-weight:bold;
     cursor:pointer;
 }
-.edit-btn{
-    background:#e0e7ff;
-    color:#1d4ed8;
+.edit-btn{ background:#e0e7ff; color:#1d4ed8; }
+.del-btn{ background:#fee2e2; color:#b91c1c; }
+.save-sm-btn{ background:#0a8f3d; color:#fff; }
+
+/* ORDERS CARD */
+.order-card{
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:12px;
+    background:#fff;
 }
-.del-btn{
-    background:#fee2e2;
-    color:#b91c1c;
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #f3f4f6;
+    padding-bottom:8px;
+    margin-bottom:10px;
 }
+.order-id-badge{
+    font-weight:bold;
+    color:#2563EB;
+    font-size:14px;
+}
+.order-date{
+    font-size:11px;
+    color:#6b7280;
+}
+.order-body{
+    font-size:13px;
+    line-height:1.6;
+    color:#374151;
+}
+.order-controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+    padding-top:10px;
+    border-top:1px solid #f3f4f6;
+}
+.order-controls select, .order-controls input{
+    padding:7px 10px;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    font-size:13px;
+}
+
 @media(max-width:600px){
-    .form-grid{
-        grid-template-columns:1fr;
-        gap:0;
-    }
-    .prod-item{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-    .action-btns{
-        width:100%;
-        justify-content:flex-end;
-    }
+    .form-grid{ grid-template-columns:1fr; gap:0; }
+    .list-item{ flex-direction:column; align-items:flex-start; }
+    .action-btns{ width:100%; justify-content:flex-end; }
 }
 </style>
 </head>
 <body>
 
 <header class="header">
-    <h1><i class="fa-solid fa-sliders"></i> MANYZA ADMIN</h1>
-    <a href="index.html" target="_blank" class="view-store-btn">View Store <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <h1><i class="fa-solid fa-layer-group"></i> MANYZA STUDIO</h1>
+    <div class="header-right">
+        <a href="index.html" target="_blank" class="view-store-btn">View Store</a>
+        <button type="button" id="logoutBtn" class="logout-btn" style="display:none;" onclick="logoutAdmin()">Logout</button>
+    </div>
 </header>
 
 <!-- PIN LOGIN -->
 <div class="login-card" id="loginSection">
-    <h2>Admin Login</h2>
-    <p>Enter your 4-digit Admin PIN to manage products</p>
+    <h2>MANYZA Admin Login</h2>
+    <p>Enter your Admin PIN to manage Products, Catalogs &amp; Orders</p>
     <input type="password" id="pinInput" class="input-field" placeholder="Enter Admin PIN" maxlength="10">
-    <button class="primary-btn" onclick="unlockDashboard()">Unlock Dashboard</button>
+    <button class="primary-btn" onclick="unlockDashboard()">Open Dashboard</button>
 </div>
 
-<!-- DASHBOARD -->
-<div class="container" id="dashboardSection" style="display:none;">
-
-    <!-- ADD / EDIT PRODUCT FORM -->
-    <div class="card">
-        <div class="card-title">
-            <span id="formTitle"><i class="fa-solid fa-plus-circle"></i> Add New Product</span>
-            <button type="button" id="cancelEditBtn" style="display:none;background:none;border:none;color:#b91c1c;font-weight:bold;cursor:pointer;" onclick="resetForm()">Cancel Edit</button>
-        </div>
-
-        <input type="hidden" id="editProductId">
-
-        <div class="form-grid">
-            <div>
-                <label>Product Name *</label>
-                <input type="text" id="pName" class="input-field" placeholder="e.g. MANYZA Chrono Watch">
-            </div>
-            <div>
-                <label>Category *</label>
-                <input type="text" id="pCategory" class="input-field" placeholder="e.g. Watches, Fashion, Gadgets">
-            </div>
-            <div>
-                <label>Offer Selling Price (₹) *</label>
-                <input type="number" id="pPrice" class="input-field" placeholder="e.g. 499">
-            </div>
-            <div>
-                <label>Original MRP Price (₹)</label>
-                <input type="number" id="pOriginalPrice" class="input-field" placeholder="e.g. 1299">
-            </div>
-        </div>
-
-        <label>Colors (Optional - comma separated)</label>
-        <input type="text" id="pColors" class="input-field" placeholder="e.g. Black, Silver, Royal Blue">
-
-        <label>Upload Product Photo (From Phone/PC)</label>
-        <input type="file" id="pImageFile" class="input-field" accept="image/*" onchange="previewImage(event)">
-        <img id="imgPreview" class="img-preview">
-
-        <label>OR Paste Image URL (Optional)</label>
-        <input type="text" id="pImageUrl" class="input-field" placeholder="https://...">
-
-        <div class="checkbox-row">
-            <input type="checkbox" id="pCod" checked>
-            <label for="pCod" style="margin:0;font-size:14px;">Cash on Delivery (COD) Available</label>
-        </div>
-
-        <button type="button" class="primary-btn" id="saveProdBtn" onclick="saveProduct()">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Product
+<!-- MAIN DASHBOARD -->
+<div id="dashboardWrapper" style="display:none;">
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('productsTab', this)">
+            <i class="fa-solid fa-box-open"></i> Products
         </button>
-    </div>
+        <button class="tab-btn" onclick="switchTab('catalogsTab', this)">
+            <i class="fa-solid fa-folder-tree"></i> Catalogs
+        </button>
+        <button class="tab-btn" onclick="switchTab('ordersTab', this)">
+            <i class="fa-solid fa-receipt"></i> Orders History
+        </button>
+    </nav>
 
-    <!-- EXISTING PRODUCTS LIST -->
-    <div class="card">
-        <div class="card-title">
-            <span><i class="fa-solid fa-boxes-stacked"></i> Live Store Products</span>
-            <button type="button" onclick="loadAdminProducts()" style="background:none;border:none;color:#2563EB;font-weight:bold;cursor:pointer;">
-                <i class="fa-solid fa-rotate"></i> Refresh
-            </button>
+    <div class="container">
+
+        <!-- ==================================================
+             TAB 1: PRODUCTS (UP TO 10 PHOTOS + DESCRIPTION)
+        =================================================== -->
+        <div id="productsTab" class="tab-panel active">
+            <div class="card">
+                <div class="card-title">
+                    <span id="prodFormTitle"><i class="fa-solid fa-plus-circle"></i> Add New Product</span>
+                    <button type="button" id="cancelProdEditBtn" style="display:none;background:none;border:none;color:#b91c1c;font-weight:bold;cursor:pointer;" onclick="resetProductForm()">Cancel Edit</button>
+                </div>
+
+                <input type="hidden" id="editProductId">
+
+                <div class="form-grid">
+                    <div>
+                        <label>Product Name *</label>
+                        <input type="text" id="pName" class="input-field" placeholder="e.g. MANYZA Classic Watch">
+                    </div>
+                    <div>
+                        <label>Select Catalog / Category *</label>
+                        <select id="pCategorySelect" class="select-field" onchange="handleCategorySelect()">
+                            <option value="General">General</option>
+                            <option value="__CUSTOM__">+ Type Custom Category</option>
+                        </select>
+                        <input type="text" id="pCategoryCustom" class="input-field" placeholder="Enter category name" style="display:none;">
+                    </div>
+                    <div>
+                        <label>Offer Selling Price (₹) *</label>
+                        <input type="number" id="pPrice" class="input-field" placeholder="e.g. 499">
+                    </div>
+                    <div>
+                        <label>Original MRP Price (₹)</label>
+                        <input type="number" id="pOriginalPrice" class="input-field" placeholder="e.g. 1299">
+                    </div>
+                </div>
+
+                <label>Product Description (Features, Material, Warranty, Details)</label>
+                <textarea id="pDescription" class="textarea-field" placeholder="Write detailed product description here..."></textarea>
+
+                <label>Available Colors (Optional - comma separated)</label>
+                <input type="text" id="pColors" class="input-field" placeholder="e.g. Jet Black, Silver, Royal Blue">
+
+                <label>Product Photos (Select up to 10 photos)</label>
+                <input type="file" id="pImagesInput" class="input-field" accept="image/*" multiple onchange="handleProductImages(event)">
+                <div class="gallery-preview" id="prodGalleryPreview"></div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="pCod" checked>
+                    <label for="pCod" style="margin:0;font-size:14px;">Cash on Delivery (COD) Available</label>
+                </div>
+
+                <button type="button" class="primary-btn" id="saveProdBtn" onclick="saveProduct()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Save &amp; Publish Product
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-boxes-stacked"></i> All Products (<span id="prodCount">0</span>)</span>
+                    <button type="button" onclick="loadProducts()" style="background:none;border:none;color:#2563EB;font-weight:bold;cursor:pointer;">Refresh</button>
+                </div>
+                <div id="adminProductList">Loading products...</div>
+            </div>
         </div>
-        <div id="adminProductList">Loading products...</div>
-    </div>
 
+        <!-- ==================================================
+             TAB 2: CATALOGS / COLLECTIONS
+        =================================================== -->
+        <div id="catalogsTab" class="tab-panel">
+            <div class="card">
+                <div class="card-title">
+                    <span id="catFormTitle"><i class="fa-solid fa-folder-plus"></i> Create New Catalog</span>
+                    <button type="button" id="cancelCatEditBtn" style="display:none;background:none;border:none;color:#b91c1c;font-weight:bold;cursor:pointer;" onclick="resetCatalogForm()">Cancel Edit</button>
+                </div>
+
+                <input type="hidden" id="editCatalogId">
+
+                <label>Catalog Name *</label>
+                <input type="text" id="cName" class="input-field" placeholder="e.g. Luxury Watches, Men's Fashion, Gadgets">
+
+                <label>Catalog Cover Photo</label>
+                <input type="file" id="cImageFile" class="input-field" accept="image/*" onchange="handleCatalogImage(event)">
+                <div class="gallery-preview" id="catImagePreview"></div>
+
+                <button type="button" class="primary-btn" id="saveCatBtn" onclick="saveCatalog()">
+                    <i class="fa-solid fa-check-circle"></i> Save Catalog
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-layer-group"></i> Active Catalogs (<span id="catCount">0</span>)</span>
+                    <button type="button" onclick="loadCatalogs()" style="background:none;border:none;color:#2563EB;font-weight:bold;cursor:pointer;">Refresh</button>
+                </div>
+                <div id="adminCatalogList">Loading catalogs...</div>
+            </div>
+        </div>
+
+        <!-- ==================================================
+             TAB 3: ORDERS HISTORY
+        =================================================== -->
+        <div id="ordersTab" class="tab-panel">
+            <div class="card">
+                <div class="card-title">
+                    <span><i class="fa-solid fa-clipboard-list"></i> Orders History (<span id="orderCount">0</span>)</span>
+                    <button type="button" onclick="loadOrders()" style="background:none;border:none;color:#2563EB;font-weight:bold;cursor:pointer;">Refresh</button>
+                </div>
+                <input type="text" id="orderSearch" class="input-field" placeholder="Search by Order ID, Customer Name or Phone..." oninput="renderOrders()">
+                <div id="adminOrdersList">Loading orders...</div>
+            </div>
+        </div>
+
+    </div>
 </div>
 
 <script>
 const scriptURL =
-"https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
+"https://google.com";
 
 let adminPin = "";
-let selectedBase64 = "";
 let allProducts = [];
+let allCatalogs = [];
+let allOrders = [];
+
+// Product images state
+let existingProductImages = [];
+let newProductImagesBase64 = [];
+
+// Catalog image state
+let catalogImageBase64 = "";
+let existingCatalogImage = "";
 
 function unlockDashboard() {
     const val = document.getElementById("pinInput").value.trim();
@@ -310,134 +533,214 @@ function unlockDashboard() {
     }
     adminPin = val;
     sessionStorage.setItem("MANYZA_ADMIN_PIN", adminPin);
+    showDashboard();
+}
+
+function logoutAdmin() {
+    sessionStorage.removeItem("MANYZA_ADMIN_PIN");
+    location.reload();
+}
+
+function showDashboard() {
     document.getElementById("loginSection").style.display = "none";
-    document.getElementById("dashboardSection").style.display = "block";
-    loadAdminProducts();
+    document.getElementById("dashboardWrapper").style.display = "block";
+    document.getElementById("logoutBtn").style.display = "inline-block";
+    loadCatalogs();
+    loadProducts();
 }
 
 (function() {
-    const savedPin = sessionStorage.getItem("MANYZA_ADMIN_PIN");
-    if (savedPin) {
-        adminPin = savedPin;
-        document.getElementById("loginSection").style.display = "none";
-        document.getElementById("dashboardSection").style.display = "block";
-        loadAdminProducts();
+    const saved = sessionStorage.getItem("MANYZA_ADMIN_PIN");
+    if (saved) {
+        adminPin = saved;
+        showDashboard();
     }
 })();
 
-function previewImage(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        // Compress image to fast JPEG before uploading
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement("canvas");
-            const maxDim = 800;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            selectedBase64 = canvas.toDataURL("image/jpeg", 0.8);
-            const preview = document.getElementById("imgPreview");
-            preview.src = selectedBase64;
-            preview.style.display = "block";
+function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+
+    if (tabId === "ordersTab" && !allOrders.length) {
+        loadOrders();
+    }
+}
+
+/* ==========================================================
+   IMAGE COMPRESSOR HELPER
+========================================================== */
+function compressImageFile(file) {
+    return new Promise(function(resolve) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement("canvas");
+                const maxDim = 900;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", 0.8));
+            };
+            img.src = e.target.result;
         };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+    });
+}
+
+/* ==========================================================
+   PRODUCTS LOGIC (UP TO 10 PHOTOS)
+========================================================== */
+async function handleProductImages(event) {
+    const files = Array.from(event.target.files || []);
+    const totalCurrent = existingProductImages.length + newProductImagesBase64.length;
+    const remainingSlots = 10 - totalCurrent;
+
+    if (remainingSlots <= 0) {
+        alert("Maximum 10 photos allowed per product.");
+        return;
+    }
+
+    const toProcess = files.slice(0, remainingSlots);
+    for (let i = 0; i < toProcess.length; i++) {
+        const b64 = await compressImageFile(toProcess[i]);
+        newProductImagesBase64.push(b64);
+    }
+    renderProductGalleryPreview();
+    event.target.value = "";
+}
+
+function renderProductGalleryPreview() {
+    const container = document.getElementById("prodGalleryPreview");
+    let html = "";
+
+    existingProductImages.forEach(function(url, idx) {
+        html += `
+        <div class="thumb-box">
+            <img src="${url}" alt="Photo">
+            <button type="button" class="remove-img-btn" onclick="removeExistingImg(${idx})">&times;</button>
+        </div>`;
+    });
+
+    newProductImagesBase64.forEach(function(b64, idx) {
+        html += `
+        <div class="thumb-box">
+            <img src="${b64}" alt="New Photo">
+            <button type="button" class="remove-img-btn" onclick="removeNewImg(${idx})">&times;</button>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+function removeExistingImg(idx) {
+    existingProductImages.splice(idx, 1);
+    renderProductGalleryPreview();
+}
+
+function removeNewImg(idx) {
+    newProductImagesBase64.splice(idx, 1);
+    renderProductGalleryPreview();
+}
+
+function handleCategorySelect() {
+    const sel = document.getElementById("pCategorySelect").value;
+    document.getElementById("pCategoryCustom").style.display = sel === "__CUSTOM__" ? "block" : "none";
 }
 
 async function saveProduct() {
     const name = document.getElementById("pName").value.trim();
-    const category = document.getElementById("pCategory").value.trim() || "General";
+    const selCat = document.getElementById("pCategorySelect").value;
+    const category = selCat === "__CUSTOM__"
+        ? (document.getElementById("pCategoryCustom").value.trim() || "General")
+        : selCat;
     const price = Number(document.getElementById("pPrice").value) || 0;
     const originalPrice = Number(document.getElementById("pOriginalPrice").value) || price;
+    const description = document.getElementById("pDescription").value.trim();
     const colors = document.getElementById("pColors").value.trim();
-    const imageUrl = document.getElementById("pImageUrl").value.trim();
     const cod = document.getElementById("pCod").checked;
     const editId = document.getElementById("editProductId").value.trim();
 
     if (!name || price <= 0) {
-        alert("Please enter Product Name and Selling Price.");
+        alert("Please enter Product Name and Offer Price.");
         return;
     }
 
     const btn = document.getElementById("saveProdBtn");
     btn.disabled = true;
-    btn.innerText = "Publishing...";
+    btn.innerText = "Uploading & Publishing...";
 
     try {
-        const payload = {
-            action: "saveProduct",
-            pin: adminPin,
-            id: editId,
-            name: name,
-            category: category,
-            price: price,
-            originalPrice: originalPrice,
-            colors: colors,
-            imageUrl: imageUrl,
-            imageBase64: selectedBase64,
-            cod: cod,
-            status: "Active"
-        };
-
         const res = await fetch(scriptURL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+                action: "saveProduct",
+                pin: adminPin,
+                id: editId,
+                name: name,
+                category: category,
+                price: price,
+                originalPrice: originalPrice,
+                description: description,
+                colors: colors,
+                existingImages: existingProductImages,
+                newImagesBase64: newProductImagesBase64,
+                cod: cod,
+                status: "Active"
+            })
         });
         const result = await res.json();
-
         if (!result.success) {
-            alert("Error: " + (result.error || "Could not save product"));
-            if (result.error && result.error.includes("PIN")) {
-                sessionStorage.removeItem("MANYZA_ADMIN_PIN");
-                location.reload();
-            }
+            alert("Error: " + (result.error || "Failed to save"));
+            if (result.error && result.error.includes("PIN")) logoutAdmin();
         } else {
-            alert(editId ? "Product Updated!" : "New Product Published Live!");
-            resetForm();
-            loadAdminProducts();
+            alert(editId ? "Product Updated Successfully!" : "Product Published Live!");
+            resetProductForm();
+            loadProducts();
         }
     } catch (err) {
         alert("Network error: " + err.message);
     }
 
     btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Save & Publish Product';
+    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Save &amp; Publish Product';
 }
 
-async function loadAdminProducts() {
+async function loadProducts() {
     const listEl = document.getElementById("adminProductList");
     listEl.innerHTML = "Loading products...";
     try {
         const res = await fetch(scriptURL + "?action=getProducts");
         const data = await res.json();
         allProducts = data.products || [];
+        document.getElementById("prodCount").innerText = allProducts.length;
 
         if (!allProducts.length) {
-            listEl.innerHTML = "<p style='color:#6b7280;text-align:center;padding:20px;'>No products added yet. Use the form above to add your first product!</p>";
+            listEl.innerHTML = "<p style='color:#6b7280;text-align:center;padding:20px;'>No products added yet.</p>";
             return;
         }
 
         listEl.innerHTML = allProducts.map(function(p) {
+            const photoCount = (p.images && p.images.length) ? p.images.length : 0;
             return `
-            <div class="prod-item">
-                <div class="prod-left">
-                    <img src="${p.image || 'https://placeholder.com'}" alt="${p.name}">
+            <div class="list-item">
+                <div class="item-left">
+                    <img src="${p.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${p.name}">
                     <div>
-                        <div class="prod-name">${p.name}</div>
-                        <div class="prod-meta">
-                            ${p.category} | <strong>₹${p.price}</strong> (MRP ₹${p.originalPrice}) | COD: ${p.cod ? 'Yes' : 'No'}
+                        <div class="item-title">${p.name}</div>
+                        <div class="item-meta">
+                            Catalog: <strong>${p.category}</strong> | Price: <strong>₹${p.price}</strong> (MRP ₹${p.originalPrice})<br>
+                            Photos: ${photoCount}/10 | COD: ${p.cod ? 'Yes' : 'No'}
                         </div>
                     </div>
                 </div>
@@ -445,8 +748,7 @@ async function loadAdminProducts() {
                     <button class="edit-btn" onclick="editProduct('${p.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
                     <button class="del-btn" onclick="deleteProduct('${p.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
-            </div>
-            `;
+            </div>`;
         }).join("");
     } catch (err) {
         listEl.innerHTML = "<p style='color:#b91c1c;'>Failed to load products.</p>";
@@ -458,41 +760,52 @@ function editProduct(id) {
     if (!p) return;
     document.getElementById("editProductId").value = p.id;
     document.getElementById("pName").value = p.name;
-    document.getElementById("pCategory").value = p.category;
     document.getElementById("pPrice").value = p.price;
     document.getElementById("pOriginalPrice").value = p.originalPrice;
+    document.getElementById("pDescription").value = p.description || "";
     document.getElementById("pColors").value = (p.colors || []).join(", ");
-    document.getElementById("pImageUrl").value = p.image || "";
     document.getElementById("pCod").checked = p.cod;
 
-    if (p.image) {
-        const preview = document.getElementById("imgPreview");
-        preview.src = p.image;
-        preview.style.display = "block";
+    const sel = document.getElementById("pCategorySelect");
+    const existsInDropdown = Array.from(sel.options).some(opt => opt.value === p.category);
+    if (existsInDropdown) {
+        sel.value = p.category;
+        document.getElementById("pCategoryCustom").style.display = "none";
+    } else {
+        sel.value = "__CUSTOM__";
+        document.getElementById("pCategoryCustom").style.display = "block";
+        document.getElementById("pCategoryCustom").value = p.category;
     }
-    document.getElementById("formTitle").innerHTML = '<i class="fa-solid fa-pen"></i> Edit Product (' + p.id + ')';
-    document.getElementById("cancelEditBtn").style.display = "inline";
+
+    existingProductImages = (p.images || []).slice();
+    newProductImagesBase64 = [];
+    renderProductGalleryPreview();
+
+    document.getElementById("prodFormTitle").innerHTML = '<i class="fa-solid fa-pen"></i> Edit Product (' + p.id + ')';
+    document.getElementById("cancelProdEditBtn").style.display = "inline";
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function resetForm() {
+function resetProductForm() {
     document.getElementById("editProductId").value = "";
     document.getElementById("pName").value = "";
-    document.getElementById("pCategory").value = "";
+    document.getElementById("pCategorySelect").value = "General";
+    document.getElementById("pCategoryCustom").style.display = "none";
+    document.getElementById("pCategoryCustom").value = "";
     document.getElementById("pPrice").value = "";
     document.getElementById("pOriginalPrice").value = "";
+    document.getElementById("pDescription").value = "";
     document.getElementById("pColors").value = "";
-    document.getElementById("pImageFile").value = "";
-    document.getElementById("pImageUrl").value = "";
     document.getElementById("pCod").checked = true;
-    selectedBase64 = "";
-    document.getElementById("imgPreview").style.display = "none";
-    document.getElementById("formTitle").innerHTML = '<i class="fa-solid fa-plus-circle"></i> Add New Product';
-    document.getElementById("cancelEditBtn").style.display = "none";
+    existingProductImages = [];
+    newProductImagesBase64 = [];
+    renderProductGalleryPreview();
+    document.getElementById("prodFormTitle").innerHTML = '<i class="fa-solid fa-plus-circle"></i> Add New Product';
+    document.getElementById("cancelProdEditBtn").style.display = "none";
 }
 
 async function deleteProduct(id) {
-    if (!confirm("Are you sure you want to delete this product?")) return;
+    if (!confirm("Delete this product permanently?")) return;
     try {
         const res = await fetch(scriptURL, {
             method: "POST",
@@ -500,13 +813,246 @@ async function deleteProduct(id) {
             body: JSON.stringify({ action: "deleteProduct", pin: adminPin, id: id })
         });
         const result = await res.json();
-        if (result.success) {
-            loadAdminProducts();
+        if (result.success) loadProducts();
+        else alert("Error: " + result.error);
+    } catch (err) {
+        alert("Network error: " + err.message);
+    }
+}
+
+/* ==========================================================
+   CATALOGS LOGIC
+========================================================== */
+async function handleCatalogImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    catalogImageBase64 = await compressImageFile(file);
+    document.getElementById("catImagePreview").innerHTML = `
+        <div class="thumb-box"><img src="${catalogImageBase64}" alt="Catalog"></div>`;
+}
+
+async function saveCatalog() {
+    const name = document.getElementById("cName").value.trim();
+    const editId = document.getElementById("editCatalogId").value.trim();
+    if (!name) {
+        alert("Please enter Catalog Name.");
+        return;
+    }
+
+    const btn = document.getElementById("saveCatBtn");
+    btn.disabled = true;
+    btn.innerText = "Saving...";
+
+    try {
+        const res = await fetch(scriptURL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                action: "saveCatalog",
+                pin: adminPin,
+                id: editId,
+                name: name,
+                imageUrl: existingCatalogImage,
+                imageBase64: catalogImageBase64,
+                status: "Active"
+            })
+        });
+        const result = await res.json();
+        if (!result.success) {
+            alert("Error: " + result.error);
         } else {
-            alert("Error: " + (result.error || "Could not delete"));
+            alert(editId ? "Catalog Updated!" : "New Catalog Created!");
+            resetCatalogForm();
+            loadCatalogs();
         }
     } catch (err) {
         alert("Network error: " + err.message);
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Save Catalog';
+}
+
+async function loadCatalogs() {
+    const listEl = document.getElementById("adminCatalogList");
+    try {
+        const res = await fetch(scriptURL + "?action=getCatalogs");
+        const data = await res.json();
+        allCatalogs = data.catalogs || [];
+        document.getElementById("catCount").innerText = allCatalogs.length;
+
+        // Populate dropdown in Products Tab
+        const sel = document.getElementById("pCategorySelect");
+        let opts = `<option value="General">General</option>`;
+        allCatalogs.forEach(c => {
+            opts += `<option value="${c.name}">${c.name}</option>`;
+        });
+        opts += `<option value="__CUSTOM__">+ Type Custom Category</option>`;
+        sel.innerHTML = opts;
+
+        if (!allCatalogs.length) {
+            listEl.innerHTML = "<p style='color:#6b7280;text-align:center;padding:20px;'>No catalogs created yet.</p>";
+            return;
+        }
+
+        listEl.innerHTML = allCatalogs.map(function(c) {
+            return `
+            <div class="list-item">
+                <div class="item-left">
+                    <img src="${c.image || 'MANYZA Futuristic Logo Banner.png'}" alt="${c.name}">
+                    <div>
+                        <div class="item-title">${c.name}</div>
+                        <div class="item-meta">ID: ${c.id} | Status: ${c.status}</div>
+                    </div>
+                </div>
+                <div class="action-btns">
+                    <button class="edit-btn" onclick="editCatalog('${c.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                    <button class="del-btn" onclick="deleteCatalog('${c.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
+                </div>
+            </div>`;
+        }).join("");
+    } catch (err) {
+        listEl.innerHTML = "<p style='color:#b91c1c;'>Failed to load catalogs.</p>";
+    }
+}
+
+function editCatalog(id) {
+    const c = allCatalogs.find(item => item.id === id);
+    if (!c) return;
+    document.getElementById("editCatalogId").value = c.id;
+    document.getElementById("cName").value = c.name;
+    existingCatalogImage = c.image || "";
+    catalogImageBase64 = "";
+    if (c.image) {
+        document.getElementById("catImagePreview").innerHTML = `<div class="thumb-box"><img src="${c.image}"></div>`;
+    }
+    document.getElementById("catFormTitle").innerHTML = '<i class="fa-solid fa-pen"></i> Edit Catalog (' + c.id + ')';
+    document.getElementById("cancelCatEditBtn").style.display = "inline";
+}
+
+function resetCatalogForm() {
+    document.getElementById("editCatalogId").value = "";
+    document.getElementById("cName").value = "";
+    document.getElementById("cImageFile").value = "";
+    existingCatalogImage = "";
+    catalogImageBase64 = "";
+    document.getElementById("catImagePreview").innerHTML = "";
+    document.getElementById("catFormTitle").innerHTML = '<i class="fa-solid fa-folder-plus"></i> Create New Catalog';
+    document.getElementById("cancelCatEditBtn").style.display = "none";
+}
+
+async function deleteCatalog(id) {
+    if (!confirm("Delete this catalog?")) return;
+    try {
+        const res = await fetch(scriptURL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "deleteCatalog", pin: adminPin, id: id })
+        });
+        const result = await res.json();
+        if (result.success) loadCatalogs();
+        else alert("Error: " + result.error);
+    } catch (err) {
+        alert("Network error: " + err.message);
+    }
+}
+
+/* ==========================================================
+   ORDERS HISTORY LOGIC
+========================================================== */
+async function loadOrders() {
+    const listEl = document.getElementById("adminOrdersList");
+    listEl.innerHTML = "Loading orders history...";
+    try {
+        const res = await fetch(scriptURL + "?action=getAllOrders&pin=" + encodeURIComponent(adminPin));
+        const data = await res.json();
+        if (!data.success) {
+            listEl.innerHTML = "<p style='color:#b91c1c;'>" + (data.error || "Unable to load orders") + "</p>";
+            return;
+        }
+        allOrders = data.orders || [];
+        document.getElementById("orderCount").innerText = allOrders.length;
+        renderOrders();
+    } catch (err) {
+        listEl.innerHTML = "<p style='color:#b91c1c;'>Network error loading orders.</p>";
+    }
+}
+
+function renderOrders() {
+    const listEl = document.getElementById("adminOrdersList");
+    const q = document.getElementById("orderSearch").value.toLowerCase().trim();
+    const filtered = allOrders.filter(o =>
+        o.orderId.toLowerCase().includes(q) ||
+        o.name.toLowerCase().includes(q) ||
+        o.phone.toLowerCase().includes(q) ||
+        o.product.toLowerCase().includes(q)
+    );
+
+    if (!filtered.length) {
+        listEl.innerHTML = "<p style='color:#6b7280;text-align:center;padding:20px;'>No orders found.</p>";
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(function(o) {
+        return `
+        <div class="order-card">
+            <div class="order-top">
+                <span class="order-id-badge">#${o.orderId} — ${o.product} (x${o.quantity})</span>
+                <span class="order-date">${o.date}</span>
+            </div>
+            <div class="order-body">
+                <strong>Customer:</strong> ${o.name} (${o.phone})<br>
+                <strong>Address:</strong> ${o.address}<br>
+                <strong>Amount:</strong> ₹${o.totalPrice} (${o.paymentMethod})
+                ${o.payerName ? ` | <strong>UPI Name:</strong> ${o.payerName}` : ""}
+                ${o.color && o.color !== "-" ? ` | <strong>Color:</strong> ${o.color}` : ""}
+            </div>
+            <div class="order-controls">
+                <select id="status_${o.orderId}">
+                    <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="Paid" ${o.status === "Paid" ? "selected" : ""}>Paid / Confirmed</option>
+                    <option value="Shipped" ${o.status === "Shipped" ? "selected" : ""}>Shipped</option>
+                    <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+                    <option value="Cancelled" ${o.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                </select>
+                <input type="text" id="track_${o.orderId}" placeholder="Tracking ID" value="${o.trackingId || ""}">
+                <button type="button" class="save-sm-btn" onclick="updateOrderRow('${o.orderId}', this)">Update</button>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+async function updateOrderRow(orderId, btn) {
+    const status = document.getElementById("status_" + orderId).value;
+    const trackingId = document.getElementById("track_" + orderId).value.trim();
+    btn.disabled = true;
+    btn.innerText = "...";
+
+    try {
+        const res = await fetch(scriptURL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                action: "updateOrderAdmin",
+                pin: adminPin,
+                orderId: orderId,
+                status: status,
+                trackingId: trackingId
+            })
+        });
+        const result = await res.json();
+        if (result.success) {
+            btn.innerText = "Saved!";
+            setTimeout(() => { btn.innerText = "Update"; btn.disabled = false; }, 1500);
+        } else {
+            alert("Error: " + result.error);
+            btn.innerText = "Update";
+            btn.disabled = false;
+        }
+    } catch (err) {
+        alert("Network error: " + err.message);
+        btn.innerText = "Update";
+        btn.disabled = false;
     }
 }
 </script>
