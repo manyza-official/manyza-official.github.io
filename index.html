@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANYZA | Shop Smart. Live Better.</title>
+<link rel="stylesheet" href="https://cloudflare.com">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+body{
+    background:#f3f4f6;
+    color:#111;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ==========================================================
+   HEADER & NAVBAR
+========================================================== */
+.header{
+    background:#000;
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.header-inner{
+    max-width:1200px;
+    margin:0 auto;
+    padding:10px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.logo{
+    width:155px;
+    height:58px;
+    object-fit:contain;
+    display:block;
+}
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.orders-btn{
+    background:#1f2937;
+    color:#fff;
+    border:1px solid #374151;
+    padding:9px 14px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:.2s;
+}
+.orders-btn:hover{
+    background:#2563EB;
+    border-color:#2563EB;
+}
+
+/* ==========================================================
+   OFFER BANNER
+========================================================== */
+.promo-banner{
+    background:linear-gradient(135deg,#111827 0%,#1e3a8a 100%);
+    color:#fff;
+    text-align:center;
+    padding:28px 16px;
+}
+.promo-badge{
+    display:inline-block;
+    background:#2563EB;
+    color:#fff;
+    font-size:11px;
+    font-weight:bold;
+    padding:4px 10px;
+    border-radius:20px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    margin-bottom:10px;
+}
+.promo-banner h1{
+    font-size:26px;
+    margin-bottom:8px;
+    line-height:1.3;
+}
+.promo-banner p{
+    font-size:14px;
+    color:#d1d5db;
+    max-width:550px;
+    margin:0 auto;
+}
+
+/* ==========================================================
+   SEARCH & CATEGORY FILTER
+========================================================== */
+.controls-wrapper{
+    max-width:1200px;
+    width:100%;
+    margin:20px auto 10px;
+    padding:0 16px;
+}
+.search-box{
+    position:relative;
+    margin-bottom:14px;
+}
+.search-box input{
+    width:100%;
+    padding:13px 16px 13px 42px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+    background:#fff;
+    outline:none;
+    box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.search-box input:focus{
+    border-color:#2563EB;
+}
+.search-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#6b7280;
+}
+.categories{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:6px;
+    scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{
+    display:none;
+}
+.cat-btn{
+    padding:8px 16px;
+    border:1px solid #d1d5db;
+    background:#fff;
+    color:#374151;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:.2s;
+}
+.cat-btn.active{
+    background:#2563EB;
+    color:#fff;
+    border-color:#2563EB;
+}
+
+/* ==========================================================
+   PRODUCT GRID
+========================================================== */
+.store-container{
+    max-width:1200px;
+    width:100%;
+    margin:10px auto 40px;
+    padding:0 16px;
+    flex:1;
+}
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:18px;
+}
+.product-card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+    transition:transform .2s,box-shadow .2s;
+}
+.product-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+.product-img-wrap{
+    width:100%;
+    height:230px;
+    background:#f9fafb;
+    position:relative;
+    overflow:hidden;
+}
+.product-img-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.discount-tag{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#0a8f3d;
+    color:#fff;
+    font-size:11px;
+    font-weight:bold;
+    padding:4px 8px;
+    border-radius:4px;
+}
+.cod-tag{
+    position:absolute;
+    bottom:10px;
+    right:10px;
+    background:rgba(0,0,0,.75);
+    color:#fff;
+    font-size:10px;
+    font-weight:bold;
+    padding:3px 7px;
+    border-radius:4px;
+}
+.product-info{
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+.product-cat{
+    font-size:11px;
+    color:#6b7280;
+    text-transform:uppercase;
+    margin-bottom:4px;
+}
+.product-title{
+    font-size:16px;
+    font-weight:bold;
+    color:#111;
+    margin-bottom:8px;
+    line-height:1.4;
+}
+.price-wrap{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:12px;
+}
+.offer-price{
+    font-size:20px;
+    font-weight:bold;
+    color:#0a8f3d;
+}
+.mrp-price{
+    font-size:13px;
+    color:#9ca3af;
+    text-decoration:line-through;
+}
+.color-select{
+    width:100%;
+    padding:8px 10px;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    font-size:13px;
+    margin-bottom:12px;
+    background:#f9fafb;
+    outline:none;
+}
+.buy-btn{
+    margin-top:auto;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:7px;
+    background:#2563EB;
+    color:#fff;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:.2s;
+}
+.buy-btn:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================================================
+   MY ORDERS MODAL
+========================================================== */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+}
+.modal.show{
+    display:flex;
+}
+.modal-card{
+    background:#fff;
+    width:100%;
+    max-width:450px;
+    border-radius:12px;
+    padding:20px;
+    max-height:85vh;
+    overflow-y:auto;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #e5e7eb;
+    padding-bottom:12px;
+    margin-bottom:15px;
+}
+.modal-header h3{
+    font-size:18px;
+}
+.close-modal{
+    background:none;
+    border:none;
+    font-size:22px;
+    cursor:pointer;
+    color:#6b7280;
+}
+.order-item{
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    padding:12px;
+    margin-bottom:10px;
+    background:#f9fafb;
+}
+.order-item-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    font-weight:bold;
+    color:#2563EB;
+    margin-bottom:6px;
+}
+.order-item-name{
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:4px;
+}
+.order-item-meta{
+    font-size:12px;
+    color:#4b5563;
+    line-height:1.5;
+}
+.status-badge{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:bold;
+    background:#dcfce7;
+    color:#166534;
+}
+.status-badge.pending{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+/* ==========================================================
+   FOOTER & FLOATING WHATSAPP
+========================================================== */
+.footer{
+    background:#000;
+    color:#9ca3af;
+    text-align:center;
+    padding:25px 16px;
+    font-size:12px;
+    line-height:1.6;
+}
+.footer strong{
+    color:#fff;
+}
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:54px;
+    height:54px;
+    background:#25D366;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 4px 15px rgba(0,0,0,.25);
+    text-decoration:none;
+    z-index:1500;
+    transition:transform .2s;
+}
+.whatsapp-float:hover{
+    transform:scale(1.08);
+}
+
+@media(max-width:480px){
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+    .product-img-wrap{
+        height:165px;
+    }
+    .product-info{
+        padding:10px;
+    }
+    .product-title{
+        font-size:14px;
+    }
+    .offer-price{
+        font-size:16px;
+    }
+    .buy-btn{
+        padding:10px;
+        font-size:13px;
+    }
+    .promo-banner h1{
+        font-size:21px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+        <img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA" class="logo">
+        <div class="header-actions">
+            <button type="button" class="orders-btn" onclick="openMyOrders()">
+                <i class="fa-solid fa-box"></i> My Orders
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+    <span class="promo-badge">Official MANYZA Store</span>
+    <h1>Shop Smart. Live Better.</h1>
+    <p>Trending collections at unbeatable prices with fast delivery across India.</p>
+</section>
+
+<!-- SEARCH & CATEGORIES -->
+<div class="controls-wrapper">
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
+    </div>
+    <div class="categories" id="categoryTabs">
+        <button class="cat-btn active" onclick="selectCategory('All', this)">All</button>
+        <button class="cat-btn" onclick="selectCategory('Watches', this)">Watches</button>
+        <button class="cat-btn" onclick="selectCategory('Fashion', this)">Fashion</button>
+        <button class="cat-btn" onclick="selectCategory('Gadgets', this)">Gadgets</button>
+        <button class="cat-btn" onclick="selectCategory('Accessories', this)">Accessories</button>
+    </div>
+</div>
+
+<!-- PRODUCT GRID -->
+<main class="store-container">
+    <div class="product-grid" id="productGrid"></div>
+</main>
+
+<!-- MY ORDERS MODAL -->
+<div class="modal" id="ordersModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> My Orders</h3>
+            <button class="close-modal" onclick="closeMyOrders()">&times;</button>
+        </div>
+        <div id="ordersList">Loading your orders...</div>
+    </div>
+</div>
+
+<!-- FLOATING WHATSAPP SUPPORT -->
+<a href="https://wa.me."
+   target="_blank"
+   class="whatsapp-float"
+   title="Chat with MANYZA Support">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <strong>MANYZA OFFICIAL STORE</strong><br>
+    100% Secure UPI & COD Checkout | Fast Pan-India Delivery<br>
+    Customer Support: +91 98470 87160<br>
+    © 2026 MANYZA. All rights reserved.
+</footer>
+
+<script>
+const scriptURL =
+"https://google.com";
+
+/* ==========================================================
+   1. നിങ്ങളുടെ പ്രൊഡക്റ്റുകൾ ഇവിടെ എഡിറ്റ് ചെയ്യാം / പുതുതായി ചേർക്കാം
+========================================================== */
+const PRODUCTS = [
+    {
+        id: "P1",
+        name: "MANYZA Classic Chrono Watch",
+        category: "Watches",
+        price: 499,
+        originalPrice: 1299,
+        image: "https://unsplash.com",
+        colors: ["Jet Black", "Silver Steel", "Royal Blue"],
+        cod: true
+    },
+    {
+        id: "P2",
+        name: "MANYZA Pro Wireless Earbuds",
+        category: "Gadgets",
+        price: 699,
+        originalPrice: 1999,
+        image: "https://unsplash.com",
+        colors: ["Matte Black", "Pure White"],
+        cod: true
+    },
+    {
+        id: "P3",
+        name: "MANYZA Urban Sneakers",
+        category: "Fashion",
+        price: 899,
+        originalPrice: 2199,
+        image: "https://unsplash.com",
+        colors: ["Red & Black", "All White"],
+        cod: false
+    },
+    {
+        id: "P4",
+        name: "MANYZA Polarized Aviator Sunglasses",
+        category: "Accessories",
+        price: 349,
+        originalPrice: 999,
+        image: "https://unsplash.com",
+        colors: ["Black Gold", "Dark Smoke"],
+        cod: true
+    }
+];
+
+/* ==========================================================
+   2. MEMBER ID GENERATOR
+========================================================== */
+function getOrCreateMemberId() {
+    let mId = localStorage.getItem("MANYZA_MEMBER_ID");
+    if (!mId) {
+        mId = "MNZ" + Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem("MANYZA_MEMBER_ID", mId);
+    }
+    return mId;
+}
+
+const currentMemberId = getOrCreateMemberId();
+let activeCategory = "All";
+
+/* ==========================================================
+   3. RENDER PRODUCTS
+========================================================== */
+function renderProducts(list) {
+    const grid = document.getElementById("productGrid");
+    if (!list.length) {
+        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;padding:40px;color:#666;'>No products found.</p>";
+        return;
+    }
+
+    grid.innerHTML = list.map(function(item) {
+        const discount = item.originalPrice > item.price
+            ? Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)
+            : 0;
+
+        const colorOptions = (item.colors && item.colors.length)
+            ? `<select class="color-select" id="color_${item.id}">
+                ${item.colors.map(c => `<option value="${c}">${c}</option>`).join("")}
+               </select>`
+            : "";
+
+        return `
+        <div class="product-card">
+            <div class="product-img-wrap">
+                ${discount > 0 ? `<span class="discount-tag">${discount}% OFF</span>` : ""}
+                ${item.cod ? `<span class="cod-tag">COD Available</span>` : ""}
+                <img src="${item.image}" alt="${item.name}" loading="lazy">
+            </div>
+            <div class="product-info">
+                <div class="product-cat">${item.category}</div>
+                <div class="product-title">${item.name}</div>
+                <div class="price-wrap">
+                    <span class="offer-price">₹${item.price.toLocaleString("en-IN")}</span>
+                    ${item.originalPrice > item.price ? `<span class="mrp-price">₹${item.originalPrice.toLocaleString("en-IN")}</span>` : ""}
+                </div>
+                ${colorOptions}
+                <button type="button" class="buy-btn" onclick="buyProduct('${item.id}')">
+                    <i class="fa-solid fa-bolt"></i> Buy Now
+                </button>
+            </div>
+        </div>
+        `;
+    }).join("");
+}
+
+function selectCategory(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filterProducts();
+}
+
+function filterProducts() {
+    const query = document.getElementById("searchInput").value.toLowerCase().trim();
+    const filtered = PRODUCTS.filter(function(p) {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+    });
+    renderProducts(filtered);
+}
+
+/* ==========================================================
+   4. BUY NOW -> DIRECTLY OPENS checkout.html
+========================================================== */
+function buyProduct(productId) {
+    const item = PRODUCTS.find(p => p.id === productId);
+    if (!item) return;
+
+    const colorEl = document.getElementById("color_" + item.id);
+    const selectedColor = colorEl ? colorEl.value : "";
+    const sessionId = "S" + Date.now();
+
+    let checkoutURL =
+        "checkout.html" +
+        "?product=" + encodeURIComponent(item.name) +
+        "&price=" + encodeURIComponent(item.price) +
+        "&originalPrice=" + encodeURIComponent(item.originalPrice) +
+        "&quantity=1" +
+        "&session=" + encodeURIComponent(sessionId) +
+        "&memberId=" + encodeURIComponent(currentMemberId) +
+        "&cod=" + (item.cod ? "1" : "0");
+
+    if (selectedColor) {
+        checkoutURL += "&color=" + encodeURIComponent(selectedColor);
+    }
+
+    window.location.href = checkoutURL;
+}
+
+/* ==========================================================
+   5. MY ORDERS
+========================================================== */
+async function openMyOrders() {
+    const modal = document.getElementById("ordersModal");
+    const listEl = document.getElementById("ordersList");
+    modal.classList.add("show");
+    listEl.innerHTML = "<p style='text-align:center;padding:20px;color:#666;'>Loading orders...</p>";
+
+    try {
+        const res = await fetch(scriptURL + "?memberId=" + encodeURIComponent(currentMemberId));
+        const data = await res.json();
+
+        if (!data.success || !data.orders || !data.orders.length) {
+            listEl.innerHTML = "<p style='text-align:center;padding:25px;color:#666;'>No orders found on this device yet.</p>";
+            return;
+        }
+
+        listEl.innerHTML = data.orders.slice().reverse().map(function(ord) {
+            const isPaid = String(ord.status).toLowerCase() === "paid";
+            return `
+            <div class="order-item">
+                <div class="order-item-top">
+                    <span>Order #${ord.orderId}</span>
+                    <span class="status-badge ${isPaid ? "" : "pending"}">${ord.status}</span>
+                </div>
+                <div class="order-item-name">${ord.product} (x${ord.quantity})</div>
+                <div class="order-item-meta">
+                    Total: <strong>₹${ord.totalPrice}</strong> | Method: ${ord.paymentMethod}<br>
+                    ${ord.trackingId ? `Tracking ID: <strong>${ord.trackingId}</strong>` : "Tracking ID will be updated once shipped."}
+                </div>
+            </div>
+            `;
+        }).join("");
+    } catch (err) {
+        listEl.innerHTML = "<p style='text-align:center;padding:20px;color:#b91c1c;'>Unable to load orders right now.</p>";
+    }
+}
+
+function closeMyOrders() {
+    document.getElementById("ordersModal").classList.remove("show");
+}
+
+renderProducts(PRODUCTS);
+</script>
+</body>
+</html>
