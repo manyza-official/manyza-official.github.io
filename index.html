@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<title>MANYZA | Live Premium. Less Pay.</title>
 <link rel="stylesheet" href="https://cloudflare.com">
 <style>
 :root { --accent: #2563EB; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
 body { background: #ffffff; color: #111827; overflow-x: hidden; }
 
-/* TOP BANNER & STICKY NAVBAR WITH PADDING */
 .top-banner { background: #000000; padding: 10px 15px 4px; text-align: center; }
 .top-banner img { max-height: 72px; max-width: 100%; display: block; margin: 0 auto; }
 .navbar { background: #0b0b0b; color: #fff; padding: 12px 22px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #222; }
@@ -19,15 +18,13 @@ body { background: #ffffff; color: #111827; overflow-x: hidden; }
 .nav-links a { color: #e5e7eb; text-decoration: none; font-size: 14px; font-weight: 600; }
 .orders-pill { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
 
-/* FREE-FORM WIX CANVAS */
-.wix-canvas-container { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; min-height: 850px; background: #ffffff; overflow: hidden; }
+.wix-canvas-container { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; min-height: 650px; background: #ffffff; overflow: hidden; }
 .free-item { position: absolute; word-wrap: break-word; }
 .free-item img, .free-item video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
 .free-item iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; }
 .free-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; font-weight: bold; border-radius: 8px; }
 .free-icon { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 
-/* STORE SECTIONS */
 .store-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 20px 0 40px; }
 .cat-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; text-align: center; text-decoration: none; color: #111827; }
@@ -36,7 +33,6 @@ body { background: #ffffff; color: #111827; overflow-x: hidden; }
 .prod-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; text-decoration: none; color: #111827; }
 .prod-card img { width: 100%; height: 200px; object-fit: cover; }
 
-/* FOOTER & MODAL */
 footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: center; margin-top: 30px; }
 .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
 .footer-links a { color: #d1d5db; text-decoration: none; font-size: 13px; }
@@ -86,7 +82,8 @@ footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: ce
     </div>
 </div>
 
-<a href="https://wa.me!" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="https://wa.me" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+
 <script>
 const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
 const loadedFonts = new Set();
@@ -98,8 +95,7 @@ function loadGoogleFont(name) {
     loadedFonts.add(clean);
     const l = document.createElement("link");
     l.rel = "stylesheet";
-   l.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
-
+    l.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
     document.head.appendChild(l);
 }
 
@@ -129,7 +125,44 @@ function getDefaultCanvasItems() {
     ];
 }
 
+function drawCanvas(items, catsList, prodsList) {
+    const canvas = document.getElementById("freeCanvasRender");
+    canvas.innerHTML = items.map(function(el) {
+        if (el.fontFamily) loadGoogleFont(el.fontFamily);
+        const posStyle = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + (el.h ? el.h + "px" : "auto") + "; z-index:" + (el.z || 1) + ";";
+
+        if (el.type === "text") {
+            const safeTxt = String(el.text || "").replace(/\n/g, "<br>");
+            return '<div class="free-item" style="' + posStyle + ' font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + '; line-height:1.35;">' + safeTxt + '</div>';
+        }
+        if (el.type === "icon") {
+            return '<div class="free-item" style="' + posStyle + '"><div class="free-icon" style="color:' + (el.color || '#2563EB') + '; font-size:' + (el.fontSize || 36) + 'px;"><i class="' + (el.iconClass || 'fa-solid fa-star') + '"></i></div></div>';
+        }
+        if (el.type === "media") {
+            return '<div class="free-item" style="' + posStyle + '">' + renderMedia(el.mediaUrl) + '</div>';
+        }
+        if (el.type === "button") {
+            return '<div class="free-item" style="' + posStyle + '"><a href="' + (el.link || 'catalog.html') + '" class="free-btn" style="background:' + (el.bgColor || 'var(--accent)') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 15) + 'px;">' + (el.text || 'SHOP NOW') + '</a></div>';
+        }
+        if (el.type === "box") {
+            return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px;"></div>';
+        }
+        if (el.type === "catalogs") {
+            return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Shop by Category') + '</h3><div class="cat-grid" style="margin:0;">' +
+                catsList.map(function(c) { return '<a href="catalog.html?category=' + encodeURIComponent(c.name) + '" class="cat-card"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><h4>' + c.name + '</h4></a>'; }).join("") +
+            '</div></div>';
+        }
+        if (el.type === "products") {
+            return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Featured Products') + '</h3><div class="prod-grid" style="margin:0;">' +
+                prodsList.map(function(p) { return '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="prod-card"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div style="padding:12px;"><b>' + p.name + '</b><div style="color:var(--accent);font-weight:800;margin-top:4px;">₹' + p.price + '</div></div></a>'; }).join("") +
+            '</div></div>';
+        }
+        return "";
+    }).join("");
+}
+
 async function initStore() {
+    drawCanvas(getDefaultCanvasItems(), [], []);
     try {
         const [setRes, catRes, prodRes] = await Promise.all([
             fetch(scriptURL + "?action=getSiteSettings").then(function(r) { return r.json(); }).catch(function() { return {}; }),
@@ -137,6 +170,8 @@ async function initStore() {
             fetch(scriptURL + "?action=getProducts").then(function(r) { return r.json(); }).catch(function() { return {}; })
         ]);
 
+        const cats = catRes.catalogs || [];
+        const prods = prodRes.products || [];
         const canvas = document.getElementById("freeCanvasRender");
         let items = getDefaultCanvasItems();
 
@@ -153,46 +188,12 @@ async function initStore() {
             }
         }
 
-        canvas.innerHTML = items.map(function(el) {
-            if (el.fontFamily) loadGoogleFont(el.fontFamily);
-            const posStyle = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + (el.h ? el.h + "px" : "auto") + "; z-index:" + (el.z || 1) + ";";
+        drawCanvas(items, cats, prods);
 
-            if (el.type === "text") {
-                const safeTxt = String(el.text || "").replace(/\n/g, "<br>");
-                return '<div class="free-item" style="' + posStyle + ' font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + '; line-height:1.35;">' + safeTxt + '</div>';
-            }
-            if (el.type === "icon") {
-                return '<div class="free-item" style="' + posStyle + '"><div class="free-icon" style="color:' + (el.color || '#2563EB') + '; font-size:' + (el.fontSize || 36) + 'px;"><i class="' + (el.iconClass || 'fa-solid fa-star') + '"></i></div></div>';
-            }
-            if (el.type === "media") {
-                return '<div class="free-item" style="' + posStyle + '">' + renderMedia(el.mediaUrl) + '</div>';
-            }
-            if (el.type === "button") {
-                return '<div class="free-item" style="' + posStyle + '"><a href="' + (el.link || 'catalog.html') + '" class="free-btn" style="background:' + (el.bgColor || 'var(--accent)') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 15) + 'px;">' + (el.text || 'SHOP NOW') + '</a></div>';
-            }
-            if (el.type === "box") {
-                return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px;"></div>';
-            }
-                     if (el.type === "catalogs") {
-                return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Shop by Category') + '</h3><div class="cat-grid" style="margin:0;">' +
-                    cats.map(function(c) { return '<a href="catalog.html?category=' + encodeURIComponent(c.name) + '" class="cat-card"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><h4>' + c.name + '</h4></a>'; }).join("") +
-                '</div></div>';
-            }
-            if (el.type === "products") {
-                return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Featured Products') + '</h3><div class="prod-grid" style="margin:0;">' +
-                    prods.map(function(p) { return '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="prod-card"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div style="padding:12px;"><b>' + p.name + '</b><div style="color:var(--accent);font-weight:800;margin-top:4px;">₹' + p.price + '</div></div></a>'; }).join("") +
-                '</div></div>';
-            }
-
-            return "";
-        }).join("");
-
-        const cats = catRes.catalogs || [];
         document.getElementById("liveCatalogsGrid").innerHTML = cats.map(function(c) {
             return '<a href="catalog.html?category=' + encodeURIComponent(c.name) + '" class="cat-card"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '"><h4>' + c.name + '</h4></a>';
         }).join("");
 
-        const prods = prodRes.products || [];
         document.getElementById("liveProductsGrid").innerHTML = prods.map(function(p) {
             return '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="prod-card"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '"><div style="padding:12px;"><b>' + p.name + '</b><div style="color:var(--accent);font-weight:800;margin-top:4px;">₹' + p.price + '</div></div></a>';
         }).join("");
