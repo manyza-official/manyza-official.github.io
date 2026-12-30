@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MANYZA | Live Premium. Less Pay.</title>
-<link rel="stylesheet" href="https://cloudflare.com">
+<link id="faCssLink" rel="stylesheet">
 <style>
 :root { --accent: #2563EB; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -18,11 +18,11 @@ body { background: #ffffff; color: #111827; overflow-x: hidden; }
 .nav-links a { color: #e5e7eb; text-decoration: none; font-size: 14px; font-weight: 600; }
 .orders-pill { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
 
-.wix-canvas-container { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; min-height: 650px; background: #ffffff; overflow: hidden; }
+.wix-canvas-container { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; min-height: 680px; background: #ffffff; overflow: hidden; }
 .free-item { position: absolute; word-wrap: break-word; }
-.free-item img, .free-item video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
-.free-item iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; }
-.free-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; font-weight: bold; border-radius: 8px; }
+.free-item img, .free-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.free-item iframe { width: 100%; height: 100%; border: 0; }
+.free-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; font-weight: bold; }
 .free-icon { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 
 .store-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
@@ -36,7 +36,7 @@ body { background: #ffffff; color: #111827; overflow-x: hidden; }
 footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: center; margin-top: 30px; }
 .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
 .footer-links a { color: #d1d5db; text-decoration: none; font-size: 13px; }
-.wa-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; z-index: 1500; text-decoration: none; }
+.wa-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; z-index: 1500; text-decoration: none; cursor: pointer; border: none; }
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
 .modal-box { background: #fff; width: 100%; max-width: 480px; border-radius: 14px; padding: 22px; max-height: 85vh; overflow-y: auto; }
 </style>
@@ -82,11 +82,16 @@ footer { background: #050505; color: #9ca3af; padding: 35px 20px; text-align: ce
     </div>
 </div>
 
-<a href="https://wa.me" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+<button type="button" class="wa-float" onclick="openWhatsAppSupport()"><i class="fa-brands fa-whatsapp"></i></button>
 
 <script>
+document.getElementById("faCssLink").href = "https://" + "cloudflare.com";
 const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
 const loadedFonts = new Set();
+
+function openWhatsAppSupport() {
+    window.open("https://" + "wa.me/919847087160?text=" + encodeURIComponent("Hello MANYZA Support!"), "_blank");
+}
 
 function loadGoogleFont(name) {
     if (!name) return;
@@ -95,41 +100,45 @@ function loadGoogleFont(name) {
     loadedFonts.add(clean);
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
+    l.href = "https://" + "googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
     document.head.appendChild(l);
 }
 
-function renderMedia(url) {
+function renderMedia(url, radius) {
     if (!url) return "";
+    const rStyle = "border-radius:" + (radius || 10) + "px;";
     const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-    if (yt && yt[1]) return '<iframe src="https://youtube.com' + yt[1] + '?rel=0" allowfullscreen></iframe>';
-    if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) return '<video src="' + url + '" autoplay muted loop playsinline controls></video>';
-    return '<img src="' + url + '" alt="MANYZA" loading="lazy">';
+    if (yt && yt[1]) return '<iframe style="' + rStyle + '" src="https://' + 'youtube.com' + yt[1] + '?rel=0" allowfullscreen></iframe>';
+    if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) return '<video style="' + rStyle + '" src="' + url + '" autoplay muted loop playsinline controls></video>';
+    return '<img style="' + rStyle + '" src="' + url + '" alt="MANYZA" loading="lazy">';
 }
 
 function getDefaultCanvasItems() {
     return [
-        { id: "el_1", type: "box", x: 0, y: 0, w: 100, h: 420, z: 1, bgColor: "#09090b", radius: 0 },
-        { id: "el_2", type: "text", x: 6, y: 65, w: 48, h: 90, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 42, color: "#ffffff", bold: true, align: "left" },
-        { id: "el_3", type: "text", x: 6, y: 165, w: 46, h: 70, z: 2, text: "Smart tech and lifestyle essentials built for value and performance.", fontFamily: "Poppins", fontSize: 16, color: "#d1d5db", bold: false, align: "left" },
-        { id: "el_4", type: "button", x: 6, y: 255, w: 18, h: 48, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15 },
-        { id: "el_5", type: "media", x: 56, y: 45, w: 38, h: 310, z: 2, mediaUrl: "" },
-        { id: "el_6", type: "icon", x: 10, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-truck-fast", color: "#2563EB", fontSize: 34 },
-        { id: "el_7", type: "text", x: 5, y: 520, w: 18, h: 55, z: 2, text: "FREE DELIVERY\nDelivered to Doorstep", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
-        { id: "el_8", type: "icon", x: 34, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-shield-halved", color: "#2563EB", fontSize: 34 },
-        { id: "el_9", type: "text", x: 29, y: 520, w: 18, h: 55, z: 2, text: "SECURE PAYMENT\nSafe UPI & COD", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
-        { id: "el_10", type: "icon", x: 58, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-award", color: "#2563EB", fontSize: 34 },
-        { id: "el_11", type: "text", x: 53, y: 520, w: 18, h: 55, z: 2, text: "PREMIUM QUALITY\nQuality You Can Trust", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
-        { id: "el_12", type: "icon", x: 82, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-bolt", color: "#2563EB", fontSize: 34 },
-        { id: "el_13", type: "text", x: 77, y: 520, w: 18, h: 55, z: 2, text: "EXPRESS DISPATCH\nFast Delivery India", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" }
+        { id: "el_1", type: "box", x: 0, y: 0, w: 100, h: 420, z: 1, bgColor: "#09090b", radius: 0, opacity: 100 },
+        { id: "el_2", type: "text", x: 6, y: 65, w: 48, h: 90, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 42, color: "#ffffff", bold: true, align: "left", opacity: 100 },
+        { id: "el_3", type: "text", x: 6, y: 165, w: 46, h: 70, z: 2, text: "Smart tech and lifestyle essentials built for value and performance.", fontFamily: "Poppins", fontSize: 16, color: "#d1d5db", bold: false, align: "left", opacity: 100 },
+        { id: "el_4", type: "button", x: 6, y: 255, w: 18, h: 48, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15, radius: 8, opacity: 100 },
+        { id: "el_5", type: "media", x: 56, y: 45, w: 38, h: 310, z: 2, mediaUrl: "", radius: 12, opacity: 100 },
+        { id: "el_6", type: "icon", x: 10, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-truck-fast", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_7", type: "text", x: 5, y: 520, w: 18, h: 55, z: 2, text: "FREE DELIVERY\nDelivered to Doorstep", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 },
+        { id: "el_8", type: "icon", x: 34, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-shield-halved", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_9", type: "text", x: 29, y: 520, w: 18, h: 55, z: 2, text: "SECURE PAYMENT\nSafe UPI & COD", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 },
+        { id: "el_10", type: "icon", x: 58, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-award", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_11", type: "text", x: 53, y: 520, w: 18, h: 55, z: 2, text: "PREMIUM QUALITY\nQuality You Can Trust", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 },
+        { id: "el_12", type: "icon", x: 82, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-bolt", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_13", type: "text", x: 77, y: 520, w: 18, h: 55, z: 2, text: "EXPRESS DISPATCH\nFast Delivery India", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 }
     ];
 }
 
 function drawCanvas(items, catsList, prodsList) {
     const canvas = document.getElementById("freeCanvasRender");
     canvas.innerHTML = items.map(function(el) {
+        if (el.hidden) return "";
         if (el.fontFamily) loadGoogleFont(el.fontFamily);
-        const posStyle = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + (el.h ? el.h + "px" : "auto") + "; z-index:" + (el.z || 1) + ";";
+        const op = (el.opacity !== undefined ? el.opacity : 100) / 100;
+        const sh = el.shadow ? "box-shadow:0 12px 28px rgba(0,0,0,0.18);" : "";
+        const posStyle = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + (el.h ? el.h + "px" : "auto") + "; z-index:" + (el.z || 1) + "; opacity:" + op + ";";
 
         if (el.type === "text") {
             const safeTxt = String(el.text || "").replace(/\n/g, "<br>");
@@ -139,13 +148,13 @@ function drawCanvas(items, catsList, prodsList) {
             return '<div class="free-item" style="' + posStyle + '"><div class="free-icon" style="color:' + (el.color || '#2563EB') + '; font-size:' + (el.fontSize || 36) + 'px;"><i class="' + (el.iconClass || 'fa-solid fa-star') + '"></i></div></div>';
         }
         if (el.type === "media") {
-            return '<div class="free-item" style="' + posStyle + '">' + renderMedia(el.mediaUrl) + '</div>';
+            return '<div class="free-item" style="' + posStyle + sh + ' border-radius:' + (el.radius || 10) + 'px;">' + renderMedia(el.mediaUrl, el.radius) + '</div>';
         }
         if (el.type === "button") {
-            return '<div class="free-item" style="' + posStyle + '"><a href="' + (el.link || 'catalog.html') + '" class="free-btn" style="background:' + (el.bgColor || 'var(--accent)') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 15) + 'px;">' + (el.text || 'SHOP NOW') + '</a></div>';
+            return '<div class="free-item" style="' + posStyle + '"><a href="' + (el.link || 'catalog.html') + '" class="free-btn" style="background:' + (el.bgColor || 'var(--accent)') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 15) + 'px; border-radius:' + (el.radius || 8) + 'px; ' + sh + '">' + (el.text || 'SHOP NOW') + '</a></div>';
         }
         if (el.type === "box") {
-            return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px;"></div>';
+            return '<div class="free-item" style="' + posStyle + ' background:' + (el.bgColor || '#f3f4f6') + '; border-radius:' + (el.radius || 12) + 'px; ' + sh + '"></div>';
         }
         if (el.type === "catalogs") {
             return '<div class="free-item" style="' + posStyle + ' overflow-y:auto;"><h3 style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 22) + 'px; color:' + (el.color || '#111827') + '; margin-bottom:12px;">' + (el.text || 'Shop by Category') + '</h3><div class="cat-grid" style="margin:0;">' +
