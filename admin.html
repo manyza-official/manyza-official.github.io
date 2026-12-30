@@ -3,27 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MANYZA Studio | Free-Form Wix Visual Editor</title>
-<link rel="stylesheet" href="https://cloudflare.com">
+<title>MANYZA Studio | Exact Wix Visual Editor</title>
+<link id="adminFaLink" rel="stylesheet">
 <style>
 :root { --accent: #2563EB; --panel: #ffffff; --border: #e2e8f0; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
 body { background: #cbd5e1; color: #111827; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-/* TOP STUDIO BAR */
-.studio-topbar { height: 56px; background: #000; color: #fff; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #222; flex-shrink: 0; z-index: 1000; }
-.brand-area { display: flex; align-items: center; gap: 12px; }
-.brand-area h1 { font-size: 15px; letter-spacing: 1.5px; font-weight: 800; }
-.main-nav { display: flex; gap: 5px; background: #18181b; padding: 4px; border-radius: 8px; }
-.nav-pill { padding: 6px 12px; border: none; background: transparent; color: #a1a1aa; font-size: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-.nav-pill.active { background: #2563EB; color: #fff; }
-.top-actions { display: flex; align-items: center; gap: 8px; }
-.publish-btn { background: #16a34a; color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-.publish-btn:disabled { opacity: 0.6; }
-.view-link { color: #d1d5db; text-decoration: none; font-size: 12px; padding: 6px 10px; border: 1px solid #374151; border-radius: 6px; }
-.logout-btn { background: #1f2937; color: #f87171; border: 1px solid #374151; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
+/* WIX TOP STUDIO HEADER */
+.wix-topbar { height: 54px; background: #0f172a; color: #fff; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1e293b; flex-shrink: 0; z-index: 1000; }
+.wix-left-tools, .wix-center-tools, .wix-right-tools { display: flex; align-items: center; gap: 8px; }
+.brand-badge { font-weight: 900; font-size: 14px; letter-spacing: 1.5px; color: #60a5fa; margin-right: 8px; }
+.tool-icon-btn { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.tool-icon-btn:hover { background: #334155; color: #fff; }
+.tool-icon-btn.active { background: #2563EB; border-color: #3b82f6; color: #fff; }
+.tool-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.publish-btn { background: #16a34a; color: #fff; border: none; padding: 7px 15px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.publish-btn:hover { background: #15803d; }
 
-/* LOGIN */
+/* LOGIN OVERLAY */
 .login-screen { position: fixed; inset: 0; background: #09090b; display: flex; align-items: center; justify-content: center; z-index: 5000; }
 .login-box { background: #fff; padding: 32px; border-radius: 14px; width: 350px; text-align: center; }
 
@@ -32,123 +30,78 @@ body { background: #cbd5e1; color: #111827; height: 100vh; display: flex; flex-d
 .tab-view { display: none; width: 100%; height: 100%; }
 .tab-view.active { display: flex; }
 
-/* LEFT DOCK */
-.left-dock { width: 235px; background: var(--panel); border-right: 1px solid var(--border); padding: 14px; overflow-y: auto; flex-shrink: 0; }
+/* WIX LEFT ICON RAIL + EXPANDABLE DRAWER */
+.wix-rail { width: 64px; background: #1e293b; color: #94a3b8; display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 10px; flex-shrink: 0; }
+.rail-btn { width: 50px; height: 50px; border-radius: 10px; border: none; background: transparent; color: #94a3b8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; }
+.rail-btn i { font-size: 17px; }
+.rail-btn.active, .rail-btn:hover { background: #2563EB; color: #fff; }
+
+.left-drawer { width: 245px; background: #fff; border-right: 1px solid var(--border); padding: 14px; overflow-y: auto; flex-shrink: 0; }
 .dock-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; font-weight: 800; margin-bottom: 10px; }
-.add-el-btn { width: 100%; padding: 10px 12px; margin-bottom: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1e293b; }
+.add-el-btn { width: 100%; padding: 9px 11px; margin-bottom: 7px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: #1e293b; }
 .add-el-btn:hover { border-color: #2563EB; background: #eff6ff; color: #2563EB; }
-.add-el-btn i { color: #2563EB; width: 18px; text-align: center; }
+.add-el-btn i { color: #2563EB; width: 16px; text-align: center; }
 
-/* FREE-FORM CANVAS WRAPPER WITH SITE HEADER PREVIEW */
-.canvas-scroll { flex: 1; overflow: auto; padding: 24px; display: flex; justify-content: center; align-items: flex-start; }
-.site-shell-preview {
-    width: 100%;
-    max-width: 1100px;
-    background: #ffffff;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: max-width 0.3s ease;
-}
-.site-shell-preview.mobile-preview {
-    max-width: 390px;
-}
-@media (max-width: 850px) {
-    body { height: auto; overflow-y: auto; }
-    .studio-topbar { flex-wrap: wrap; height: auto; padding: 10px; gap: 8px; }
-    .workspace { flex-direction: column; overflow: visible; }
-    .left-dock, .right-inspector { width: 100%; height: auto; border: none; border-bottom: 1px solid #cbd5e1; }
-    .canvas-scroll { padding: 10px; }
-    .site-shell-preview { max-width: 100%; }
-}
+/* LAYERS LIST */
+.layer-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; font-size: 12px; cursor: pointer; background: #f8fafc; }
+.layer-row.active { border-color: #2563EB; background: #eff6ff; font-weight: bold; }
+.layer-actions button { background: none; border: none; color: #64748b; cursor: pointer; padding: 2px 5px; }
 
-.preview-top-banner { background: #000000; padding: 8px 15px 4px; text-align: center; }
+/* FREE-FORM CANVAS */
+.canvas-scroll { flex: 1; overflow: auto; padding: 22px; display: flex; justify-content: center; align-items: flex-start; }
+.site-shell-preview { width: 100%; max-width: 1100px; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.22); border-radius: 10px; overflow: hidden; transition: max-width 0.25s ease; }
+.site-shell-preview.mobile-preview { max-width: 390px; }
+.preview-top-banner { background: #000; padding: 8px 15px 4px; text-align: center; }
 .preview-top-banner img { max-height: 62px; }
-.preview-navbar { background: #0b0b0b; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; }
-.preview-nav-brand { font-size: 18px; font-weight: 900; letter-spacing: 2px; }
-.preview-nav-links { display: flex; gap: 16px; align-items: center; font-size: 13px; font-weight: 600; }
-.preview-orders-pill { background: var(--accent); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.preview-navbar { background: #0b0b0b; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+.preview-orders-pill { background: var(--accent); color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
 
-.wix-board {
-    position: relative;
-    width: 100%;
-    height: 850px;
-    background: #ffffff;
-    overflow: hidden;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-    background-size: 20px 20px;
-}
+.wix-board { position: relative; width: 100%; height: 850px; background: #ffffff; overflow: hidden; }
+.wix-board.show-grid { background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 20px 20px; }
 
-/* DRAGGABLE & RESIZABLE FREE ELEMENT */
-.drag-node {
-    position: absolute;
-    cursor: grab;
-    user-select: none;
-    border: 1.5px dashed transparent;
-    transition: border-color 0.15s;
-}
+/* WIX PINK SNAP GUIDES */
+.snap-line-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; background: #ec4899; z-index: 9999; display: none; pointer-events: none; }
+.snap-line-h { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: #ec4899; z-index: 9999; display: none; pointer-events: none; }
+
+/* DRAGGABLE ELEMENT */
+.drag-node { position: absolute; cursor: grab; user-select: none; border: 1.5px dashed transparent; }
 .drag-node:hover { border-color: #93c5fd; }
 .drag-node.active-node { border: 2px solid #2563EB; }
-.drag-node:active { cursor: grabbing; }
+.drag-node.locked-node { cursor: not-allowed; }
 
-.node-toolbar {
-    position: absolute;
-    top: -28px;
-    left: 0;
-    background: #2563EB;
-    color: #fff;
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 5px;
-    display: none;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-    z-index: 999;
-}
+.node-toolbar { position: absolute; top: -28px; left: 0; background: #2563EB; color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 5px; display: none; align-items: center; gap: 7px; white-space: nowrap; z-index: 999; }
 .drag-node.active-node .node-toolbar { display: flex; }
 .node-del { background: #dc2626; border: none; color: #fff; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 10px; }
+.node-dup { background: #0f172a; border: none; color: #fff; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 10px; }
 
-/* RESIZE HANDLE */
-.resize-handle {
-    position: absolute;
-    right: -6px;
-    bottom: -6px;
-    width: 14px;
-    height: 14px;
-    background: #2563EB;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    cursor: nwse-resize;
-    display: none;
-    z-index: 999;
-}
+.resize-handle { position: absolute; right: -6px; bottom: -6px; width: 14px; height: 14px; background: #2563EB; border: 2px solid #fff; border-radius: 50%; cursor: nwse-resize; display: none; z-index: 999; }
 .drag-node.active-node .resize-handle { display: block; }
 
 .node-content { width: 100%; height: 100%; overflow: hidden; }
-.node-content img, .node-content video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; pointer-events: none; }
-.node-btn-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; }
+.node-content img, .node-content video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.node-btn-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
 .node-icon-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 
-/* RIGHT INSPECTOR & VECTOR ICON / FONT PICKERS */
-.right-inspector { width: 320px; background: var(--panel); border-left: 1px solid var(--border); padding: 15px; overflow-y: auto; flex-shrink: 0; }
-.picker-box { border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 8px; margin-bottom: 10px; }
-.picker-scroll { max-height: 145px; overflow-y: auto; border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; margin-top: 6px; }
-.font-row { padding: 6px 10px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f5f9; }
+/* RIGHT INSPECTOR */
+.right-inspector { width: 315px; background: var(--panel); border-left: 1px solid var(--border); padding: 14px; overflow-y: auto; flex-shrink: 0; }
+.coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.picker-box { border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 7px; margin-bottom: 8px; }
+.picker-scroll { max-height: 135px; overflow-y: auto; border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; margin-top: 5px; }
+.font-row { padding: 6px 9px; font-size: 12px; cursor: pointer; border-bottom: 1px solid #f1f5f9; }
 .font-row:hover, .font-row.sel { background: #eff6ff; color: #2563EB; font-weight: bold; }
-.icon-grid-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; }
-.icon-cell { padding: 8px 4px; border: 1px solid #e2e8f0; border-radius: 6px; text-align: center; cursor: pointer; font-size: 16px; color: #1e293b; background: #fff; }
-.icon-cell:hover, .icon-cell.sel { border-color: #2563EB; background: #eff6ff; color: #2563EB; }
-.icon-cell span { display: block; font-size: 9px; margin-top: 3px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon-grid-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; }
+.icon-cell { padding: 7px 3px; border: 1px solid #e2e8f0; border-radius: 5px; text-align: center; cursor: pointer; font-size: 15px; background: #fff; }
+.icon-cell.sel, .icon-cell:hover { border-color: #2563EB; background: #eff6ff; color: #2563EB; }
+.icon-cell span { display: block; font-size: 9px; margin-top: 2px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* MANAGER TABS */
-.manager-scroll { flex: 1; overflow-y: auto; padding: 22px; }
-.manager-container { max-width: 920px; margin: 0 auto 50px; }
+/* STORE MANAGER TABS */
+.manager-scroll { flex: 1; overflow-y: auto; padding: 20px; }
+.manager-container { max-width: 900px; margin: 0 auto 50px; }
 .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 18px; border: 1px solid #e5e7eb; }
 .card-title { font-size: 16px; font-weight: bold; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-label { display: block; font-size: 11px; font-weight: 700; color: #374151; margin: 8px 0 4px; text-transform: uppercase; }
-.inp, .txt, .sel { width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 13px; margin-bottom: 8px; outline: none; background: #fff; }
+label { display: block; font-size: 11px; font-weight: 700; color: #374151; margin: 7px 0 3px; text-transform: uppercase; }
+.inp, .txt, .sel { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; margin-bottom: 7px; outline: none; background: #fff; }
 .primary-btn { width: 100%; padding: 12px; background: #2563EB; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
 .gallery-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .thumb-box { position: relative; width: 75px; height: 75px; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
@@ -159,90 +112,86 @@ label { display: block; font-size: 11px; font-weight: 700; color: #374151; margi
 .item-left img { width: 55px; height: 55px; object-fit: cover; border-radius: 6px; }
 .edit-btn { padding: 6px 10px; border: none; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; background: #e0e7ff; color: #1d4ed8; }
 .del-btn { padding: 6px 10px; border: none; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; background: #fee2e2; color: #b91c1c; }
+
+@media (max-width: 850px) {
+    body { height: auto; overflow-y: auto; }
+    .wix-topbar { flex-wrap: wrap; height: auto; padding: 8px; gap: 6px; }
+    .workspace { flex-direction: column; overflow: visible; }
+    .wix-rail { width: 100%; flex-direction: row; justify-content: center; padding: 6px; }
+    .left-drawer, .right-inspector { width: 100%; height: auto; }
+    .canvas-scroll { padding: 10px; }
+}
 </style>
 </head>
 <body>
 
 <div class="login-screen" id="loginScreen">
     <div class="login-box">
-        <h2 style="margin-bottom:6px;">MANYZA FREE-FORM STUDIO</h2>
-        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">Enter Admin PIN to drag &amp; design freely</p>
+        <h2 style="margin-bottom:6px;">MANYZA WIX STUDIO</h2>
+        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">Enter Admin PIN to open full visual editor</p>
         <input type="password" id="pinInput" class="inp" placeholder="Admin PIN" style="text-align:center; font-size:18px; letter-spacing:4px;">
-        <button type="button" class="primary-btn" onclick="unlockStudio()">Launch Studio</button>
+        <button type="button" class="primary-btn" onclick="unlockStudio()">Open Wix Studio</button>
     </div>
 </div>
 
-<header class="studio-topbar">
-    <div class="brand-area">
-        <h1><i class="fa-solid fa-up-down-left-right" style="color:#3b82f6;"></i> MANYZA STUDIO</h1>
-        <div class="main-nav">
-            <button type="button" class="nav-pill active" onclick="switchWorkspace('editorView', this)"><i class="fa-solid fa-paintbrush"></i> Free Canvas</button>
-            <button type="button" class="nav-pill" onclick="switchWorkspace('productsTab', this)"><i class="fa-solid fa-box"></i> Products</button>
-            <button type="button" class="nav-pill" onclick="switchWorkspace('catalogsTab', this)"><i class="fa-solid fa-folder"></i> Catalogs</button>
-            <button type="button" class="nav-pill" onclick="switchWorkspace('ordersTab', this)"><i class="fa-solid fa-receipt"></i> Orders</button>
-            <button type="button" class="nav-pill" onclick="switchWorkspace('policiesTab', this)"><i class="fa-solid fa-file-shield"></i> Policies</button>
-        </div>
+<!-- WIX TOP BAR -->
+<header class="wix-topbar">
+    <div class="wix-left-tools">
+        <span class="brand-badge">MANYZA WIX</span>
+        <button type="button" class="tool-icon-btn active" onclick="switchWorkspace('editorView', this)"><i class="fa-solid fa-paintbrush"></i> Editor</button>
+        <button type="button" class="tool-icon-btn" onclick="switchWorkspace('productsTab', this)"><i class="fa-solid fa-box"></i> Products</button>
+        <button type="button" class="tool-icon-btn" onclick="switchWorkspace('catalogsTab', this)"><i class="fa-solid fa-folder"></i> Catalogs</button>
+        <button type="button" class="tool-icon-btn" onclick="switchWorkspace('ordersTab', this)"><i class="fa-solid fa-receipt"></i> Orders</button>
+        <button type="button" class="tool-icon-btn" onclick="switchWorkspace('policiesTab', this)"><i class="fa-solid fa-file-shield"></i> Policies</button>
     </div>
-    <div class="top-actions">
-        <a href="index.html" target="_blank" class="view-link">Live Site ↗</a>
-        <button type="button" class="publish-btn" id="pubBtn" onclick="publishFreeCanvas()"><i class="fa-solid fa-rocket"></i> Publish Live</button>
-        <button type="button" class="logout-btn" onclick="logoutAdmin()">Logout</button>
-    </div>
-            <div style="display:flex; background:#18181b; border-radius:6px; padding:3px;">
-            <button type="button" id="btnDeskMode" onclick="setStudioMode('desktop')" style="background:#3f3f46; color:#fff; border:none; padding:5px 9px; border-radius:4px; cursor:pointer;" title="Desktop View"><i class="fa-solid fa-desktop"></i></button>
-            <button type="button" id="btnMobMode" onclick="setStudioMode('mobile')" style="background:none; color:#a1a1aa; border:none; padding:5px 9px; border-radius:4px; cursor:pointer;" title="Mobile View"><i class="fa-solid fa-mobile-screen"></i></button>
-        </div>
 
+    <div class="wix-center-tools">
+        <button type="button" class="tool-icon-btn" id="btnUndo" onclick="undoCanvas()" title="Undo" disabled><i class="fa-solid fa-rotate-left"></i></button>
+        <button type="button" class="tool-icon-btn" id="btnRedo" onclick="redoCanvas()" title="Redo" disabled><i class="fa-solid fa-rotate-right"></i></button>
+        <button type="button" class="tool-icon-btn active" id="btnGrid" onclick="toggleGrid()" title="Toggle Grid"><i class="fa-solid fa-border-all"></i></button>
+        <button type="button" class="tool-icon-btn active" id="btnDeskMode" onclick="setStudioMode('desktop')" title="Desktop View"><i class="fa-solid fa-desktop"></i></button>
+        <button type="button" class="tool-icon-btn" id="btnMobMode" onclick="setStudioMode('mobile')" title="Mobile View"><i class="fa-solid fa-mobile-screen"></i></button>
+    </div>
+
+    <div class="wix-right-tools">
+        <a href="index.html" target="_blank" class="tool-icon-btn" style="text-decoration:none;">Preview ↗</a>
+        <button type="button" class="publish-btn" id="pubBtn" onclick="publishFreeCanvas()"><i class="fa-solid fa-rocket"></i> Publish</button>
+        <button type="button" class="tool-icon-btn" style="color:#f87171;" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
 </header>
 
 <div class="workspace">
-    <!-- TAB 1: FREE-FORM WIX CANVAS -->
+    <!-- TAB 1: WIX VISUAL STUDIO -->
     <div id="editorView" class="tab-view active">
-        <aside class="left-dock">
-            <div class="dock-title">+ Add Free Element</div>
-            <button type="button" class="add-el-btn" onclick="addFreeItem('text')"><i class="fa-solid fa-font"></i> Add Text / Heading</button>
-            <button type="button" class="add-el-btn" onclick="addFreeItem('icon')"><i class="fa-solid fa-icons"></i> Add Vector Art Icon</button>
-            <button type="button" class="add-el-btn" onclick="addFreeItem('media')"><i class="fa-solid fa-photo-film"></i> Add Photo / Video</button>
-            <button type="button" class="add-el-btn" onclick="addFreeItem('button')"><i class="fa-solid fa-square-plus"></i> Add Action Button</button>
-            <button type="button" class="add-el-btn" onclick="addFreeItem('box')"><i class="fa-solid fa-vector-square"></i> Add Background Box</button>
-            <button type="button" class="add-el-btn" onclick="addFreeItem('catalogs')"><i class="fa-solid fa-th-large"></i> Add Category Grid</button>
-<button type="button" class="add-el-btn" onclick="addFreeItem('products')"><i class="fa-solid fa-bag-shopping"></i> Add Products Grid</button>
+        <nav class="wix-rail">
+            <button type="button" class="rail-btn active" onclick="openLeftDrawer('add', this)"><i class="fa-solid fa-circle-plus"></i>Add</button>
+            <button type="button" class="rail-btn" onclick="openLeftDrawer('strips', this)"><i class="fa-solid fa-layer-group"></i>Strips</button>
+            <button type="button" class="rail-btn" onclick="openLeftDrawer('layers', this)"><i class="fa-solid fa-bars-staggered"></i>Layers</button>
+            <button type="button" class="rail-btn" onclick="openLeftDrawer('theme', this)"><i class="fa-solid fa-palette"></i>Theme</button>
+        </nav>
 
-
-            <div class="dock-title" style="margin-top:18px;">Canvas Settings</div>
-            <label>Canvas Background</label>
-            <input type="color" id="canvasBgColor" value="#ffffff" style="width:100%; height:34px; border:none; cursor:pointer;" oninput="updateCanvasStyle()">
-            <label>Canvas Height (px)</label>
-            <input type="number" id="canvasHeightInp" class="inp" value="850" min="400" max="3000" step="50" oninput="updateCanvasStyle()">
-            <label>Brand Accent Color</label>
-            <input type="color" id="globalAccentColor" value="#2563EB" style="width:100%; height:34px; border:none; cursor:pointer;" oninput="updateAccentPreview(this.value)">
-
-            <p style="font-size:11px; color:#64748b; margin-top:12px; line-height:1.5;">
-                ✋ <b>Drag anywhere:</b> Click &amp; drag any item or icon to place it wherever you want.<br>
-                ↘️ <b>Resize:</b> Drag the blue dot at the bottom-right corner.
-            </p>
-        </aside>
+        <aside class="left-drawer" id="leftDrawerContent"></aside>
 
         <main class="canvas-scroll">
-            <div class="site-shell-preview">
+            <div class="site-shell-preview" id="siteShell">
                 <div class="preview-top-banner"><img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA"></div>
                 <div class="preview-navbar">
-                    <span class="preview-nav-brand">MANYZA</span>
-                    <div class="preview-nav-links">
-                        <span>Home</span>
-                        <span>Shop</span>
+                    <span style="font-weight:900;letter-spacing:2px;">MANYZA</span>
+                    <div style="display:flex;gap:15px;align-items:center;font-size:13px;">
+                        <span>Home</span><span>Shop</span>
                         <span class="preview-orders-pill"><i class="fa-solid fa-box"></i> My Orders</span>
                     </div>
                 </div>
-                <div class="wix-board" id="wixBoard"></div>
+                <div class="wix-board show-grid" id="wixBoard">
+                    <div class="snap-line-v" id="snapV"></div>
+                    <div class="snap-line-h" id="snapH"></div>
+                </div>
             </div>
         </main>
 
         <aside class="right-inspector">
-            <div class="dock-title">Properties (Fonts &amp; Vector Art)</div>
-            <div id="inspectorBox">
-                <p style="font-size:13px; color:#64748b; margin-top:15px;">Click any text, icon, photo, or video on the board to customize it.</p>
-            </div>
+            <div class="dock-title">Wix Inspector</div>
+            <div id="inspectorBox"><p style="font-size:13px;color:#64748b;">Click any element on the page to edit. Double-click text to type directly.</p></div>
         </aside>
     </div>
 
@@ -316,8 +265,8 @@ label { display: block; font-size: 11px; font-weight: 700; color: #374151; margi
         </div></div>
     </div>
 </div>
-
-<script>
+    <script>
+document.getElementById("adminFaLink").href = "https://cloudflare.com";
 const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
 
 const VECTOR_ICONS_LIST = [
@@ -376,6 +325,14 @@ let adminPin = "";
 let freeItems = [];
 let activeIdx = -1;
 let pendingUploads = {};
+let undoStack = [];
+let redoStack = [];
+let currentDrawer = "add";
+let canvasBgState = "#ffffff";
+let canvasHeightState = 850;
+let accentColorState = "#2563EB";
+let policyState = { return: "", shipping: "", privacy: "", terms: "" };
+
 let allProducts = [];
 let allCatalogs = [];
 let allOrders = [];
@@ -384,69 +341,552 @@ let newProductImagesBase64 = [];
 let catalogImageBase64 = "";
 let existingCatalogImage = "";
 
+function saveHistory() {
+    undoStack.push(JSON.stringify(freeItems));
+    if (undoStack.length > 30) undoStack.shift();
+    redoStack = [];
+    updateHistoryBtns();
+}
+function updateHistoryBtns() {
+    document.getElementById("btnUndo").disabled = undoStack.length === 0;
+    document.getElementById("btnRedo").disabled = redoStack.length === 0;
+}
+function undoCanvas() {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify(freeItems));
+    freeItems = JSON.parse(undoStack.pop());
+    activeIdx = -1;
+    updateHistoryBtns();
+    renderBoard();
+}
+function redoCanvas() {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify(freeItems));
+    freeItems = JSON.parse(redoStack.pop());
+    activeIdx = -1;
+    updateHistoryBtns();
+    renderBoard();
+}
+
+function toggleGrid() {
+    const b = document.getElementById("wixBoard");
+    const btn = document.getElementById("btnGrid");
+    b.classList.toggle("show-grid");
+    btn.classList.toggle("active");
+}
+
 function unlockStudio() {
     const val = document.getElementById("pinInput").value.trim();
-    if (!val) {
-        alert("Please enter your Admin PIN");
-        return;
-    }
+    if (!val) return alert("Enter Admin PIN");
     adminPin = val;
     sessionStorage.setItem("MANYZA_ADMIN_PIN", adminPin);
     startStudio();
 }
-
 function logoutAdmin() {
     sessionStorage.removeItem("MANYZA_ADMIN_PIN");
     location.reload();
 }
-
 async function startStudio() {
     document.getElementById("loginScreen").style.display = "none";
+    openLeftDrawer("add", document.querySelector(".rail-btn"));
     await Promise.all([loadCanvasSettings(), loadCatalogs(), loadProducts()]);
     renderBoard();
     if (freeItems.length > 0) selectNode(0);
 }
-
 window.addEventListener("DOMContentLoaded", function() {
     const saved = sessionStorage.getItem("MANYZA_ADMIN_PIN");
-    if (saved) {
-        adminPin = saved;
-        startStudio();
-    }
+    if (saved) { adminPin = saved; startStudio(); }
 });
 
 function switchWorkspace(tabId, btn) {
     document.querySelectorAll(".tab-view").forEach(function(p) { p.classList.remove("active"); });
-    document.querySelectorAll(".nav-pill").forEach(function(b) { b.classList.remove("active"); });
+    document.querySelectorAll(".wix-left-tools .tool-icon-btn").forEach(function(b) { b.classList.remove("active"); });
     document.getElementById(tabId).classList.add("active");
     btn.classList.add("active");
     if (tabId === "ordersTab" && !allOrders.length) loadOrders();
 }
 
 function setStudioMode(mode) {
-    const shell = document.querySelector(".site-shell-preview");
-    const dBtn = document.getElementById("btnDeskMode");
-    const mBtn = document.getElementById("btnMobMode");
-    if (!shell) return;
-    if (mode === "mobile") {
-        shell.classList.add("mobile-preview");
-        if (mBtn) { mBtn.style.background = "#3f3f46"; mBtn.style.color = "#fff"; }
-        if (dBtn) { dBtn.style.background = "none"; dBtn.style.color = "#a1a1aa"; }
-    } else {
-        shell.classList.remove("mobile-preview");
-        if (dBtn) { dBtn.style.background = "#3f3f46"; dBtn.style.color = "#fff"; }
-        if (mBtn) { mBtn.style.background = "none"; mBtn.style.color = "#a1a1aa"; }
+    const shell = document.getElementById("siteShell");
+    document.getElementById("btnDeskMode").classList.toggle("active", mode === "desktop");
+    document.getElementById("btnMobMode").classList.toggle("active", mode === "mobile");
+    shell.classList.toggle("mobile-preview", mode === "mobile");
+}
+
+function openLeftDrawer(mode, btn) {
+    currentDrawer = mode;
+    if (btn) {
+        document.querySelectorAll(".rail-btn").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+    }
+    const box = document.getElementById("leftDrawerContent");
+    if (mode === "add") {
+        box.innerHTML = '<div class="dock-title">+ Add Elements</div>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'text\')"><i class="fa-solid fa-font"></i> Text / Heading</button>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'icon\')"><i class="fa-solid fa-icons"></i> Vector Art Icon</button>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'media\')"><i class="fa-solid fa-photo-film"></i> Photo / Video</button>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'button\')"><i class="fa-solid fa-square-plus"></i> Action Button</button>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'box\')"><i class="fa-solid fa-vector-square"></i> Box / Strip Shape</button>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'catalogs\')"><i class="fa-solid fa-th-large"></i> Category Grid</button>' +
+            '<button type="button" class="add-el-btn" onclick="addFreeItem(\'products\')"><i class="fa-solid fa-bag-shopping"></i> Products Grid</button>';
+    } else if (mode === "strips") {
+        box.innerHTML = '<div class="dock-title">Ready-Made Strips</div>' +
+            '<button type="button" class="add-el-btn" onclick="insertStrip(\'promo\')"><i class="fa-solid fa-bullhorn"></i> Top Offer Banner Strip</button>' +
+            '<button type="button" class="add-el-btn" onclick="insertStrip(\'hero\')"><i class="fa-solid fa-star"></i> Dark Hero Showcase Strip</button>' +
+            '<button type="button" class="add-el-btn" onclick="insertStrip(\'trust\')"><i class="fa-solid fa-shield-halved"></i> 4 Trust Badges Strip</button>';
+    } else if (mode === "layers") {
+        renderLayersDrawer();
+    } else if (mode === "theme") {
+        box.innerHTML = '<div class="dock-title">Page &amp; Theme</div>' +
+            '<label>Canvas Background</label><input type="color" value="' + canvasBgState + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="canvasBgState=this.value;applyCanvasStyle()">' +
+            '<label>Canvas Height (px)</label><input type="number" class="inp" value="' + canvasHeightState + '" min="400" max="3500" step="50" oninput="canvasHeightState=Number(this.value)||850;applyCanvasStyle()">' +
+            '<label>Brand Accent Color</label><input type="color" value="' + accentColorState + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="accentColorState=this.value;document.documentElement.style.setProperty(\'--accent\',this.value)">';
     }
 }
 
-function updateAccentPreview(color) {
-    document.documentElement.style.setProperty("--accent", color);
+function renderLayersDrawer() {
+    const box = document.getElementById("leftDrawerContent");
+    if (!box || currentDrawer !== "layers") return;
+    let html = '<div class="dock-title">Page Layers (' + freeItems.length + ')</div>';
+    for (let i = freeItems.length - 1; i >= 0; i--) {
+        const el = freeItems[i];
+        const label = el.type === "text" ? (el.text || "Text").slice(0, 16) : el.type.toUpperCase();
+        html += '<div class="layer-row ' + (i === activeIdx ? 'active' : '') + '" onclick="selectNode(' + i + ')">' +
+            '<span>' + label + '</span>' +
+            '<div class="layer-actions">' +
+            '<button type="button" onclick="toggleLock(event,' + i + ')" title="Lock"><i class="fa-solid ' + (el.locked ? 'fa-lock' : 'fa-lock-open') + '"></i></button>' +
+            '<button type="button" onclick="toggleHide(event,' + i + ')" title="Hide"><i class="fa-solid ' + (el.hidden ? 'fa-eye-slash' : 'fa-eye') + '"></i></button>' +
+            '</div></div>';
+    }
+    box.innerHTML = html;
 }
 
-function updateCanvasStyle() {
+function toggleLock(e, idx) {
+    e.stopPropagation();
+    saveHistory();
+    freeItems[idx].locked = !freeItems[idx].locked;
+    renderBoard();
+    renderLayersDrawer();
+}
+function toggleHide(e, idx) {
+    e.stopPropagation();
+    saveHistory();
+    freeItems[idx].hidden = !freeItems[idx].hidden;
+    renderBoard();
+    renderLayersDrawer();
+}
+
+function applyCanvasStyle() {
     const board = document.getElementById("wixBoard");
-    board.style.backgroundColor = document.getElementById("canvasBgColor").value;
-    board.style.height = (document.getElementById("canvasHeightInp").value || 850) + "px";
+    board.style.backgroundColor = canvasBgState;
+    board.style.height = canvasHeightState + "px";
+}
+
+function insertStrip(type) {
+    saveHistory();
+    const baseY = 40;
+    const t = Date.now();
+    if (type === "promo") {
+        freeItems.push({ id: "el_" + t, type: "box", x: 0, y: 0, w: 100, h: 42, z: 10, bgColor: "#2563EB", radius: 0, opacity: 100 });
+        freeItems.push({ id: "el_" + (t + 1), type: "text", x: 10, y: 10, w: 80, h: 26, z: 11, text: "🎉 FREE EXPRESS DELIVERY ACROSS INDIA | LIMITED OFFER", fontFamily: "Poppins", fontSize: 14, color: "#ffffff", bold: true, align: "center", opacity: 100 });
+    } else if (type === "hero") {
+        freeItems.push({ id: "el_" + t, type: "box", x: 0, y: baseY, w: 100, h: 380, z: 1, bgColor: "#09090b", radius: 0, opacity: 100 });
+        freeItems.push({ id: "el_" + (t + 1), type: "text", x: 6, y: baseY + 55, w: 48, h: 85, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 40, color: "#ffffff", bold: true, align: "left", opacity: 100 });
+        freeItems.push({ id: "el_" + (t + 2), type: "button", x: 6, y: baseY + 180, w: 18, h: 46, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15, radius: 8, opacity: 100 });
+        freeItems.push({ id: "el_" + (t + 3), type: "media", x: 56, y: baseY + 35, w: 38, h: 300, z: 2, mediaUrl: "", radius: 12, opacity: 100 });
+    } else if (type === "trust") {
+        const badges = [
+            { icon: "fa-solid fa-truck-fast", txt: "FREE DELIVERY\nDoorstep Shipping", x: 6 },
+            { icon: "fa-solid fa-shield-halved", txt: "SECURE PAYMENT\nSafe UPI & COD", x: 30 },
+            { icon: "fa-solid fa-award", txt: "PREMIUM QUALITY\n100% Tested Tech", x: 54 },
+            { icon: "fa-solid fa-bolt", txt: "EXPRESS DISPATCH\nFast Delivery India", x: 78 }
+        ];
+        badges.forEach(function(b, idx) {
+            freeItems.push({ id: "el_" + (t + idx * 2), type: "icon", x: b.x + 4, y: 450, w: 8, h: 42, z: 5, iconClass: b.icon, color: "#2563EB", fontSize: 32, opacity: 100 });
+            freeItems.push({ id: "el_" + (t + idx * 2 + 1), type: "text", x: b.x, y: 500, w: 16, h: 52, z: 5, text: b.txt, fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 });
+        });
+    }
+    renderBoard();
+    if (currentDrawer === "layers") renderLayersDrawer();
+}
+
+function getDefaultFreeItems() {
+    return [
+        { id: "el_1", type: "box", x: 0, y: 0, w: 100, h: 420, z: 1, bgColor: "#09090b", radius: 0, opacity: 100 },
+        { id: "el_2", type: "text", x: 6, y: 65, w: 48, h: 90, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 42, color: "#ffffff", bold: true, align: "left", opacity: 100 },
+        { id: "el_3", type: "text", x: 6, y: 165, w: 46, h: 70, z: 2, text: "Smart tech and lifestyle essentials built for value and performance.", fontFamily: "Poppins", fontSize: 16, color: "#d1d5db", bold: false, align: "left", opacity: 100 },
+        { id: "el_4", type: "button", x: 6, y: 255, w: 18, h: 48, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15, radius: 8, opacity: 100 },
+        { id: "el_5", type: "media", x: 56, y: 45, w: 38, h: 310, z: 2, mediaUrl: "", radius: 12, opacity: 100 },
+        { id: "el_6", type: "icon", x: 10, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-truck-fast", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_7", type: "text", x: 5, y: 520, w: 18, h: 55, z: 2, text: "FREE DELIVERY\nDelivered to Doorstep", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 },
+        { id: "el_8", type: "icon", x: 34, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-shield-halved", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_9", type: "text", x: 29, y: 520, w: 18, h: 55, z: 2, text: "SECURE PAYMENT\nSafe UPI & COD", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 },
+        { id: "el_10", type: "icon", x: 58, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-award", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_11", type: "text", x: 53, y: 520, w: 18, h: 55, z: 2, text: "PREMIUM QUALITY\nQuality You Can Trust", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 },
+        { id: "el_12", type: "icon", x: 82, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-bolt", color: "#2563EB", fontSize: 34, opacity: 100 },
+        { id: "el_13", type: "text", x: 77, y: 520, w: 18, h: 55, z: 2, text: "EXPRESS DISPATCH\nFast Delivery India", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center", opacity: 100 }
+    ];
+}
+
+async function loadCanvasSettings() {
+    try {
+        const res = await fetch(scriptURL + "?action=getSiteSettings");
+        const data = await res.json();
+        if (data && data.success && data.settings) {
+            const s = data.settings;
+            if (s.accentColor) { accentColorState = s.accentColor; document.documentElement.style.setProperty("--accent", s.accentColor); }
+            if (s.canvasBg) canvasBgState = s.canvasBg;
+            if (s.canvasHeight) canvasHeightState = Number(s.canvasHeight) || 850;
+            if (s.policyReturn) document.getElementById("dPolicyReturn").value = s.policyReturn;
+            if (s.policyShipping) document.getElementById("dPolicyShipping").value = s.policyShipping;
+            if (s.policyPrivacy) document.getElementById("dPolicyPrivacy").value = s.policyPrivacy;
+            if (s.policyTerms) document.getElementById("dPolicyTerms").value = s.policyTerms;
+            applyCanvasStyle();
+            freeItems = s.freeElementsJson ? JSON.parse(s.freeElementsJson) : getDefaultFreeItems();
+        } else {
+            freeItems = getDefaultFreeItems();
+        }
+    } catch (e) {
+        freeItems = getDefaultFreeItems();
+    }
+}
+
+function addFreeItem(type) {
+    saveHistory();
+    const id = "el_" + Date.now();
+    const item = {
+        id: id, type: type, x: 15, y: 140,
+        w: type === "text" ? 40 : (type === "button" ? 18 : (type === "icon" ? 10 : (type === "catalogs" || type === "products" ? 90 : 35))),
+        h: type === "text" ? 65 : (type === "button" ? 46 : (type === "icon" ? 60 : (type === "catalogs" || type === "products" ? 260 : 240))),
+        z: freeItems.length + 2,
+        text: type === "button" ? "EXPLORE NOW" : (type === "catalogs" ? "Shop by Category" : (type === "products" ? "Featured Products" : "Double-click to edit text")),
+        link: "catalog.html", mediaUrl: "", iconClass: "fa-solid fa-shield-halved",
+        bgColor: type === "button" ? "#2563EB" : "#f3f4f6",
+        color: type === "button" ? "#ffffff" : (type === "icon" ? "#2563EB" : "#111827"),
+        fontFamily: "Poppins", fontSize: type === "button" ? 14 : (type === "icon" ? 40 : 26),
+        bold: true, align: "left", radius: 12, opacity: 100, shadow: false
+    };
+    freeItems.push(item);
+    renderBoard();
+    selectNode(freeItems.length - 1);
+}
+
+function duplicateNode(e, idx) {
+    e.stopPropagation();
+    saveHistory();
+    const copy = Object.assign({}, freeItems[idx], { id: "el_" + Date.now(), x: Math.min(90, freeItems[idx].x + 3), y: freeItems[idx].y + 20, z: freeItems.length + 2 });
+    freeItems.push(copy);
+    renderBoard();
+    selectNode(freeItems.length - 1);
+}
+
+function deleteNode(e, idx) {
+    e.stopPropagation();
+    saveHistory();
+    const rem = freeItems.splice(idx, 1)[0];
+    if (rem) delete pendingUploads[rem.id];
+    activeIdx = -1;
+    renderBoard();
+    if (currentDrawer === "layers") renderLayersDrawer();
+    document.getElementById("inspectorBox").innerHTML = "<p style='color:#64748b;font-size:13px;'>Select any element to edit.</p>";
+}
+
+function renderMediaContent(url, radius) {
+    const rStyle = "border-radius:" + (radius || 10) + "px;";
+    if (!url) return '<div style="width:100%;height:100%;background:#1e293b;color:#94a3b8;display:flex;align-items:center;justify-content:center;' + rStyle + 'font-size:12px;text-align:center;padding:10px;">Photo / Video Placeholder<br>(Upload or paste URL on right →)</div>';
+    if (url.includes("youtube.com") || url.includes("youtu.be")) {
+        return '<div style="width:100%;height:100%;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;' + rStyle + '"><i class="fa-brands fa-youtube fa-2x" style="color:#ef4444;"></i><span style="font-size:11px;margin-top:6px;">YouTube Video</span></div>';
+    }
+    if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) {
+        return '<video style="' + rStyle + '" src="' + url + '" muted loop autoplay></video>';
+    }
+    return '<img style="' + rStyle + '" src="' + url + '" alt="Media">';
+}
+
+function renderBoard() {
+    const board = document.getElementById("wixBoard");
+    const guides = '<div class="snap-line-v" id="snapV"></div><div class="snap-line-h" id="snapH"></div>';
+    board.innerHTML = guides + freeItems.map(function(el, idx) {
+        if (el.hidden) return "";
+        if (el.fontFamily) loadPreviewFont(el.fontFamily);
+        const isAct = idx === activeIdx ? "active-node" : "";
+        const isLock = el.locked ? "locked-node" : "";
+        const op = (el.opacity !== undefined ? el.opacity : 100) / 100;
+        const sh = el.shadow ? "box-shadow:0 12px 28px rgba(0,0,0,0.18);" : "";
+        const pos = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + el.h + "px; z-index:" + (el.z || 1) + "; opacity:" + op + ";";
+
+        let body = "";
+        if (el.type === "text") {
+            const safeTxt = String(el.text || "").replace(/\n/g, "<br>");
+            body = '<div class="node-content" ondblclick="enableInlineText(event,' + idx + ')" style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + '; line-height:1.35;">' + safeTxt + '</div>';
+        } else if (el.type === "icon") {
+            body = '<div class="node-icon-mock" style="color:' + (el.color || '#2563EB') + '; font-size:' + (el.fontSize || 38) + 'px;"><i class="' + (el.iconClass || 'fa-solid fa-star') + '"></i></div>';
+        } else if (el.type === "media") {
+            body = '<div class="node-content" style="border-radius:' + (el.radius || 10) + 'px;' + sh + '">' + renderMediaContent(el.mediaUrl, el.radius) + '</div>';
+        } else if (el.type === "button") {
+            body = '<div class="node-btn-mock" style="background:' + (el.bgColor || '#2563EB') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 14) + 'px; border-radius:' + (el.radius || 8) + 'px;' + sh + '">' + (el.text || 'BUTTON') + '</div>';
+        } else if (el.type === "box") {
+            body = '<div style="width:100%;height:100%;background:' + (el.bgColor || '#f3f4f6') + ';border-radius:' + (el.radius || 12) + 'px;' + sh + '"></div>';
+        } else if (el.type === "catalogs") {
+            const sampleCats = allCatalogs.length ? allCatalogs.slice(0, 4) : [{name:"Watches"},{name:"Audio"},{name:"Gadgets"},{name:"Accessories"}];
+            body = '<div style="width:100%;height:100%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;overflow:hidden;"><div style="font-weight:800;font-size:15px;margin-bottom:8px;">' + (el.text || 'Shop by Category') + '</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + sampleCats.map(function(c) { return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center;"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '" style="width:100%;height:65px;object-fit:cover;border-radius:5px;"><div style="font-size:11px;font-weight:bold;margin-top:4px;">' + c.name + '</div></div>'; }).join("") + '</div></div>';
+        } else if (el.type === "products") {
+            const sampleProds = allProducts.length ? allProducts.slice(0, 4) : [{name:"Smart Watch",price:999},{name:"Earbuds Pro",price:799},{name:"Speaker",price:599},{name:"Powerbank",price:899}];
+            body = '<div style="width:100%;height:100%;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;overflow:hidden;"><div style="font-weight:800;font-size:15px;margin-bottom:8px;">' + (el.text || 'Featured Products') + '</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + sampleProds.map(function(p) { return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center;"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '" style="width:100%;height:65px;object-fit:cover;border-radius:5px;"><div style="font-size:11px;font-weight:bold;margin-top:4px;">' + p.name + '</div><div style="font-size:11px;color:#2563EB;font-weight:800;">₹' + p.price + '</div></div>'; }).join("") + '</div></div>';
+        }
+
+        return '<div class="drag-node ' + isAct + ' ' + isLock + '" data-idx="' + idx + '" style="' + pos + '" onmousedown="startDrag(event, ' + idx + ')" ontouchstart="startDrag(event, ' + idx + ')">' +
+            '<div class="node-toolbar"><span>' + el.type.toUpperCase() + '</span>' +
+            '<button type="button" class="node-dup" onclick="duplicateNode(event, ' + idx + ')" title="Duplicate"><i class="fa-solid fa-copy"></i></button>' +
+            '<button type="button" class="node-del" onclick="deleteNode(event, ' + idx + ')" title="Delete"><i class="fa-solid fa-trash"></i></button></div>' +
+            body +
+            (el.locked ? '' : '<div class="resize-handle" onmousedown="startResize(event, ' + idx + ')" ontouchstart="startResize(event, ' + idx + ')"></div>') +
+        '</div>';
+    }).join("");
+}
+
+function enableInlineText(e, idx) {
+    if (freeItems[idx].locked) return;
+    e.stopPropagation();
+    const div = e.currentTarget;
+    div.contentEditable = "true";
+    div.focus();
+    div.onblur = function() {
+        div.contentEditable = "false";
+        saveHistory();
+        freeItems[idx].text = div.innerText;
+        selectNode(idx);
+    };
+}
+
+function startDrag(e, idx) {
+    if (e.target.classList.contains("resize-handle") || e.target.closest(".node-del") || e.target.closest(".node-dup") || e.target.isContentEditable) return;
+    e.stopPropagation();
+    selectNode(idx);
+    if (freeItems[idx].locked) return;
+
+    saveHistory();
+    const board = document.getElementById("wixBoard");
+    const snapV = document.getElementById("snapV");
+    const rect = board.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const startXPercent = freeItems[idx].x;
+    const startYPx = freeItems[idx].y;
+
+    function onMove(ev) {
+        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        const dxPercent = ((cx - clientX) / rect.width) * 100;
+        const dyPx = cy - clientY;
+
+        let nextX = Math.max(0, Math.min(96, Math.round((startXPercent + dxPercent) * 10) / 10));
+        const centerPoint = nextX + (freeItems[idx].w / 2);
+        if (Math.abs(centerPoint - 50) < 1.2) {
+            nextX = Math.round((50 - (freeItems[idx].w / 2)) * 10) / 10;
+            if (snapV) snapV.style.display = "block";
+        } else {
+            if (snapV) snapV.style.display = "none";
+        }
+
+        freeItems[idx].x = nextX;
+        freeItems[idx].y = Math.max(0, Math.round(startYPx + dyPx));
+
+        const nodeEl = board.querySelector('.drag-node[data-idx="' + idx + '"]');
+        if (nodeEl) {
+            nodeEl.style.left = freeItems[idx].x + "%";
+            nodeEl.style.top = freeItems[idx].y + "px";
+        }
+    }
+
+    function onEnd() {
+        if (snapV) snapV.style.display = "none";
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onEnd);
+        document.removeEventListener("touchmove", onMove);
+        document.removeEventListener("touchend", onEnd);
+        selectNode(idx);
+    }
+
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onEnd);
+    document.addEventListener("touchmove", onMove, { passive: false });
+    document.addEventListener("touchend", onEnd);
+}
+
+function startResize(e, idx) {
+    e.stopPropagation();
+    e.preventDefault();
+    if (freeItems[idx].locked) return;
+    saveHistory();
+    const board = document.getElementById("wixBoard");
+    const rect = board.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const startW = freeItems[idx].w;
+    const startH = freeItems[idx].h;
+
+    function onResizeMove(ev) {
+        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        const dwPercent = ((cx - clientX) / rect.width) * 100;
+        const dhPx = cy - clientY;
+
+        freeItems[idx].w = Math.max(4, Math.min(100, Math.round((startW + dwPercent) * 10) / 10));
+        freeItems[idx].h = Math.max(24, Math.round(startH + dhPx));
+
+        const nodeEl = board.querySelector('.drag-node[data-idx="' + idx + '"]');
+        if (nodeEl) {
+            nodeEl.style.width = freeItems[idx].w + "%";
+            nodeEl.style.height = freeItems[idx].h + "px";
+        }
+    }
+
+    function onResizeEnd() {
+        document.removeEventListener("mousemove", onResizeMove);
+        document.removeEventListener("mouseup", onResizeEnd);
+        document.removeEventListener("touchmove", onResizeMove);
+        document.removeEventListener("touchend", onResizeEnd);
+        selectNode(idx);
+    }
+
+    document.addEventListener("mousemove", onResizeMove);
+    document.addEventListener("mouseup", onResizeEnd);
+    document.addEventListener("touchmove", onResizeMove, { passive: false });
+    document.addEventListener("touchend", onResizeEnd);
+}
+
+function filterVectorIcons(q) {
+    const query = (q || "").toLowerCase().trim();
+    const grid = document.getElementById("iconGridScroll");
+    if (!grid || activeIdx < 0) return;
+    const cur = freeItems[activeIdx].iconClass || "";
+    const filtered = VECTOR_ICONS_LIST.filter(function(ic) { return ic.name.toLowerCase().includes(query) || ic.cls.toLowerCase().includes(query); });
+    grid.innerHTML = filtered.map(function(ic) {
+        return '<div class="icon-cell ' + (ic.cls === cur ? 'sel' : '') + '" onclick="pickVectorIcon(\'' + ic.cls + '\')" title="' + ic.name + '"><i class="' + ic.cls + '"></i><span>' + ic.name + '</span></div>';
+    }).join("");
+}
+
+function pickVectorIcon(cls) {
+    if (activeIdx < 0) return;
+    saveHistory();
+    freeItems[activeIdx].iconClass = cls;
+    renderBoard();
+    const s = document.getElementById("iconSearchBox");
+    filterVectorIcons(s ? s.value : "");
+}
+
+function filterFonts(q) {
+    const query = (q || "").toLowerCase().trim();
+    const box = document.getElementById("fontScrollList");
+    if (!box || activeIdx < 0) return;
+    const cur = freeItems[activeIdx].fontFamily || "Poppins";
+    let list = GOOGLE_FONTS_LIST.filter(function(f) { return f.toLowerCase().includes(query); });
+    if (query && !list.some(function(f) { return f.toLowerCase() === query; })) {
+        list.unshift(q.trim().replace(/\b\w/g, function(l) { return l.toUpperCase(); }));
+    }
+    box.innerHTML = list.slice(0, 60).map(function(f) {
+        const safe = f.replace(/'/g, "\\'");
+        return '<div class="font-row ' + (f === cur ? 'sel' : '') + '" onclick="pickFont(\'' + safe + '\')">' + f + '</div>';
+    }).join("");
+}
+
+function pickFont(fontName) {
+    if (activeIdx < 0) return;
+    saveHistory();
+    loadPreviewFont(fontName);
+    freeItems[activeIdx].fontFamily = fontName;
+    renderBoard();
+    const s = document.getElementById("fontSearchBox");
+    filterFonts(s ? s.value : "");
+}
+
+function selectNode(idx) {
+    activeIdx = idx;
+    document.querySelectorAll(".drag-node").forEach(function(n, i) { n.classList.toggle("active-node", i === idx); });
+    if (currentDrawer === "layers") renderLayersDrawer();
+    const el = freeItems[idx];
+    if (!el) return;
+
+    let html = '<div style="background:#eff6ff;color:#1e40af;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:bold;margin-bottom:8px;">Selected: ' + el.type.toUpperCase() + '</div>';
+
+    if (el.type === "icon") {
+        html += '<label>Search Vector Art Icons</label><div class="picker-box"><input type="text" id="iconSearchBox" class="inp" style="margin-bottom:0;" placeholder="Search delivery, payment, quality..." oninput="filterVectorIcons(this.value)"><div class="picker-scroll"><div class="icon-grid-picker" id="iconGridScroll"></div></div></div>';
+        html += '<label>Icon Size (px)</label><input type="number" class="inp" value="' + (el.fontSize || 38) + '" min="12" max="150" oninput="updateProp(\'fontSize\', Number(this.value))">';
+        html += '<label>Icon Color</label><input type="color" value="' + (el.color || '#2563EB') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'color\', this.value)">';
+    }
+
+    if (el.type === "text" || el.type === "button" || el.type === "catalogs" || el.type === "products") {
+        html += '<label>Text / Heading</label><textarea class="txt" rows="2" oninput="updateProp(\'text\', this.value)">' + (el.text || '') + '</textarea>';
+        html += '<label>Search 1000+ Google Fonts</label><div class="picker-box"><input type="text" id="fontSearchBox" class="inp" style="margin-bottom:0;" placeholder="Type any font name..." oninput="filterFonts(this.value)"><div class="picker-scroll" id="fontScrollList"></div></div>';
+        html += '<label>Font Size (px)</label><input type="number" class="inp" value="' + (el.fontSize || 24) + '" min="10" max="120" oninput="updateProp(\'fontSize\', Number(this.value))">';
+        html += '<label>Text Color</label><input type="color" value="' + (el.color || '#111827') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'color\', this.value)">';
+    }
+
+    if (el.type === "text") {
+        html += '<label>Alignment</label><select class="sel" onchange="updateProp(\'align\', this.value)"><option value="left" ' + (el.align==='left'?'selected':'') + '>Left</option><option value="center" ' + (el.align==='center'?'selected':'') + '>Center</option><option value="right" ' + (el.align==='right'?'selected':'') + '>Right</option></select>';
+        html += '<label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" ' + (el.bold?'checked':'') + ' onchange="updateProp(\'bold\', this.checked)"> Bold Text</label>';
+    }
+
+    if (el.type === "button") {
+        html += '<label>Button Link</label><input type="text" class="inp" value="' + (el.link || 'catalog.html') + '" oninput="updateProp(\'link\', this.value)">';
+        html += '<label>Button Color</label><input type="color" value="' + (el.bgColor || '#2563EB') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'bgColor\', this.value)">';
+    }
+
+    if (el.type === "box") {
+        html += '<label>Fill Color</label><input type="color" value="' + (el.bgColor || '#f3f4f6') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'bgColor\', this.value)">';
+    }
+
+    if (el.type === "media") {
+        const uVal = (el.mediaUrl && !el.mediaUrl.startsWith("data:")) ? el.mediaUrl : "";
+        html += '<label>Upload Photo</label><input type="file" class="inp" accept="image/*" onchange="uploadNodePhoto(event)">';
+        html += '<label>Video / Image URL</label><input type="text" class="inp" placeholder="YouTube / MP4 / Image URL" value="' + uVal + '" oninput="updateProp(\'mediaUrl\', this.value)">';
+    }
+
+    html += '<label>Roundness &amp; Opacity</label><div class="coord-grid">' +
+        '<div><small>Radius (px)</small><input type="number" class="inp" value="' + (el.radius || 0) + '" min="0" max="100" oninput="updateProp(\'radius\', Number(this.value))"></div>' +
+        '<div><small>Opacity (%)</small><input type="number" class="inp" value="' + (el.opacity !== undefined ? el.opacity : 100) + '" min="10" max="100" oninput="updateProp(\'opacity\', Number(this.value))"></div></div>';
+    html += '<label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" ' + (el.shadow?'checked':'') + ' onchange="updateProp(\'shadow\', this.checked)"> Drop Shadow</label>';
+
+    html += '<label>Position &amp; Size (X%, Ypx, W%, Hpx)</label><div class="coord-grid">' +
+        '<div><small>X (%)</small><input type="number" class="inp" value="' + el.x + '" oninput="updateProp(\'x\', Number(this.value))"></div>' +
+        '<div><small>Y (px)</small><input type="number" class="inp" value="' + el.y + '" oninput="updateProp(\'y\', Number(this.value))"></div>' +
+        '<div><small>W (%)</small><input type="number" class="inp" value="' + el.w + '" oninput="updateProp(\'w\', Number(this.value))"></div>' +
+        '<div><small>H (px)</small><input type="number" class="inp" value="' + el.h + '" oninput="updateProp(\'h\', Number(this.value))"></div></div>';
+
+    html += '<label>Arrange Layer</label><div style="display:flex;gap:8px;"><button type="button" class="edit-btn" style="flex:1;" onclick="changeLayer(1)">Bring Forward ↑</button><button type="button" class="edit-btn" style="flex:1;" onclick="changeLayer(-1)">Send Back ↓</button></div>';
+
+    document.getElementById("inspectorBox").innerHTML = html;
+    if (el.type === "icon") filterVectorIcons("");
+    if (el.type === "text" || el.type === "button" || el.type === "catalogs" || el.type === "products") filterFonts("");
+}
+
+function updateProp(key, val) {
+    if (activeIdx < 0) return;
+    freeItems[activeIdx][key] = val;
+    renderBoard();
+}
+
+function changeLayer(delta) {
+    if (activeIdx < 0 || !freeItems[activeIdx]) return;
+    saveHistory();
+    let maxZ = 1, minZ = 9999;
+    freeItems.forEach(function(item, i) {
+        if (i !== activeIdx) {
+            const zVal = Number(item.z) || 1;
+            if (zVal > maxZ) maxZ = zVal;
+            if (zVal < minZ) minZ = zVal;
+        }
+    });
+    if (delta > 0) freeItems[activeIdx].z = maxZ + 1;
+    else {
+        if (minZ <= 1) {
+            freeItems.forEach(function(item, i) { if (i !== activeIdx) item.z = (Number(item.z) || 1) + 1; });
+            freeItems[activeIdx].z = 1;
+        } else freeItems[activeIdx].z = minZ - 1;
+    }
+    renderBoard();
+    if (currentDrawer === "layers") renderLayersDrawer();
 }
 
 function compressImageFile(file) {
@@ -472,344 +912,10 @@ function compressImageFile(file) {
     });
 }
 
-function getDefaultFreeItems() {
-    return [
-        { id: "el_1", type: "box", x: 0, y: 0, w: 100, h: 420, z: 1, bgColor: "#09090b", radius: 0 },
-        { id: "el_2", type: "text", x: 6, y: 65, w: 48, h: 90, z: 2, text: "Live Premium. Less Pay.", fontFamily: "Montserrat", fontSize: 42, color: "#ffffff", bold: true, align: "left" },
-        { id: "el_3", type: "text", x: 6, y: 165, w: 46, h: 70, z: 2, text: "Smart tech and lifestyle essentials built for value and performance.", fontFamily: "Poppins", fontSize: 16, color: "#d1d5db", bold: false, align: "left" },
-        { id: "el_4", type: "button", x: 6, y: 255, w: 18, h: 48, z: 3, text: "SHOP NOW", link: "catalog.html", bgColor: "#2563EB", color: "#ffffff", fontFamily: "Poppins", fontSize: 15 },
-        { id: "el_5", type: "media", x: 56, y: 45, w: 38, h: 310, z: 2, mediaUrl: "" },
-        { id: "el_6", type: "icon", x: 10, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-truck-fast", color: "#2563EB", fontSize: 34 },
-        { id: "el_7", type: "text", x: 5, y: 520, w: 18, h: 55, z: 2, text: "FREE DELIVERY\nDelivered to Doorstep", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
-        { id: "el_8", type: "icon", x: 34, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-shield-halved", color: "#2563EB", fontSize: 34 },
-        { id: "el_9", type: "text", x: 29, y: 520, w: 18, h: 55, z: 2, text: "SECURE PAYMENT\nSafe UPI & COD", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
-        { id: "el_10", type: "icon", x: 58, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-award", color: "#2563EB", fontSize: 34 },
-        { id: "el_11", type: "text", x: 53, y: 520, w: 18, h: 55, z: 2, text: "PREMIUM QUALITY\nQuality You Can Trust", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" },
-        { id: "el_12", type: "icon", x: 82, y: 465, w: 8, h: 45, z: 2, iconClass: "fa-solid fa-bolt", color: "#2563EB", fontSize: 34 },
-        { id: "el_13", type: "text", x: 77, y: 520, w: 18, h: 55, z: 2, text: "EXPRESS DISPATCH\nFast Delivery India", fontFamily: "Poppins", fontSize: 13, color: "#111827", bold: true, align: "center" }
-    ];
-}
-
-async function loadCanvasSettings() {
-    try {
-        const res = await fetch(scriptURL + "?action=getSiteSettings");
-        const data = await res.json();
-        if (data && data.success && data.settings) {
-            const s = data.settings;
-            if (s.accentColor) {
-                document.getElementById("globalAccentColor").value = s.accentColor;
-                updateAccentPreview(s.accentColor);
-            }
-            if (s.canvasBg) document.getElementById("canvasBgColor").value = s.canvasBg;
-            if (s.canvasHeight) document.getElementById("canvasHeightInp").value = s.canvasHeight;
-            if (s.policyReturn) document.getElementById("dPolicyReturn").value = s.policyReturn;
-            if (s.policyShipping) document.getElementById("dPolicyShipping").value = s.policyShipping;
-            if (s.policyPrivacy) document.getElementById("dPolicyPrivacy").value = s.policyPrivacy;
-            if (s.policyTerms) document.getElementById("dPolicyTerms").value = s.policyTerms;
-            updateCanvasStyle();
-            freeItems = s.freeElementsJson ? JSON.parse(s.freeElementsJson) : getDefaultFreeItems();
-        } else {
-            freeItems = getDefaultFreeItems();
-        }
-    } catch (e) {
-        freeItems = getDefaultFreeItems();
-    }
-}
-
-function addFreeItem(type) {
-    const id = "el_" + Date.now();
-    const item = {
-        id: id,
-        type: type,
-        x: 15,
-        y: 140,
-        w: type === "text" ? 40 : (type === "button" ? 18 : (type === "icon" ? 10 : (type === "catalogs" || type === "products" ? 90 : 35))),
-        h: type === "text" ? 65 : (type === "button" ? 46 : (type === "icon" ? 60 : (type === "catalogs" || type === "products" ? 260 : 240))),
-        z: freeItems.length + 2,
-        text: type === "button" ? "EXPLORE NOW" : (type === "catalogs" ? "Shop by Category" : (type === "products" ? "Featured Products" : "Drag me anywhere & edit text")),
-        link: "catalog.html",
-        mediaUrl: "",
-        iconClass: "fa-solid fa-shield-halved",
-        bgColor: type === "button" ? "#2563EB" : "#f3f4f6",
-        color: type === "button" ? "#ffffff" : (type === "icon" ? "#2563EB" : "#111827"),
-        fontFamily: "Poppins",
-        fontSize: type === "button" ? 14 : (type === "icon" ? 40 : 26),
-        bold: true,
-        align: "left",
-        radius: 12
-    };
-    freeItems.push(item);
-    renderBoard();
-    selectNode(freeItems.length - 1);
-}
-
-function deleteNode(e, idx) {
-    e.stopPropagation();
-    const rem = freeItems.splice(idx, 1)[0];
-    if (rem) delete pendingUploads[rem.id];
-    activeIdx = -1;
-    renderBoard();
-    document.getElementById("inspectorBox").innerHTML = "<p style='color:#64748b;font-size:13px;'>Select any element on the board to edit.</p>";
-}
-
-function renderMediaContent(url) {
-    if (!url) return '<div style="width:100%;height:100%;background:#1e293b;color:#94a3b8;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:12px;text-align:center;padding:10px;">Photo / Video Placeholder<br>(Upload or paste URL on right →)</div>';
-    if (url.includes("youtube.com") || url.includes("youtu.be")) {
-        return '<div style="width:100%;height:100%;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;"><i class="fa-brands fa-youtube fa-2x" style="color:#ef4444;"></i><span style="font-size:11px;margin-top:6px;">YouTube Video</span></div>';
-    }
-    if (url.toLowerCase().endsWith(".mp4") || url.toLowerCase().endsWith(".webm")) {
-        return '<video src="' + url + '" muted loop autoplay></video>';
-    }
-    return '<img src="' + url + '" alt="Media">';
-}
-
-function renderBoard() {
-    const board = document.getElementById("wixBoard");
-    board.innerHTML = freeItems.map(function(el, idx) {
-        if (el.fontFamily) loadPreviewFont(el.fontFamily);
-        const isAct = idx === activeIdx ? "active-node" : "";
-        const pos = "left:" + el.x + "%; top:" + el.y + "px; width:" + el.w + "%; height:" + el.h + "px; z-index:" + (el.z || 1) + ";";
-
-        let body = "";
-        if (el.type === "text") {
-            const safeTxt = String(el.text || "").replace(/\n/g, "<br>");
-            body = '<div class="node-content" style="font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 28) + 'px; color:' + (el.color || '#111827') + '; font-weight:' + (el.bold ? '800' : '400') + '; text-align:' + (el.align || 'left') + '; line-height:1.35;">' + safeTxt + '</div>';
-        } else if (el.type === "icon") {
-            body = '<div class="node-icon-mock" style="color:' + (el.color || '#2563EB') + '; font-size:' + (el.fontSize || 38) + 'px;"><i class="' + (el.iconClass || 'fa-solid fa-star') + '"></i></div>';
-        } else if (el.type === "media") {
-            body = '<div class="node-content">' + renderMediaContent(el.mediaUrl) + '</div>';
-        } else if (el.type === "button") {
-            body = '<div class="node-btn-mock" style="background:' + (el.bgColor || '#2563EB') + '; color:' + (el.color || '#fff') + '; font-family:\'' + (el.fontFamily || 'Poppins') + '\',sans-serif; font-size:' + (el.fontSize || 14) + 'px;">' + (el.text || 'BUTTON') + '</div>';
-        } else if (el.type === "box") {
-            body = '<div style="width:100%;height:100%;background:' + (el.bgColor || '#f3f4f6') + ';border-radius:' + (el.radius || 12) + 'px;"></div>';
-        } else if (el.type === "catalogs") {
-            const sampleCats = allCatalogs.length ? allCatalogs.slice(0, 4) : [{name:"Watches"},{name:"Audio"},{name:"Gadgets"},{name:"Accessories"}];
-            body = '<div style="width:100%;height:100%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;overflow:hidden;"><div style="font-weight:800;font-size:15px;margin-bottom:8px;">' + (el.text || 'Shop by Category') + '</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + sampleCats.map(function(c) { return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center;"><img src="' + (c.image || 'MANYZA Futuristic Logo Banner.png') + '" style="width:100%;height:65px;object-fit:cover;border-radius:5px;"><div style="font-size:11px;font-weight:bold;margin-top:4px;">' + c.name + '</div></div>'; }).join("") + '</div></div>';
-        } else if (el.type === "products") {
-            const sampleProds = allProducts.length ? allProducts.slice(0, 4) : [{name:"Smart Watch",price:999},{name:"Earbuds Pro",price:799},{name:"Speaker",price:599},{name:"Powerbank",price:899}];
-            body = '<div style="width:100%;height:100%;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;overflow:hidden;"><div style="font-weight:800;font-size:15px;margin-bottom:8px;">' + (el.text || 'Featured Products') + '</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">' + sampleProds.map(function(p) { return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center;"><img src="' + (p.image || 'MANYZA Futuristic Logo Banner.png') + '" style="width:100%;height:65px;object-fit:cover;border-radius:5px;"><div style="font-size:11px;font-weight:bold;margin-top:4px;">' + p.name + '</div><div style="font-size:11px;color:#2563EB;font-weight:800;">₹' + p.price + '</div></div>'; }).join("") + '</div></div>';
-        }
-
-        return '<div class="drag-node ' + isAct + '" data-idx="' + idx + '" style="' + pos + '" onmousedown="startDrag(event, ' + idx + ')" ontouchstart="startDrag(event, ' + idx + ')">' +
-            '<div class="node-toolbar"><span>' + el.type.toUpperCase() + '</span><button type="button" class="node-del" onclick="deleteNode(event, ' + idx + ')"><i class="fa-solid fa-trash"></i></button></div>' +
-            body +
-            '<div class="resize-handle" onmousedown="startResize(event, ' + idx + ')" ontouchstart="startResize(event, ' + idx + ')"></div>' +
-        '</div>';
-    }).join("");
-}
-
-function startDrag(e, idx) {
-    if (e.target.classList.contains("resize-handle") || e.target.closest(".node-del")) return;
-    e.stopPropagation();
-    selectNode(idx);
-
-    const board = document.getElementById("wixBoard");
-    const rect = board.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-    const startXPercent = freeItems[idx].x;
-    const startYPx = freeItems[idx].y;
-
-    function onMove(ev) {
-        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
-        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
-        const dxPercent = ((cx - clientX) / rect.width) * 100;
-        const dyPx = cy - clientY;
-
-        freeItems[idx].x = Math.max(0, Math.min(95, Math.round((startXPercent + dxPercent) * 10) / 10));
-        freeItems[idx].y = Math.max(0, Math.round(startYPx + dyPx));
-
-        const nodeEl = board.querySelector('.drag-node[data-idx="' + idx + '"]');
-        if (nodeEl) {
-            nodeEl.style.left = freeItems[idx].x + "%";
-            nodeEl.style.top = freeItems[idx].y + "px";
-        }
-    }
-
-    function onEnd() {
-        document.removeEventListener("mousemove", onMove);
-        document.removeEventListener("mouseup", onEnd);
-        document.removeEventListener("touchmove", onMove);
-        document.removeEventListener("touchend", onEnd);
-    }
-
-    document.addEventListener("mousemove", onMove);
-    document.addEventListener("mouseup", onEnd);
-    document.addEventListener("touchmove", onMove, { passive: false });
-    document.addEventListener("touchend", onEnd);
-}
-
-function startResize(e, idx) {
-    e.stopPropagation();
-    e.preventDefault();
-    const board = document.getElementById("wixBoard");
-    const rect = board.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-    const startW = freeItems[idx].w;
-    const startH = freeItems[idx].h;
-
-    function onResizeMove(ev) {
-        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
-        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
-        const dwPercent = ((cx - clientX) / rect.width) * 100;
-        const dhPx = cy - clientY;
-
-        freeItems[idx].w = Math.max(4, Math.min(100, Math.round((startW + dwPercent) * 10) / 10));
-        freeItems[idx].h = Math.max(24, Math.round(startH + dhPx));
-
-        const nodeEl = board.querySelector('.drag-node[data-idx="' + idx + '"]');
-        if (nodeEl) {
-            nodeEl.style.width = freeItems[idx].w + "%";
-            nodeEl.style.height = freeItems[idx].h + "px";
-        }
-    }
-
-    function onResizeEnd() {
-        document.removeEventListener("mousemove", onResizeMove);
-        document.removeEventListener("mouseup", onResizeEnd);
-        document.removeEventListener("touchmove", onResizeMove);
-        document.removeEventListener("touchend", onResizeEnd);
-    }
-
-    document.addEventListener("mousemove", onResizeMove);
-    document.addEventListener("mouseup", onResizeEnd);
-    document.addEventListener("touchmove", onResizeMove, { passive: false });
-    document.addEventListener("touchend", onResizeEnd);
-}
-
-function filterVectorIcons(q) {
-    const query = (q || "").toLowerCase().trim();
-    const grid = document.getElementById("iconGridScroll");
-    if (!grid || activeIdx < 0) return;
-    const cur = freeItems[activeIdx].iconClass || "";
-    const filtered = VECTOR_ICONS_LIST.filter(function(ic) {
-        return ic.name.toLowerCase().includes(query) || ic.cls.toLowerCase().includes(query);
-    });
-    grid.innerHTML = filtered.map(function(ic) {
-        return '<div class="icon-cell ' + (ic.cls === cur ? 'sel' : '') + '" onclick="pickVectorIcon(\'' + ic.cls + '\')" title="' + ic.name + '"><i class="' + ic.cls + '"></i><span>' + ic.name + '</span></div>';
-    }).join("");
-}
-
-function pickVectorIcon(cls) {
-    if (activeIdx < 0) return;
-    freeItems[activeIdx].iconClass = cls;
-    renderBoard();
-    const s = document.getElementById("iconSearchBox");
-    filterVectorIcons(s ? s.value : "");
-}
-
-function filterFonts(q) {
-    const query = (q || "").toLowerCase().trim();
-    const box = document.getElementById("fontScrollList");
-    if (!box || activeIdx < 0) return;
-    const cur = freeItems[activeIdx].fontFamily || "Poppins";
-    let list = GOOGLE_FONTS_LIST.filter(function(f) { return f.toLowerCase().includes(query); });
-    if (query && !list.some(function(f) { return f.toLowerCase() === query; })) {
-        list.unshift(q.trim().replace(/\b\w/g, function(l) { return l.toUpperCase(); }));
-    }
-    box.innerHTML = list.slice(0, 60).map(function(f) {
-        const safe = f.replace(/'/g, "\\'");
-        return '<div class="font-row ' + (f === cur ? 'sel' : '') + '" onclick="pickFont(\'' + safe + '\')">' + f + '</div>';
-    }).join("");
-}
-
-function pickFont(fontName) {
-    if (activeIdx < 0) return;
-    loadPreviewFont(fontName);
-    freeItems[activeIdx].fontFamily = fontName;
-    renderBoard();
-    const s = document.getElementById("fontSearchBox");
-    filterFonts(s ? s.value : "");
-}
-
-function selectNode(idx) {
-    activeIdx = idx;
-    document.querySelectorAll(".drag-node").forEach(function(n, i) { n.classList.toggle("active-node", i === idx); });
-    const el = freeItems[idx];
-    if (!el) return;
-
-    let html = '<div style="background:#eff6ff;color:#1e40af;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:bold;margin-bottom:8px;">Selected: ' + el.type.toUpperCase() + '</div>';
-
-    if (el.type === "icon") {
-        html += '<label>Search Vector Art Icons</label><div class="picker-box"><input type="text" id="iconSearchBox" class="inp" style="margin-bottom:0;" placeholder="Search delivery, payment, quality..." oninput="filterVectorIcons(this.value)"><div class="picker-scroll"><div class="icon-grid-picker" id="iconGridScroll"></div></div></div>';
-        html += '<label>Or FontAwesome Class</label><input type="text" class="inp" value="' + (el.iconClass || '') + '" oninput="updateProp(\'iconClass\', this.value)">';
-        html += '<label>Icon Size (px)</label><input type="number" class="inp" value="' + (el.fontSize || 38) + '" min="12" max="150" oninput="updateProp(\'fontSize\', Number(this.value))">';
-        html += '<label>Icon Color</label><input type="color" value="' + (el.color || '#2563EB') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'color\', this.value)">';
-    }
-
-    if (el.type === "text" || el.type === "button" || el.type === "catalogs" || el.type === "products") {
-        html += '<label>Edit Heading / Text</label><textarea class="txt" rows="2" oninput="updateProp(\'text\', this.value)">' + (el.text || '') + '</textarea>';
-        html += '<label>Search 1000+ Google Fonts</label><div class="picker-box"><input type="text" id="fontSearchBox" class="inp" style="margin-bottom:0;" placeholder="Type any font name..." oninput="filterFonts(this.value)"><div class="picker-scroll" id="fontScrollList"></div></div>';
-        html += '<label>Font Size (px)</label><input type="number" class="inp" value="' + (el.fontSize || 24) + '" min="10" max="120" oninput="updateProp(\'fontSize\', Number(this.value))">';
-        html += '<label>Text Color</label><input type="color" value="' + (el.color || '#111827') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'color\', this.value)">';
-    }
-
-    if (el.type === "text") {
-        html += '<label>Alignment</label><select class="sel" onchange="updateProp(\'align\', this.value)"><option value="left" ' + (el.align==='left'?'selected':'') + '>Left</option><option value="center" ' + (el.align==='center'?'selected':'') + '>Center</option><option value="right" ' + (el.align==='right'?'selected':'') + '>Right</option></select>';
-        html += '<label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" ' + (el.bold?'checked':'') + ' onchange="updateProp(\'bold\', this.checked)"> Bold Text</label>';
-    }
-
-    if (el.type === "button") {
-        html += '<label>Button Link (e.g. catalog.html)</label><input type="text" class="inp" value="' + (el.link || 'catalog.html') + '" oninput="updateProp(\'link\', this.value)">';
-        html += '<label>Button Background</label><input type="color" value="' + (el.bgColor || '#2563EB') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'bgColor\', this.value)">';
-    }
-
-    if (el.type === "box") {
-        html += '<label>Box Fill Color</label><input type="color" value="' + (el.bgColor || '#f3f4f6') + '" style="width:100%;height:34px;border:none;cursor:pointer;" oninput="updateProp(\'bgColor\', this.value)">';
-        html += '<label>Corner Roundness (px)</label><input type="number" class="inp" value="' + (el.radius || 12) + '" min="0" max="100" oninput="updateProp(\'radius\', Number(this.value))">';
-    }
-
-    if (el.type === "media") {
-        const uVal = (el.mediaUrl && !el.mediaUrl.startsWith("data:")) ? el.mediaUrl : "";
-        html += '<label>Upload Photo</label><input type="file" class="inp" accept="image/*" onchange="uploadNodePhoto(event)">';
-        html += '<label>OR Paste YouTube / MP4 / Image URL</label><input type="text" class="inp" placeholder="https://youtube.com... or .mp4" value="' + uVal + '" oninput="updateProp(\'mediaUrl\', this.value)">';
-    }
-
-    html += '<label>Layer Order</label><div style="display:flex;gap:8px;"><button type="button" class="edit-btn" style="flex:1;" onclick="changeLayer(1)">Bring Forward ↑</button><button type="button" class="edit-btn" style="flex:1;" onclick="changeLayer(-1)">Send Back ↓</button></div>';
-
-    document.getElementById("inspectorBox").innerHTML = html;
-    if (el.type === "icon") filterVectorIcons("");
-    if (el.type === "text" || el.type === "button" || el.type === "catalogs" || el.type === "products") filterFonts("");
-}
-
-function updateProp(key, val) {
-    if (activeIdx < 0) return;
-    freeItems[activeIdx][key] = val;
-    renderBoard();
-}
-
-function changeLayer(delta) {
-    if (activeIdx < 0 || !freeItems[activeIdx]) return;
-    let maxZ = 1;
-    let minZ = 9999;
-    freeItems.forEach(function(item, i) {
-        if (i !== activeIdx) {
-            const zVal = Number(item.z) || 1;
-            if (zVal > maxZ) maxZ = zVal;
-            if (zVal < minZ) minZ = zVal;
-        }
-    });
-    if (delta > 0) {
-        freeItems[activeIdx].z = maxZ + 1;
-    } else {
-        if (minZ <= 1) {
-            freeItems.forEach(function(item, i) {
-                if (i !== activeIdx) item.z = (Number(item.z) || 1) + 1;
-            });
-            freeItems[activeIdx].z = 1;
-        } else {
-            freeItems[activeIdx].z = minZ - 1;
-        }
-    }
-    renderBoard();
-}
-
 async function uploadNodePhoto(e) {
     const file = e.target.files[0];
     if (!file || activeIdx < 0) return;
+    saveHistory();
     const b64 = await compressImageFile(file);
     const id = freeItems[activeIdx].id;
     pendingUploads[id] = b64;
@@ -836,9 +942,9 @@ async function publishFreeCanvas() {
                 action: "saveSiteSettings",
                 pin: adminPin,
                 settings: {
-                    accentColor: document.getElementById("globalAccentColor").value,
-                    canvasBg: document.getElementById("canvasBgColor").value,
-                    canvasHeight: document.getElementById("canvasHeightInp").value,
+                    accentColor: accentColorState,
+                    canvasBg: canvasBgState,
+                    canvasHeight: canvasHeightState,
                     policyReturn: document.getElementById("dPolicyReturn").value.trim(),
                     policyShipping: document.getElementById("dPolicyShipping").value.trim(),
                     policyPrivacy: document.getElementById("dPolicyPrivacy").value.trim(),
@@ -871,15 +977,13 @@ async function publishFreeCanvas() {
         if (fin.success) {
             pendingUploads = {};
             renderBoard();
-            alert("Published Live! Your exact design is now live on your website.");
-        } else {
-            alert("Error: " + fin.error);
-        }
+            alert("Published Live! Your exact Wix design is now live on your website.");
+        } else alert("Error: " + fin.error);
     } catch (err) {
         alert("Publish error: " + err.message);
     }
     btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Publish Live';
+    btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Publish';
 }
 
 /* PRODUCTS, CATALOGS & ORDERS */
@@ -893,12 +997,8 @@ async function handleProductImages(event) {
 }
 function renderProductGalleryPreview() {
     let html = "";
-    existingProductImages.forEach(function(u, i) {
-        html += '<div class="thumb-box"><img src="' + u + '"><button type="button" class="remove-img-btn" onclick="existingProductImages.splice(' + i + ',1);renderProductGalleryPreview()">&times;</button></div>';
-    });
-    newProductImagesBase64.forEach(function(b, i) {
-        html += '<div class="thumb-box"><img src="' + b + '"><button type="button" class="remove-img-btn" onclick="newProductImagesBase64.splice(' + i + ',1);renderProductGalleryPreview()">&times;</button></div>';
-    });
+    existingProductImages.forEach(function(u, i) { html += '<div class="thumb-box"><img src="' + u + '"><button type="button" class="remove-img-btn" onclick="existingProductImages.splice(' + i + ',1);renderProductGalleryPreview()">&times;</button></div>'; });
+    newProductImagesBase64.forEach(function(b, i) { html += '<div class="thumb-box"><img src="' + b + '"><button type="button" class="remove-img-btn" onclick="newProductImagesBase64.splice(' + i + ',1);renderProductGalleryPreview()">&times;</button></div>'; });
     document.getElementById("prodGalleryPreview").innerHTML = html;
 }
 function handleCategorySelect() {
@@ -943,12 +1043,9 @@ async function loadProducts() {
 function editProduct(id) {
     const p = allProducts.find(function(x) { return x.id === id; });
     if (!p) return;
-    document.getElementById("editProductId").value = p.id;
-    document.getElementById("pName").value = p.name;
-    document.getElementById("pPrice").value = p.price;
-    document.getElementById("pOriginalPrice").value = p.originalPrice;
-    document.getElementById("pDescription").value = p.description || "";
-    document.getElementById("pColors").value = (p.colors || []).join(", ");
+    document.getElementById("editProductId").value = p.id; document.getElementById("pName").value = p.name;
+    document.getElementById("pPrice").value = p.price; document.getElementById("pOriginalPrice").value = p.originalPrice;
+    document.getElementById("pDescription").value = p.description || ""; document.getElementById("pColors").value = (p.colors || []).join(", ");
     document.getElementById("pCod").checked = p.cod;
     existingProductImages = (p.images || []).slice(); newProductImagesBase64 = [];
     renderProductGalleryPreview();
@@ -1014,29 +1111,4 @@ async function deleteCatalog(id) {
     if (!confirm("Delete catalog?")) return;
     await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteCatalog", pin: adminPin, id }) });
     loadCatalogs();
-}
-async function loadOrders() {
-    const el = document.getElementById("adminOrdersList");
-    try {
-        const res = await fetch(scriptURL + "?action=getAllOrders&pin=" + encodeURIComponent(adminPin));
-        const data = await res.json();
-        allOrders = data.orders || [];
-        document.getElementById("orderCount").innerText = allOrders.length;
-        renderOrders();
-    } catch (e) { el.innerHTML = "<p>Error loading orders.</p>"; }
-}
-function renderOrders() {
-    const q = document.getElementById("orderSearch").value.toLowerCase().trim();
-    const list = allOrders.filter(function(o) { return o.orderId.toLowerCase().includes(q) || o.name.toLowerCase().includes(q) || o.phone.includes(q); });
-    document.getElementById("adminOrdersList").innerHTML = list.map(function(o) {
-        return '<div class="card" style="padding:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:6px;margin-bottom:6px;"><b>#' + o.orderId + ' - ' + o.product + ' (x' + o.quantity + ')</b><span>' + o.date + '</span></div><div style="font-size:13px;color:#374151;margin-bottom:8px;">' + o.name + ' (' + o.phone + ') | ₹' + o.totalPrice + ' (' + o.paymentMethod + ')<br>' + o.address + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="st_' + o.orderId + '" class="sel" style="width:auto;margin:0;"><option value="Pending" ' + (o.status==='Pending'?'selected':'') + '>Pending</option><option value="Paid" ' + (o.status==='Paid'?'selected':'') + '>Paid</option><option value="Shipped" ' + (o.status==='Shipped'?'selected':'') + '>Shipped</option><option value="Delivered" ' + (o.status==='Delivered'?'selected':'') + '>Delivered</option></select><input type="text" id="tr_' + o.orderId + '" class="inp" style="width:160px;margin:0;" placeholder="Tracking ID" value="' + (o.trackingId||'') + '"><button type="button" class="publish-btn" onclick="updateOrderRow(\'' + o.orderId + '\', this)">Update</button></div></div>';
-    }).join("");
-}
-async function updateOrderRow(orderId, btn) {
-    btn.innerText = "...";
-    await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderAdmin", pin: adminPin, orderId: orderId, status: document.getElementById("st_"+orderId).value, trackingId: document.getElementById("tr_"+orderId).value.trim() }) });
-    btn.innerText = "Saved!"; setTimeout(function() { btn.innerText = "Update"; }, 1500);
-}
-</script>
-</body>
-</html>
+
