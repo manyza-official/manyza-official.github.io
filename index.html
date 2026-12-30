@@ -98,7 +98,8 @@ function loadGoogleFont(name) {
     loadedFonts.add(clean);
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
+   l.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
+
     document.head.appendChild(l);
 }
 
