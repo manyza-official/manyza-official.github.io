@@ -317,7 +317,8 @@ function loadPreviewFont(name) {
     loadedFonts.add(clean);
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
+   link.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
+
     document.head.appendChild(link);
 }
 
