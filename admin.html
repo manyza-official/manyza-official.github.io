@@ -1113,3 +1113,31 @@ async function deleteCatalog(id) {
     await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteCatalog", pin: adminPin, id }) });
     loadCatalogs();
 
+    }
+async function loadOrders() {
+    const el = document.getElementById("adminOrdersList");
+    try {
+        const res = await fetch(scriptURL + "?action=getAllOrders&pin=" + encodeURIComponent(adminPin));
+        const data = await res.json();
+        allOrders = data.orders || [];
+        document.getElementById("orderCount").innerText = allOrders.length;
+        renderOrders();
+    } catch (e) { el.innerHTML = "<p>Error loading orders.</p>"; }
+}
+function renderOrders() {
+    const q = document.getElementById("orderSearch").value.toLowerCase().trim();
+    const list = allOrders.filter(function(o) { return o.orderId.toLowerCase().includes(q) || o.name.toLowerCase().includes(q) || o.phone.includes(q); });
+    document.getElementById("adminOrdersList").innerHTML = list.map(function(o) {
+        return '<div class="card" style="padding:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:6px;margin-bottom:6px;"><b>#' + o.orderId + ' - ' + o.product + ' (x' + o.quantity + ')</b><span>' + o.date + '</span></div><div style="font-size:13px;color:#374151;margin-bottom:8px;">' + o.name + ' (' + o.phone + ') | ₹' + o.totalPrice + ' (' + o.paymentMethod + ')<br>' + o.address + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="st_' + o.orderId + '" class="sel" style="width:auto;margin:0;"><option value="Pending" ' + (o.status==='Pending'?'selected':'') + '>Pending</option><option value="Paid" ' + (o.status==='Paid'?'selected':'') + '>Paid</option><option value="Shipped" ' + (o.status==='Shipped'?'selected':'') + '>Shipped</option><option value="Delivered" ' + (o.status==='Delivered'?'selected':'') + '>Delivered</option></select><input type="text" id="tr_' + o.orderId + '" class="inp" style="width:160px;margin:0;" placeholder="Tracking ID" value="' + (o.trackingId||'') + '"><button type="button" class="publish-btn" onclick="updateOrderRow(\'' + o.orderId + '\', this)">Update</button></div></div>';
+    }).join("");
+}
+async function updateOrderRow(orderId, btn) {
+    btn.innerText = "...";
+    await fetch(scriptURL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "updateOrderAdmin", pin: adminPin, orderId: orderId, status: document.getElementById("st_"+orderId).value, trackingId: document.getElementById("tr_"+orderId).value.trim() }) });
+    btn.innerText = "Saved!"; setTimeout(function() { btn.innerText = "Update"; }, 1500);
+}
+</script>
+</body>
+</html>
+
+
