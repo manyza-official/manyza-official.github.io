@@ -6,7 +6,8 @@
 <title>MANYZA Studio | Wix Section Builder</title>
 <link id="faIconsCss" rel="stylesheet">
 <script>
-document.getElementById("faIconsCss").href = ["https:/", "cloudflare.com", "ajax", "libs", "font-awesome", "6.5.1", "css", "all.min.css"].join("/");
+document.getElementById("faIconsCss").href = ["https:/", "cdnjs." + "cloudflare.com", "ajax", "libs", "font-awesome", "6.5.1", "css", "all.min.css"].join("/");
+
 </script>
 <style>
 :root { --accent: #2563EB; --panel: #ffffff; --border: #e2e8f0; }
@@ -340,7 +341,8 @@ function loadPreviewFont(name) {
     loadedFonts.add(clean);
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = ["https:/", "googleapis.com", "css2?family=" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap"].join("/");
+    link.href = ["https:/", "fonts." + "googleapis.com", "css2?family=" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap"].join("/");
+
     document.head.appendChild(link);
 }
 
