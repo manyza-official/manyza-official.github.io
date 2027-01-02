@@ -8,13 +8,13 @@
 <script>
 document.getElementById("faIconsCss").href = ["https:/", "cloudflare.com", "ajax", "libs", "font-awesome", "6.5.1", "css", "all.min.css"].join("/");
 </script>
-
 <style>
 :root { --accent: #2563EB; --panel: #ffffff; --border: #e2e8f0; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display: flex; flex-direction: column; overflow: hidden; }
+html, body { height: 100%; width: 100%; overflow: hidden; background: #cbd5e1; color: #111827; }
+body { display: flex; flex-direction: column; }
 
-/* TOP TOOLBAR - FITS 100% SCREEN WIDTH */
+/* TOP TOOLBAR */
 .wix-topbar { height: 52px; background: #0f172a; color: #fff; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1e293b; flex-shrink: 0; z-index: 1000; gap: 6px; }
 .wix-left-tools, .wix-center-tools, .wix-right-tools { display: flex; align-items: center; gap: 5px; }
 .brand-badge { font-weight: 900; font-size: 13px; letter-spacing: 1px; color: #60a5fa; margin-right: 4px; white-space: nowrap; }
@@ -28,8 +28,8 @@ body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display
 .login-screen { position: fixed; inset: 0; background: #09090b; display: flex; align-items: center; justify-content: center; z-index: 5000; }
 .login-box { background: #fff; padding: 30px; border-radius: 14px; width: 340px; text-align: center; }
 
-/* WORKSPACE - PERFECT 3-COLUMN FIT WITHOUT HORIZONTAL CUTOFF */
-.workspace { flex: 1; display: flex; width: 100%; overflow: hidden; }
+/* WORKSPACE */
+.workspace { flex: 1; display: flex; width: 100%; height: calc(100vh - 52px); overflow: hidden; }
 .tab-view { display: none; width: 100%; height: 100%; }
 .tab-view.active { display: flex; }
 
@@ -38,22 +38,22 @@ body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display
 .rail-btn i { font-size: 15px; }
 .rail-btn.active, .rail-btn:hover { background: #2563EB; color: #fff; }
 
-.left-drawer { width: 205px; background: #fff; border-right: 1px solid var(--border); padding: 12px; overflow-y: auto; flex-shrink: 0; }
+.left-drawer { width: 205px; height: 100%; background: #fff; border-right: 1px solid var(--border); padding: 12px; overflow-y: auto; flex-shrink: 0; }
 .dock-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; font-weight: 800; margin-bottom: 8px; }
 .add-el-btn { width: 100%; padding: 8px 10px; margin-bottom: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #1e293b; }
 .add-el-btn:hover { border-color: #2563EB; background: #eff6ff; color: #2563EB; }
 .add-el-btn i { color: #2563EB; width: 15px; text-align: center; }
 
-/* CENTER CANVAS AREA */
-.canvas-scroll { flex: 1; min-width: 0; overflow-y: auto; overflow-x: hidden; padding: 16px; display: flex; flex-direction: column; align-items: center; }
-.site-shell-preview { width: 100%; max-width: 960px; background: #fff; box-shadow: 0 15px 40px rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden; transition: max-width 0.25s ease; }
+/* SMOOTH VERTICAL SCROLLABLE CANVAS */
+.canvas-scroll { flex: 1; min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding: 18px 16px 80px; display: flex; flex-direction: column; align-items: center; scroll-behavior: smooth; }
+.site-shell-preview { width: 100%; max-width: 960px; background: #fff; box-shadow: 0 15px 40px rgba(0,0,0,0.2); border-radius: 8px; overflow: visible; transition: max-width 0.25s ease; }
 .site-shell-preview.mobile-preview { max-width: 390px; }
-.preview-top-banner { background: #000; padding: 6px 10px 3px; text-align: center; }
+.preview-top-banner { background: #000; padding: 6px 10px 3px; text-align: center; border-radius: 8px 8px 0 0; }
 .preview-top-banner img { max-height: 54px; }
 .preview-navbar { background: #0b0b0b; color: #fff; padding: 9px 16px; display: flex; justify-content: center; align-items: center; font-size: 12px; }
 .preview-orders-pill { background: var(--accent); color: #fff; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: bold; }
 
-/* WIX INDIVIDUAL SECTION BOXES */
+/* WIX SECTION BOXES */
 .wix-section-box {
     position: relative;
     width: 100%;
@@ -63,6 +63,7 @@ body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display
 }
 .wix-section-box:hover { border-color: #60a5fa; }
 .wix-section-box.active-sec { border: 2.5px solid #2563EB; }
+.wix-section-box.drop-target-highlight { border: 3px dashed #16a34a !important; background-color: rgba(22, 163, 74, 0.06) !important; }
 .wix-section-box.show-grid { background-image: radial-gradient(rgba(148,163,184,0.45) 1px, transparent 1px); background-size: 20px 20px; }
 
 .sec-header-tag {
@@ -94,19 +95,16 @@ body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display
     background: rgba(37, 99, 235, 0.15);
     cursor: ns-resize;
     z-index: 850;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 .sec-height-bar:hover { background: #2563EB; }
 
-.add-sec-divider { width: 100%; padding: 10px; background: #f1f5f9; text-align: center; border-top: 1px solid #cbd5e1; }
-.add-sec-pill { background: #2563EB; color: #fff; border: none; padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.add-sec-divider { width: 100%; padding: 12px; background: #f1f5f9; text-align: center; border-top: 1px solid #cbd5e1; border-radius: 0 0 8px 8px; }
+.add-sec-pill { background: #2563EB; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
 /* DRAGGABLE ELEMENT INSIDE SECTION */
 .drag-node { position: absolute; cursor: grab; user-select: none; border: 1.5px dashed transparent; }
 .drag-node:hover { border-color: #93c5fd; }
-.drag-node.active-node { border: 2px solid #ec4899; }
+.drag-node.active-node { border: 2px solid #ec4899; z-index: 995 !important; }
 .node-toolbar { position: absolute; top: -25px; left: 0; background: #ec4899; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 4px; display: none; align-items: center; gap: 6px; white-space: nowrap; z-index: 999; }
 .drag-node.active-node .node-toolbar { display: flex; }
 .node-del { background: #dc2626; border: none; color: #fff; padding: 1px 5px; border-radius: 3px; cursor: pointer; font-size: 10px; }
@@ -115,11 +113,11 @@ body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display
 
 .node-content { width: 100%; height: 100%; overflow: hidden; }
 .node-content img, .node-content video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.node-btn-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
-.node-icon-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.node-btn-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; pointer-events: none; }
+.node-icon-mock { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 
 /* RIGHT INSPECTOR */
-.right-inspector { width: 265px; background: var(--panel); border-left: 1px solid var(--border); padding: 12px; overflow-y: auto; flex-shrink: 0; }
+.right-inspector { width: 265px; height: 100%; background: var(--panel); border-left: 1px solid var(--border); padding: 12px; overflow-y: auto; flex-shrink: 0; }
 .coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
 .picker-box { border: 1px solid #cbd5e1; border-radius: 7px; background: #f8fafc; padding: 6px; margin-bottom: 7px; }
 .picker-scroll { max-height: 120px; overflow-y: auto; border: 1px solid #e2e8f0; background: #fff; border-radius: 5px; margin-top: 4px; }
@@ -131,7 +129,7 @@ body { background: #cbd5e1; color: #111827; height: 100vh; width: 100vw; display
 .icon-cell span { display: block; font-size: 8px; margin-top: 2px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* STORE MANAGER TABS */
-.manager-scroll { flex: 1; overflow-y: auto; padding: 18px; }
+.manager-scroll { flex: 1; height: 100%; overflow-y: auto; padding: 18px; }
 .manager-container { max-width: 880px; margin: 0 auto 50px; }
 .card { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 16px; border: 1px solid #e5e7eb; }
 .card-title { font-size: 15px; font-weight: bold; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
@@ -150,11 +148,11 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
 .del-btn { padding: 5px 9px; border: none; border-radius: 5px; font-size: 11px; font-weight: bold; cursor: pointer; background: #fee2e2; color: #b91c1c; }
 
 @media (max-width: 850px) {
-    body { height: auto; overflow-y: auto; }
+    html, body { height: auto; overflow-y: auto; }
     .wix-topbar { flex-wrap: wrap; height: auto; padding: 8px; }
-    .workspace { flex-direction: column; overflow: visible; }
+    .workspace { flex-direction: column; height: auto; overflow: visible; }
     .wix-rail { width: 100%; flex-direction: row; justify-content: center; padding: 6px; }
-    .left-drawer, .right-inspector { width: 100%; height: auto; }
+    .left-drawer, .right-inspector, .canvas-scroll { width: 100%; height: auto; overflow: visible; }
 }
 </style>
 </head>
@@ -195,7 +193,6 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
 </header>
 
 <div class="workspace">
-    <!-- TAB 1: WIX SECTION-BY-SECTION EDITOR -->
     <div id="editorView" class="tab-view active">
         <nav class="wix-rail">
             <button type="button" class="rail-btn active" onclick="openLeftDrawer('add', this)"><i class="fa-solid fa-circle-plus"></i>Add</button>
@@ -205,7 +202,7 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
 
         <aside class="left-drawer" id="leftDrawerContent"></aside>
 
-        <main class="canvas-scroll">
+        <main class="canvas-scroll" id="canvasScrollArea">
             <div class="site-shell-preview" id="siteShell">
                 <div class="preview-top-banner"><img src="MANYZA Futuristic Logo Banner.png" alt="MANYZA"></div>
                 <div class="preview-navbar">
@@ -227,7 +224,6 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
         </aside>
     </div>
 
-    <!-- TAB 2: PRODUCTS -->
     <div id="productsTab" class="tab-view">
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
@@ -257,7 +253,6 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
         </div></div>
     </div>
 
-    <!-- TAB 3: CATALOGS -->
     <div id="catalogsTab" class="tab-view">
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
@@ -272,7 +267,6 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
         </div></div>
     </div>
 
-    <!-- TAB 4: ORDERS -->
     <div id="ordersTab" class="tab-view">
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
@@ -283,7 +277,6 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
         </div></div>
     </div>
 
-    <!-- TAB 5: POLICIES -->
     <div id="policiesTab" class="tab-view">
         <div class="manager-scroll"><div class="manager-container">
             <div class="card">
@@ -299,7 +292,7 @@ label { display: block; font-size: 10px; font-weight: 700; color: #374151; margi
 </div>
 
     <script>
-const scriptURL = "https://script.google.com/macros/s/AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL/exec";
+const scriptURL = ["https:/", "google.com", "macros", "s", "AKfycbw5zY2d18nx6GH8M2GaXRSLcdaHKDFdJaDbqHNCTMZKQ5AE7NVcfxXM3RqcMvEF4AgL", "exec"].join("/");
 
 const VECTOR_ICONS_LIST = [
     { name: "Free Delivery", cls: "fa-solid fa-truck-fast" },
@@ -348,7 +341,7 @@ function loadPreviewFont(name) {
     loadedFonts.add(clean);
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "https://googleapis.com" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap";
+    link.href = ["https:/", "googleapis.com", "css2?family=" + encodeURIComponent(clean) + ":wght@400;600;700;800&display=swap"].join("/");
     document.head.appendChild(link);
 }
 
@@ -591,6 +584,7 @@ function deleteItemInSec(e, sIdx, iIdx) {
     activeItemIdx = -1;
     renderAllSections();
     selectSection(sIdx);
+    
 }
 
         function renderMediaContent(url, radius) {
@@ -640,7 +634,7 @@ function renderAllSections() {
             '</div>';
         }).join("");
 
-        return '<div class="wix-section-box ' + isSecAct + ' ' + gridCls + '" data-sec-box="' + sIdx + '" style="height:' + (sec.height || 350) + 'px; background:' + (sec.bgColor || '#ffffff') + ';" onclick="selectSection(' + sIdx + ')">' +
+        return '<div class="wix-section-box ' + isSecAct + ' ' + gridCls + '" data-sec-box="' + sIdx + '" style="height:' + (sec.height || 350) + 'px; background:' + (sec.bgColor || '#ffffff') + ';" onclick="if(event.target===this) selectSection(' + sIdx + ')">' +
             '<div class="sec-header-tag">' +
                 '<span>' + (sec.name || 'Section ' + (sIdx + 1)) + '</span>' +
                 '<button type="button" class="sec-mini-btn" onclick="moveSection(event,' + sIdx + ',-1)" title="Move Up">↑</button>' +
@@ -693,29 +687,70 @@ function startDragItem(e, sIdx, iIdx) {
     selectItem(sIdx, iIdx);
     saveHistory();
 
+    const scrollArea = document.getElementById("canvasScrollArea");
     const secEl = document.querySelector('.wix-section-box[data-sec-box="' + sIdx + '"]');
     const rect = secEl.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     const item = wixSections[sIdx].items[iIdx];
     const startX = item.x, startY = item.y;
+    const startScrollTop = scrollArea ? scrollArea.scrollTop : 0;
+    let lastClientY = clientY;
 
     function onMove(ev) {
         const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
         const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        lastClientY = cy;
+
+        if (scrollArea) {
+            const sRect = scrollArea.getBoundingClientRect();
+            if (cy > sRect.bottom - 50) scrollArea.scrollTop += 12;
+            else if (cy < sRect.top + 50) scrollArea.scrollTop -= 12;
+        }
+
+        const scrollDelta = scrollArea ? (scrollArea.scrollTop - startScrollTop) : 0;
         let nx = Math.max(0, Math.min(100 - item.w, Math.round((startX + ((cx - clientX) / rect.width) * 100) * 10) / 10));
         if (nx < 1.5) nx = 0;
         if (Math.abs((nx + item.w) - 100) < 1.5) nx = Math.round((100 - item.w) * 10) / 10;
         item.x = nx;
-        item.y = Math.max(0, Math.round(startY + (cy - clientY)));
+        item.y = Math.round(startY + (cy - clientY) + scrollDelta);
+
         const nodeEl = secEl.querySelector('.drag-node[data-item="' + iIdx + '"]');
         if (nodeEl) { nodeEl.style.left = item.x + "%"; nodeEl.style.top = item.y + "px"; }
+
+        document.querySelectorAll(".wix-section-box").forEach(function(box, idx) {
+            const bRect = box.getBoundingClientRect();
+            const isOver = (cy >= bRect.top && cy <= bRect.bottom && idx !== sIdx);
+            box.classList.toggle("drop-target-highlight", isOver);
+        });
     }
+
     function onEnd() {
         document.removeEventListener("mousemove", onMove); document.removeEventListener("mouseup", onEnd);
         document.removeEventListener("touchmove", onMove); document.removeEventListener("touchend", onEnd);
-        selectItem(sIdx, iIdx);
+        document.querySelectorAll(".wix-section-box").forEach(function(b) { b.classList.remove("drop-target-highlight"); });
+
+        let targetSecIdx = sIdx;
+        document.querySelectorAll(".wix-section-box").forEach(function(box, idx) {
+            const bRect = box.getBoundingClientRect();
+            if (lastClientY >= bRect.top && lastClientY <= bRect.bottom) targetSecIdx = idx;
+        });
+
+        if (targetSecIdx !== sIdx) {
+            const movedItem = wixSections[sIdx].items.splice(iIdx, 1)[0];
+            const targetRect = document.querySelector('.wix-section-box[data-sec-box="' + targetSecIdx + '"]').getBoundingClientRect();
+            movedItem.y = Math.max(10, Math.min(wixSections[targetSecIdx].height - 30, Math.round(lastClientY - targetRect.top - 20)));
+            wixSections[targetSecIdx].items.push(movedItem);
+            const newItemIdx = wixSections[targetSecIdx].items.length - 1;
+            renderAllSections();
+            selectItem(targetSecIdx, newItemIdx);
+        } else {
+            item.y = Math.max(0, item.y);
+            renderAllSections();
+            selectItem(sIdx, iIdx);
+        }
     }
+
     document.addEventListener("mousemove", onMove); document.addEventListener("mouseup", onEnd);
     document.addEventListener("touchmove", onMove, { passive: false }); document.addEventListener("touchend", onEnd);
 }
@@ -1155,3 +1190,4 @@ async function updateOrderRow(orderId, btn) {
 </script>
 </body>
 </html>
+
